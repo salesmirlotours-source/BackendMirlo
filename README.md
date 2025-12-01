@@ -810,4 +810,5 @@ Como usuario en móvil, quiero poder usar toda la plataforma cómodamente.
 
 Aceptación:
 
-Home, listado, detalle, área cliente y admin adaptan layout para móvil/tablet.
+Home, listado, detalle, área cliente y admin adaptan layout para móvil/tablet.#   m i r l o t o u r s e c F r o n t e n d  
+ 
