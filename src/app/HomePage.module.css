@@ -1,0 +1,236 @@
+/* src/app/HomePage.module.css */
+
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: #f7f7f7; /* Fondo gris claro */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Loader simple --- */
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #F4B000;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Landing Page --- */
+.landingCard {
+  text-align: center;
+  background: white;
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  max-width: 500px;
+  width: 100%;
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #181818;
+  margin-bottom: 0.5rem;
+}
+
+.heroSubtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- Dashboard (Autenticado) --- */
+.dashboardCard {
+  background: white;
+  width: 100%;
+  max-width: 750px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  overflow: hidden; /* Para que el header no se salga de las curvas */
+  animation: slideUp 0.5s ease-out;
+}
+
+.header {
+  background-color: #181818; /* Negro elegante */
+  color: white;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.welcomeText h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+
+.welcomeText p {
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.logoutButton {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.logoutButton:hover {
+  background-color: #ff4d4f;
+  border-color: #ff4d4f;
+  color: white;
+}
+
+.content {
+  padding: 2.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #eee;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.infoItem label {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.infoItem p {
+  font-size: 1.1rem;
+  color: #181818;
+  font-weight: 600;
+}
+
+/* Badges para estado Activo/Inactivo */
+.badgeActive {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background-color: #e6f7ff;
+  color: #0070f3; /* Azul Next.js o verde */
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.badgeInactive {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background-color: #fff1f0;
+  color: #ff4d4f;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Token Box */
+.tokenDescription {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.8rem;
+}
+
+.tokenBox {
+  background-color: #f9f9f9;
+  padding: 1.2rem;
+  border-radius: 12px;
+  border: 1px solid #e1e1e1;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: #555;
+  word-break: break-all;
+  line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+  transition: border-color 0.2s;
+}
+
+.tokenBox:hover {
+  border-color: #F4B000;
+}
+
+/* Botones Generales */
+.primaryButton {
+  padding: 0.8rem 2rem;
+  background-color: #F4B000;
+  color: #181818;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  background-color: #d99b00;
+}
+
+.secondaryButton {
+  padding: 0.8rem 2rem;
+  background-color: transparent;
+  color: #181818;
+  font-weight: 600;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.secondaryButton:hover {
+  border-color: #181818;
+  background-color: #fff;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,10 @@
+# URL del front en desarrollo
+NEXTAUTH_URL=http://localhost:3000
+
+# Debe ser una cadena larga y secreta. Puedes generar una con:
+# openssl rand -base64 32
+NEXTAUTH_SECRET=pon_aqui_una_cadena_larga_y_secreta
+
+# URL base de tu backend Flask
+API_BASE_URL=http://127.0.0.1:5000
+

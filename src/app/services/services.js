@@ -1,0 +1,517 @@
+// src/services/service.js
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+// ======================== HELPERS BÁSICOS ========================
+
+function getTokenFromLocalStorage() {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem("token");
+}
+
+/**
+ * Cabeceras para fetch.
+ * - isFormData: si true, no se pone Content-Type para dejar que el navegador lo maneje.
+ * - explicitToken: si se pasa, se usa ese (ej. session.accessToken de NextAuth).
+ *   Si no, intenta usar el token de localStorage (compatibilidad).
+ */
+function getHeaders(isFormData = false, explicitToken) {
+  const token = explicitToken || getTokenFromLocalStorage();
+  const headers = {};
+
+  if (!isFormData) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+async function handleResponse(res) {
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (_) {
+    // puede ser vacío
+  }
+
+  if (!res.ok) {
+    const msg =
+      (data && (data.message || data.detail || data.error)) ||
+      `Error ${res.status}`;
+    throw new Error(msg);
+  }
+  return data;
+}
+
+// ======================== AUTH ========================
+
+export async function registerUser(payload) {
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Nota: si usas NextAuth con CredentialsProvider,
+ * probablemente ya no llames a esta función directamente desde el frontend,
+ * sino desde el authorize() de NextAuth.
+ */
+export async function loginUser(email, password) {
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await handleResponse(res);
+
+  // guarda el token si viene (fallback localStorage)
+  if (typeof window !== "undefined" && data.access_token) {
+    localStorage.setItem("token", data.access_token);
+  }
+  return data;
+}
+
+export function logoutUser() {
+  if (typeof window !== "undefined") {
+    localStorage.removeItem("token");
+  }
+}
+
+/**
+ * Obtiene el usuario actual a partir del token.
+ * - token: opcional, por ejemplo session.accessToken de NextAuth
+ */
+export async function getCurrentUser(token) {
+  const res = await fetch(`${API_URL}/auth/me`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== UPLOAD ========================
+
+/**
+ * Sube un archivo al backend.
+ * - file: File
+ * - folder: string opcional
+ * - token: opcional (session.accessToken)
+ */
+export async function uploadFile(file, folder, token) {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (folder) {
+    formData.append("folder", folder);
+  }
+
+  const res = await fetch(`${API_URL}/admin/upload`, {
+    method: "POST",
+    headers: getHeaders(true, token),
+    body: formData,
+  });
+
+  return handleResponse(res); // { message, url }
+}
+
+// ======================== TOURS PÚBLICOS ========================
+
+export async function fetchTours(params = {}) {
+  const url = new URL(`${API_URL}/tours`);
+
+  if (params.pais) {
+    url.searchParams.set("pais", params.pais);
+  }
+
+  const res = await fetch(url.toString(), {
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
+
+export async function fetchTourBySlug(slug) {
+  const res = await fetch(`${API_URL}/tours/${slug}`, {
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res); // { tour, comentarios }
+}
+
+export async function createConsulta(slug, payload) {
+  const res = await fetch(`${API_URL}/tours/${slug}/consulta`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+// ======================== COMENTARIOS (CLIENTE) ========================
+
+/**
+ * Crea un comentario para un tour.
+ * - tourId: ID del tour
+ * - payload: { comentario, calificacion }
+ * - token: opcional (session.accessToken)
+ */
+export async function crearComentario(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/tours/${tourId}/comentarios`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+// ======================== RESERVAS (CLIENTE) ========================
+
+/**
+ * Crea una pre-reserva de tour.
+ * - tourId
+ * - payload: { fecha_tour_id, numero_personas, ... }
+ * - token: opcional (session.accessToken)
+ */
+export async function crearPreReserva(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/tours/${tourId}/reservas`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Lista las reservas del usuario actual.
+ * - token: opcional (session.accessToken)
+ */
+export async function fetchMisReservas(token) {
+  const res = await fetch(`${API_URL}/tours/mis-reservas`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: DASHBOARD ========================
+
+/**
+ * Resumen de dashboard admin.
+ * - token: opcional (session.accessToken)
+ */
+export async function fetchAdminDashboardResumen(token) {
+  const res = await fetch(`${API_URL}/admin/dashboard/resumen`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: TOURS ========================
+
+export async function adminListTours(token) {
+  const res = await fetch(`${API_URL}/admin/tours`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminGetTour(id, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${id}`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminCreateTour(payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateTour(id, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${id}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteTour(id, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: FECHAS ========================
+
+export async function adminCreateFecha(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/fechas`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateFecha(fechaId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/fechas/${fechaId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteFecha(fechaId, token) {
+  const res = await fetch(`${API_URL}/admin/fechas/${fechaId}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: ITINERARIO ========================
+
+export async function adminCreateItinerario(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/itinerarios`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateItinerario(itemId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/itinerarios/${itemId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteItinerario(itemId, token) {
+  const res = await fetch(`${API_URL}/admin/itinerarios/${itemId}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: GALERÍA ========================
+
+/**
+ * Crea entrada de galería para un tour.
+ * payload: { foto_url, categoria, descripcion, orden }
+ * token: opcional
+ */
+export async function adminCreateGaleria(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/galeria`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteGaleria(itemId, token) {
+  const res = await fetch(`${API_URL}/admin/galeria/${itemId}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: SECCIONES ========================
+
+export async function adminCreateSeccion(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/secciones`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateSeccion(itemId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/secciones/${itemId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteSeccion(itemId, token) {
+  const res = await fetch(`${API_URL}/admin/secciones/${itemId}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: INCLUYE / NO INCLUYE ========================
+
+/**
+ * payload: { tipo: "incluye" | "no_incluye", descripcion, orden? }
+ */
+export async function adminCreateIncluye(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/incluye`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: GUÍAS ========================
+
+export async function adminListGuias(token) {
+  const res = await fetch(`${API_URL}/admin/guias`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * payload debe incluir foto_url con la URL devuelta por /admin/upload
+ */
+export async function adminCreateGuia(payload, token) {
+  const res = await fetch(`${API_URL}/admin/guias`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateGuia(id, payload, token) {
+  const res = await fetch(`${API_URL}/admin/guias/${id}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminDeleteGuia(id, token) {
+  const res = await fetch(`${API_URL}/admin/guias/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminAddGuiaToTour(tourId, guiaId, token) {
+  const res = await fetch(
+    `${API_URL}/admin/tours/${tourId}/guias/${guiaId}`,
+    {
+      method: "POST",
+      headers: getHeaders(false, token),
+    }
+  );
+  return handleResponse(res);
+}
+
+export async function adminRemoveGuiaFromTour(tourId, guiaId, token) {
+  const res = await fetch(
+    `${API_URL}/admin/tours/${tourId}/guias/${guiaId}`,
+    {
+      method: "DELETE",
+      headers: getHeaders(false, token),
+    }
+  );
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: RESERVAS ========================
+
+export async function adminListReservas(filters = {}, token) {
+  const url = new URL(`${API_URL}/admin/reservas`);
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      url.searchParams.set(key, String(value));
+    }
+  });
+
+  const res = await fetch(url.toString(), {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminCreateReserva(payload, token) {
+  const res = await fetch(`${API_URL}/admin/reservas`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+export async function adminListPreReservas(token) {
+  const res = await fetch(`${API_URL}/admin/reservas/pre-reservas`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * payload: { metodo_pago_externo, referencia_pago, fecha_pago }
+ */
+export async function adminConfirmarReserva(reservaId, payload = {}, token) {
+  const res = await fetch(
+    `${API_URL}/admin/reservas/${reservaId}/confirmar`,
+    {
+      method: "PATCH",
+      headers: getHeaders(false, token),
+      body: JSON.stringify(payload),
+    }
+  );
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: COMENTARIOS ========================
+
+export async function adminListComentarios(estado, token) {
+  const url = new URL(`${API_URL}/admin/comentarios`);
+  if (estado) {
+    url.searchParams.set("estado", estado);
+  }
+
+  const res = await fetch(url.toString(), {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminAprobarComentario(id, token) {
+  const res = await fetch(
+    `${API_URL}/admin/comentarios/${id}/aprobar`,
+    {
+      method: "PATCH",
+      headers: getHeaders(false, token),
+    }
+  );
+  return handleResponse(res);
+}
+
+export async function adminRechazarComentario(id, respuesta_admin, token) {
+  const res = await fetch(
+    `${API_URL}/admin/comentarios/${id}/rechazar`,
+    {
+      method: "PATCH",
+      headers: getHeaders(false, token),
+      body: JSON.stringify({ respuesta_admin }),
+    }
+  );
+  return handleResponse(res);
+}
