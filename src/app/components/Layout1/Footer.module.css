@@ -1,0 +1,234 @@
+/* Footer.module.css */
+
+.footer {
+  width: 100%;
+  background: #F9F6EF;
+  border-top: 4px solid #5DADE2;
+  position: relative;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Logo y Descripción */
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logoMirlo {
+  font-family: 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+.logoTours {
+  font-family: 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: #C1A919;
+  letter-spacing: 0.5px;
+}
+
+.description {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #000000;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0;
+}
+
+/* Enlaces */
+.linksSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.link {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #000000;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.link:hover {
+  color: #C1A919;
+  padding-left: 8px;
+}
+
+/* Redes Sociales */
+.socialSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.3rem;
+}
+
+.socialIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: #C1A919;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.socialIcon:hover {
+  background-color: #A89116;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(193, 169, 25, 0.4);
+}
+
+.socialIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .logoMirlo,
+  .logoTours {
+    font-size: 28px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .leftSection {
+    align-items: center;
+  }
+
+  .logoContainer {
+    justify-content: center;
+  }
+
+  .description {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .linksSection,
+  .socialSection {
+    align-items: center;
+  }
+
+  .linkList {
+    align-items: center;
+  }
+
+  .socialLinks {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem 1rem;
+    gap: 2rem;
+  }
+
+  .logoMirlo,
+  .logoTours {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 60px;
+  }
+
+  .sectionTitle {
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+
+  .socialIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .socialIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .socialLinks {
+    gap: 0.8rem;
+  }
+}
