@@ -71,7 +71,7 @@ export default function Header() {
           </Link>
           
           <Link 
-            href="/tours" 
+            href="/content/tours" 
             className={`${styles.navLink} ${isActive('/tours') ? styles.active : ''}`}
           >
             Tours

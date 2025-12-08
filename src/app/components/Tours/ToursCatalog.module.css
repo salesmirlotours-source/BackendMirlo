@@ -1,0 +1,314 @@
+/* --- LAYOUT GENERAL --- */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+.mainTitle {
+  text-align: center;
+  font-family: 'Georgia', serif; /* Toque elegante para el título */
+  font-size: 3rem;
+  color: #c59d5f; /* Dorado elegante */
+  margin-bottom: 50px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* --- ESTILOS DEL FILTRO (NUEVO DISEÑO) --- */
+.filtersWrapper {
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Fila de Búsqueda */
+.searchRow {
+  display: flex;
+  justify-content: center;
+}
+
+.searchInputContainer {
+  position: relative;
+  width: 100%;
+  max-width: 800px; /* Ancho máximo para que no se vea eterno en pantallas grandes */
+}
+
+.searchIcon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #999;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 15px 15px 15px 50px; /* Espacio para el icono */
+  border: 1px solid #e0e0e0;
+  border-radius: 8px; /* Bordes redondeados modernos */
+  font-size: 1rem;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #c59d5f;
+  box-shadow: 0 0 0 3px rgba(197, 157, 95, 0.1);
+}
+
+/* Fila de Controles */
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Distribuye espacio equitativamente */
+  align-items: center;
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #444;
+  white-space: nowrap;
+}
+
+/* Inputs de Número y Grupos */
+.inputGroup {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 5px 10px;
+  transition: border 0.3s;
+}
+
+.inputGroup:focus-within {
+  border-color: #c59d5f;
+}
+
+.numberInput {
+  border: none;
+  width: 60px;
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+  color: #555;
+  padding: 5px;
+}
+
+.suffix {
+  font-size: 0.9rem;
+  color: #888;
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+/* Selects (Dropdowns) */
+.selectInput {
+  appearance: none; /* Quita el estilo feo por defecto del navegador */
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 35px 10px 15px;
+  font-size: 0.95rem;
+  color: #555;
+  cursor: pointer;
+  outline: none;
+  min-width: 180px;
+  /* Icono de flecha custom */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23999%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px auto;
+  transition: border 0.3s;
+}
+
+.selectInput:focus {
+  border-color: #c59d5f;
+}
+
+/* --- GRILLA DE TARJETAS --- */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.card {
+  background: #fdfbf7; /* Crema muy suave */
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  border-color: #ebdcb2;
+}
+
+.imageWrapper {
+  position: relative;
+  height: 240px;
+  width: 100%;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.countryBadge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  letter-spacing: 0.5px;
+}
+
+.cardBody {
+  padding: 30px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-family: 'Georgia', serif;
+  font-size: 1.4rem;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.metaRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag {
+  background: #f0f0f0;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Colores sutiles para los tags */
+.tag.FotoTour { background-color: #FFF8E1; color: #8F6B00; } /* Amarillo suave */
+.tag.Wildlife { background-color: #E8F5E9; color: #2E7D32; } /* Verde suave */
+.tag.Expedición { background-color: #FFEBEE; color: #C62828; } /* Rojo suave */
+
+.priceRow {
+  margin-bottom: 25px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+}
+
+.priceLabel {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.priceNumber {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #c59d5f;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.currency {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.detailsBtn {
+  display: block;
+  width: 100%;
+  background: #c59d5f;
+  color: white;
+  text-decoration: none;
+  padding: 14px 0;
+  border-radius: 50px; /* Botón píldora como en la imagen */
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 4px 6px rgba(197, 157, 95, 0.2);
+}
+
+.detailsBtn:hover {
+  background: #b08d55;
+  transform: translateY(-2px);
+}
+
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+/* Responsive para Móviles */
+@media (max-width: 768px) {
+  .controlsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  
+  .controlGroup {
+    justify-content: space-between;
+  }
+
+  .mainTitle {
+    font-size: 2rem;
+  }
+}

@@ -1,24 +1,30 @@
-import PageHero from "@/app/components/reutilizables/PageHero";
+"use client"; // Obligatorio para usar useState
+
+import { useState } from "react"; // <--- ESTO ES LO QUE FALTABA
+import TourFilters from "@/app/components/Tours/TourFilters";
+import ToursCatalog from "@/app/components/Tours/ToursCatalog";
+// Asegúrate de que la ruta al CSS sea correcta según donde guardaste el archivo
+import styles from "@/app/components/Tours/ToursCatalog.module.css"; 
 
 export default function ToursPage() {
+  // Ahora sí funcionará el estado
+  const [filters, setFilters] = useState({
+    query: "",
+    country: "",
+    duration: "",
+    price: "",
+    category: "",
+  });
+
   return (
-    <div>
-      <PageHero
-        title="Explora Nuestros Tours"
-        subtitle="Experiencias auténticas para conectar con la naturaleza"
-        image="/carruselM1.png"   // Cambia esto según la página
-        height="420px"
-        align="center"
-        overlay="rgba(0,0,0,0.45)"
-      />
+    <main className={styles.section}>
+      <h1 className={styles.mainTitle}>Nuestros Tours</h1>
 
-      <div style={{ padding: "3rem 2rem" }}>
-        <h2 style={{ fontFamily: 'Times New Roman', fontSize: '32px' }}>
-          Próximas aventuras
-        </h2>
+      {/* 1. Componente de Filtros (Controla el estado) */}
+      <TourFilters filters={filters} setFilters={setFilters} />
 
-        {/* Aquí iría el listado de tours */}
-      </div>
-    </div>
+      {/* 2. Componente de Catálogo (Recibe el estado y muestra resultados) */}
+      <ToursCatalog filters={filters} />
+    </main>
   );
 }
