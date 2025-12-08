@@ -360,3 +360,289 @@
     display: none;
   }
 }
+.langWrapper {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+/* En móvil que no se vea raro */
+@media (max-width: 768px) {
+  .langWrapper {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ... Todo tu CSS anterior ... */
+
+/* --- INICIO: Estilos del Language Switcher --- */
+
+.langWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.langButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  color: #000000;
+}
+
+.langButton:hover,
+.langButton.active {
+  background-color: #F9F6EF; /* Un tono muy suave crema */
+  border-color: #E8E6D9;
+}
+
+.langFlag {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.langCode {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.6;
+}
+
+/* Dropdown del idioma (Estilo similar a tu User Dropdown) */
+.langDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0; /* Alineado a la derecha del botón */
+  background: #FFFFFF;
+  border: 1px solid #E8E6D9;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+  min-width: 160px;
+  z-index: 1002;
+  animation: dropdownFadeIn 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #333;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.langOption:hover {
+  background-color: #F9F6EF;
+  color: #000;
+}
+
+.langOption.selected {
+  background-color: #F9F6EF;
+  color: #C1A919; /* Tu color dorado */
+  font-weight: 600;
+}
+
+.optionFlag {
+  font-size: 1.1rem;
+}
+
+.checkIcon {
+  margin-left: auto;
+  color: #C1A919;
+  font-weight: bold;
+}
+
+/* Animación de carga (Spinner simple) */
+.loadingSpinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+  font-size: 16px;
+  color: #C1A919;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Ajuste móvil */
+@media (max-width: 768px) {
+  .langWrapper {
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+  
+  .langDropdown {
+    right: 50%;
+    transform: translateX(50%); /* Centrado en móvil si es necesario */
+  }
+}
+
+/* ... CSS anterior ... */
+
+/* --- OVERLAY DE CARGA (NUEVO) --- */
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco casi opaco */
+  z-index: 9999; /* Muy alto para tapar todo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  backdrop-filter: blur(5px); /* Efecto borroso bonito */
+  animation: fadeIn 0.3s ease-out;
+}
+
+.loadingContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loadingLogoContainer {
+  margin-bottom: 1rem;
+}
+
+.animatePulse {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.95); }
+}
+
+.spinnerLarge {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #E8E6D9;
+  border-top-color: #C1A919; /* Tu color dorado */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loadingText {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- ESTILOS DEL SELECTOR (Ligeramente ajustados) --- */
+
+.langWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.langButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  color: #000000;
+}
+
+.langButton:hover,
+.langButton.active {
+  background-color: #F9F6EF;
+  border-color: #E8E6D9;
+}
+
+.langFlag { font-size: 1.2rem; }
+.langCode { font-weight: 600; font-size: 14px; }
+
+.langDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #FFFFFF;
+  border: 1px solid #E8E6D9;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+  min-width: 160px;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Nota: Cambié el nombre de la clase a langButtonOption para evitar conflictos */
+.langButtonOption { 
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #333;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.langButtonOption:hover {
+  background-color: #F9F6EF;
+  color: #000;
+}
+
+.langButtonOption.selected {
+  background-color: #F9F6EF;
+  color: #C1A919;
+  font-weight: 600;
+}
+
+.optionFlag { font-size: 1.1rem; }
+
+.checkIcon {
+  margin-left: auto;
+  color: #C1A919;
+  font-weight: bold;
+}

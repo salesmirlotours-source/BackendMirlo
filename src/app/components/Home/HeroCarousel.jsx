@@ -8,24 +8,19 @@ import styles from "./HeroCarousel.module.css";
 const slides = [
   {
     id: 1,
-    image: "/hero1.jpg", // Cambia por tus imágenes
+    image: "/carruselM1.png",
     title: "Descubre el mundo con la",
     highlight: "mirada del mirlo",
-    subtitle: "Experiencias de observación de aves y naturaleza que transforman tu conexión con el planeta",
+    subtitle:
+      "Experiencias de observación de aves y naturaleza que transforman tu conexión con el planeta.",
   },
   {
     id: 2,
-    image: "/hero2.jpg",
+    image: "/carruselM2.png",
     title: "Explora la naturaleza en",
     highlight: "su máximo esplendor",
-    subtitle: "Tours guiados por expertos que te llevarán a lugares únicos e inolvidables",
-  },
-  {
-    id: 3,
-    image: "/hero3.jpg",
-    title: "Vive aventuras que",
-    highlight: "cambiarán tu perspectiva",
-    subtitle: "Conecta con la biodiversidad y descubre especies fascinantes en cada recorrido",
+    subtitle:
+      "Tours guiados por expertos que te llevarán a lugares únicos e inolvidables.",
   },
 ];
 
@@ -33,34 +28,34 @@ export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Auto-slide cada 5 segundos
+  // Auto-slide cada 6 segundos
   useEffect(() => {
-    const timer = setInterval(() => {
-      handleNext();
-    }, 5000);
+    const timer = setTimeout(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, [currentSlide]);
 
   const handleNext = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrentSlide((prev) => (prev + 1) % slides.length);
-    setTimeout(() => setIsTransitioning(false), 500);
+    setTimeout(() => setIsTransitioning(false), 800); // mismo tiempo que el CSS
   };
 
   const handlePrev = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    setTimeout(() => setIsTransitioning(false), 500);
+    setTimeout(() => setIsTransitioning(false), 800);
   };
 
   const goToSlide = (index) => {
-    if (isTransitioning) return;
+    if (isTransitioning || index === currentSlide) return;
     setIsTransitioning(true);
     setCurrentSlide(index);
-    setTimeout(() => setIsTransitioning(false), 500);
+    setTimeout(() => setIsTransitioning(false), 800);
   };
 
   return (
@@ -96,13 +91,20 @@ export default function HeroCarousel() {
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Flechas */}
       <button
         onClick={handlePrev}
         className={`${styles.arrow} ${styles.arrowLeft}`}
         aria-label="Anterior"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
@@ -111,12 +113,19 @@ export default function HeroCarousel() {
         className={`${styles.arrow} ${styles.arrowRight}`}
         aria-label="Siguiente"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M9 18l6-6-6-6" />
         </svg>
       </button>
 
-      {/* Dots Navigation */}
+      {/* Dots */}
       <div className={styles.dotsContainer}>
         {slides.map((_, index) => (
           <button

@@ -1,4 +1,3 @@
-// src/components/Layout/Header.jsx
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
@@ -7,6 +6,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import styles from "./Header.module.css";
+import LanguageSwitcher from "../LanguageSwitcher";
+// 1. IMPORTAR EL COMPONENTE DEL SELECTOR DE IDIOMAS
 
 export default function Header() {
   const { data: session } = useSession();
@@ -102,7 +103,12 @@ export default function Header() {
         </nav>
 
         {/* Auth Section */}
-        <div className={styles.authSection}>
+        {/* 2. ENVOLVER authSection para alinear el selector y los botones/avatar */}
+        <div className={styles.authSection} style={{ display: 'flex', alignItems: 'center' }}>
+          
+          {/* 3. COLOCAR EL SELECTOR DE IDIOMA AQUÍ */}
+          <LanguageSwitcher />
+
           {!session ? (
             <Link href="/content/login" className={styles.loginButton}>
               Inicia Sesión
