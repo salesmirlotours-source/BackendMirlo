@@ -1,0 +1,115 @@
+/* src/components/Tours/TourBookingCTA.module.css */
+
+.section {
+  position: relative;
+  width: 100%;
+  height: 600px; /* Altura considerable para impacto visual */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+/* Imagen de fondo */
+.bgImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Overlay para oscurecer la imagen y que el texto resalte */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Ajusta la opacidad según necesites */
+  z-index: 1;
+}
+
+/* Contenido */
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.title {
+  font-family: serif; /* Tipo Playfair Display o similar */
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.buttonsWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btnPrimary {
+  background-color: #d4a045; /* Dorado */
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(212, 160, 69, 0.4);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-3px);
+  background-color: #e5b358;
+}
+
+.btnSecondary {
+  background-color: transparent; /* O un color sólido si prefieres como en la imagen que parece dorado también */
+  color: #fff; /* O negro si el fondo es claro */
+  border: 2px solid #d4a045; /* Borde dorado */
+   /* Si quieres que se vea IDENTICO a la foto, usa el mismo estilo que btnPrimary pero quizas con otro tono */
+   background-color: #d4a045; 
+   box-shadow: 0 4px 15px rgba(212, 160, 69, 0.4);
+}
+/* Variante para el segundo botón si quieres diferenciarlo, 
+   o usa btnPrimary para ambos si quieres que sean iguales */
+.btnWhatsapp {
+    background-color: #d4a045; 
+    color: #fff;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    height: 500px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}

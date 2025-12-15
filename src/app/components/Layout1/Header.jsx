@@ -54,17 +54,14 @@ export default function Header() {
               className={styles.logoImage}
               priority
             />
-            <div className={styles.logoText}>
-              <span className={styles.logoMirlo}>MIRLO</span>
-              <span className={styles.logoTours}>TOURS</span>
-            </div>
+          
           </div>
         </Link>
 
         {/* Navigation */}
         <nav className={styles.nav}>
           <Link 
-            href="/" 
+            href="/content/Home" 
             className={`${styles.navLink} ${isActive('/') ? styles.active : ''}`}
           >
             Inicio
@@ -78,14 +75,14 @@ export default function Header() {
           </Link>
           
           <Link 
-            href="/nosotros" 
+            href="/content/nosotros" 
             className={`${styles.navLink} ${isActive('/nosotros') ? styles.active : ''}`}
           >
             Sobre nosotros
           </Link>
           
           <Link 
-            href="/contactanos" 
+            href="/content/contactanos" 
             className={`${styles.navLink} ${isActive('/contactanos') ? styles.active : ''}`}
           >
             Contáctanos

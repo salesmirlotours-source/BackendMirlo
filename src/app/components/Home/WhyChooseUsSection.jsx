@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import styles from "./WhyChooseUsSection.module.css";
 
 const FEATURES = [
@@ -26,8 +27,42 @@ const FEATURES = [
 ];
 
 export default function WhyChooseUsSection() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        // Si la sección es visible, activamos el estado
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          // Opcional: desconectar para que no se anime de nuevo al subir y bajar
+          // observer.disconnect(); 
+        }
+      },
+      {
+        threshold: 0.2, // Se activa cuando el 20% del componente es visible
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section className={styles.section}>
+    <section 
+      ref={sectionRef} 
+      /* Si isVisible es true, agregamos la clase styles.visible */
+      className={`${styles.section} ${isVisible ? styles.visible : ''}`}
+    >
       <h2 className={styles.title}>¿Por qué Elegirnos?</h2>
       <p className={styles.subtitle}>
         Nuestro compromiso con experiencias de calidad y conservación

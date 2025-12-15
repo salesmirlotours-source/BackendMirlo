@@ -12,6 +12,10 @@ import TourItinerary from "@/app/components/Tours/TourItinerary";
 import TourGallery from "@/app/components/Tours/TourGallery";
 import TourIncludes from "@/app/components/Tours/TourIncludes";
 import TourAdditionalInfo from "@/app/components/Tours/TourAdditionalInfo"; // <--- NUEVO COMPONENTE
+import TourLeader from "@/app/components/Tours/TourLeader";
+import TourPolicies from "@/app/components/Tours/TourPolicies";
+import TourContact from "@/app/components/Tours/TourContact";
+import TourBookingCTA from "@/app/components/Tours/TourBookingCTA";
 
 const BACKEND_URL = "http://localhost:5000"; 
 
@@ -74,17 +78,13 @@ export default function TourDetailPage() {
       {/* 6. INFORMACIÓN ADICIONAL (CONSEJOS, CLIMA, ETC.) */}
       <TourAdditionalInfo secciones={tour.secciones} />
 
-      {/* BOTÓN VOLVER */}
-      <div style={{ textAlign: "center", padding: "60px 0", backgroundColor: "#fff" }}>
-        <Link href="/tours" style={{
-            display: "inline-block", padding: "15px 40px", 
-            border: "2px solid #333", borderRadius: "30px", 
-            textDecoration: "none", color: "#333", fontWeight: "bold",
-            transition: "all 0.3s"
-        }}>
-          ← Volver al catálogo
-        </Link>
-      </div>
+      {/* 7. gUIAS */}
+      <TourLeader guia={tour.guia_principal} />
+
+      <TourPolicies secciones={tour.secciones} />
+      <TourContact slug={tour.slug} />
+        <TourBookingCTA tourImage={tour.banner_url} />
+     
     </>
   );
 }

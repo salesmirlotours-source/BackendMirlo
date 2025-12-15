@@ -3,9 +3,13 @@
 .section {
   width: 100%;
   background-color: #F9F6EF;
-  padding: 5rem 2rem;
+  padding: 2rem; /* Reducimos un poco el padding ya que la altura lo da el min-height */
+  
   display: flex;
-  justify-content: center;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente (CRUCIAL) */
+  
+  min-height: 850px;       /* <--- AQUÍ ESTÁ EL CAMBIO: Misma altura que el Video */
 }
 
 .inner {
@@ -25,7 +29,7 @@
 
 .title {
   font-family: "Times New Roman", serif;
-  font-size: 64px; /* similar a TÍTULO 2 de tu guía */
+  font-size: 64px;
   font-weight: 700;
   color: #C1A919;
   margin-bottom: 2rem;
@@ -96,7 +100,6 @@
 }
 
 .logoWrapper {
- 
   padding: 2.5rem 2rem;
   animation: floatLogo 4s ease-in-out infinite;
 }
@@ -170,7 +173,7 @@
   }
 }
 
-/* Animaciones para SweetAlert2 (usadas en showClass/hideClass) */
+/* Animaciones para SweetAlert2 */
 
 .swalShow {
   animation: fadeInUp 0.4s ease-out;
@@ -190,6 +193,12 @@
 /* Responsive */
 
 @media (max-width: 992px) {
+  /* En tablets y móviles, quitamos la altura fija para que no se vea vacío si hay poco texto, o se corte si hay mucho */
+  .section {
+    min-height: auto; 
+    padding: 5rem 2rem;
+  }
+
   .inner {
     grid-template-columns: 1fr;
     text-align: center;

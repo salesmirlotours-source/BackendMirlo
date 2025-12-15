@@ -1,0 +1,22 @@
+/* app/page.module.css */
+
+/* El contenedor principal se convierte en la "ventana" de scroll */
+.snapContainer {
+  height: 100vh; /* Ocupa exactamente el alto de la pantalla */
+  width: 100%;
+  overflow-y: scroll; /* Permite hacer scroll vertical */
+  scroll-snap-type: y mandatory; /* OBLIGA a encajar en los hijos */
+  scroll-behavior: smooth; /* Hace que el deslizamiento sea suave */
+}
+
+/* Cada sección hija donde se detendrá el scroll */
+.snapSection {
+  scroll-snap-align: start; /* El scroll se detiene al inicio de este div */
+  min-height: 100vh; /* Fuerza a que cada sección mida al menos una pantalla completa */
+  width: 100%;
+  
+  /* Opcional: Para asegurar que los componentes internos se centren si sobra espacio */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+}

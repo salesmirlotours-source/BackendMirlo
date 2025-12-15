@@ -1,6 +1,12 @@
 // src/app/layout.jsx
-import Footer from "./components/Layout1/Footer";
-import Header from "./components/Layout1/Header";
+
+// 1. CAMBIAMOS LAS IMPORTACIONES DIRECTAS POR LOS WRAPPERS
+// import Footer from "./components/Layout1/Footer";  <-- BORRAR O COMENTAR
+// import Header from "./components/Layout1/Header";  <-- BORRAR O COMENTAR
+
+import HeaderWrapper from "./components/reutilizables/HeaderWrapper"; // <-- NUEVO
+import FooterWrapper from "./components/reutilizables/FooterWrapper"; // <-- NUEVO
+
 import "./globals.css";
 import { Providers } from "./providers";
 import Script from "next/script";
@@ -12,20 +18,25 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    // 1. AQUÍ AGREGAMOS suppressHydrationWarning
     <html lang="es" suppressHydrationWarning={true}> 
       <body>
         <Providers>
           <div className="app-container">
-            <Header />
+            
+            {/* 2. USAMOS EL WRAPPER EN LUGAR DEL COMPONENTE DIRECTO */}
+            <HeaderWrapper />
+            
             <main className="main-content">
               {children}
             </main>
-            <Footer />
+            
+            {/* 3. LO MISMO PARA EL FOOTER */}
+            <FooterWrapper />
+            
           </div>
         </Providers>
 
-        {/* Scripts de Google Translate */}
+        {/* Scripts de Google Translate (SE MANTIENEN IGUAL) */}
         <Script
           id="google-translate-init"
           strategy="afterInteractive"

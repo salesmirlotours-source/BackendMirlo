@@ -515,3 +515,29 @@ export async function adminRechazarComentario(id, respuesta_admin, token) {
   );
   return handleResponse(res);
 }
+
+
+// ======================== ADMIN: USUARIOS ========================
+
+export async function adminListUsers(token) {
+  const res = await fetch(`${API_URL}/admin/usuarios`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminGetReserva(id, token) {
+  const res = await fetch(`${API_URL}/admin/reservas/${id}`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+export async function adminUpdateReserva(id, payload, token) {
+  const res = await fetch(`${API_URL}/admin/reservas/${id}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}

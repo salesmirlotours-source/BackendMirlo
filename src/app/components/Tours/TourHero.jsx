@@ -2,13 +2,17 @@
 import React from "react";
 
 export default function TourHero({ tour }) {
+  // Si no hay tour, no mostramos nada para evitar errores
   if (!tour) return null;
 
   return (
     <div style={{
       position: "relative",
       width: "100%",
-      height: "85vh",
+      
+      /* Ocupa toda la pantalla verticalmente */
+      height: "100vh", 
+      
       minHeight: "600px",
       display: "flex",
       flexDirection: "column",
@@ -17,11 +21,11 @@ export default function TourHero({ tour }) {
       color: "white",
       textAlign: "center",
       padding: "20px",
-      overflow: "hidden" // Importante para que el zoom de la imagen no se salga
+      overflow: "hidden",
+      margin: 0
     }}>
       
-      {/* --- ESTILOS CSS INYECTADOS --- */}
-      {/* Esto define las animaciones sin necesidad de archivos externos */}
+      {/* --- ESTILOS CSS PARA ANIMACIONES --- */}
       <style jsx>{`
         @keyframes kenburns {
           0% { transform: scale(1); }
@@ -43,15 +47,14 @@ export default function TourHero({ tour }) {
           animation: fadeInDown 1s ease-out forwards;
         }
         .info-animate {
-          opacity: 0; /* Empieza invisible */
-          animation: fadeInUp 1s ease-out 0.4s forwards; /* 0.4s de retraso */
+          opacity: 0;
+          animation: fadeInUp 1s ease-out 0.4s forwards;
         }
         .btns-animate {
           opacity: 0;
-          animation: fadeInUp 1s ease-out 0.8s forwards; /* 0.8s de retraso */
+          animation: fadeInUp 1s ease-out 0.8s forwards;
         }
         
-        /* Efecto Hover en Botones */
         .hero-btn {
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -61,30 +64,31 @@ export default function TourHero({ tour }) {
         }
       `}</style>
 
-      {/* --- 1. IMAGEN DE FONDO (CON ANIMACIÓN DE ZOOM) --- */}
+      {/* --- 1. IMAGEN DE FONDO FIJA --- */}
       <div 
         className="bg-animate"
         style={{
           position: "absolute",
           top: 0, left: 0, right: 0, bottom: 0,
-          backgroundImage: "url('/fondo4.png')", // <--- TU IMAGEN DE FONDO
+          /* Aquí está fija como pediste: */
+          backgroundImage: "url('/fondo4.png')", 
           backgroundSize: "cover",
           backgroundPosition: "center",
           zIndex: 0
-      }}></div>
+        }}></div>
 
       {/* --- 2. CAPA OSCURA (Overlay) --- */}
       <div style={{
         position: "absolute",
         top: 0, left: 0, right: 0, bottom: 0,
-        backgroundColor: "rgba(0,0,0,0.35)", // Un poco más oscuro para mejor contraste
+        backgroundColor: "rgba(0,0,0,0.35)", 
         zIndex: 1
       }}></div>
 
-      {/* --- 3. CONTENIDO (Encima de todo) --- */}
+      {/* --- 3. CONTENIDO DEL TOUR (Dinámico) --- */}
       <div style={{ position: "relative", zIndex: 2, maxWidth: "1000px", width: "100%" }}>
         
-        {/* Título Principal (Cae desde arriba) */}
+        {/* Título */}
         <h1 className="title-animate" style={{
           fontFamily: "Georgia, serif",
           fontSize: "5rem",
@@ -96,9 +100,9 @@ export default function TourHero({ tour }) {
           {tour.nombre || "Nombre del Tour"}
         </h1>
 
-        {/* Barra de Información (Sube desde abajo) */}
+        {/* Barra de Información */}
         <div className="info-animate" style={{
-          backgroundColor: "rgba(255, 255, 255, 0.9)", // Un poco más sólido
+          backgroundColor: "rgba(255, 255, 255, 0.9)",
           backdropFilter: "blur(10px)",
           borderRadius: "50px",
           padding: "18px 50px",
@@ -123,7 +127,7 @@ export default function TourHero({ tour }) {
           {/* Duración */}
           <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "1.1rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px" }}>
             <span style={{ fontSize: "1.4rem" }}>📅</span> 
-            {tour.duracion_dias} días
+            {tour.duracion_dias || 1} días
           </div>
 
           <div style={{ width: "1px", height: "30px", backgroundColor: "#ccc" }}></div>
@@ -131,15 +135,14 @@ export default function TourHero({ tour }) {
           {/* Nivel */}
           <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "1.1rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px" }}>
             <span style={{ fontSize: "1.4rem" }}>⚡</span> 
-            {tour.nivel_actividad || "Moderado"}
+            {tour.nivel_actividad || "General"}
           </div>
 
         </div>
 
-        {/* Botones de Acción (Aparecen al final) */}
+        {/* Botones */}
         <div className="btns-animate" style={{ display: "flex", justifyContent: "center", gap: "25px", flexWrap: "wrap" }}>
           
-          {/* Botón 1 */}
           <button className="hero-btn" style={{
             backgroundColor: "#c59d5f",
             color: "white",
@@ -155,9 +158,8 @@ export default function TourHero({ tour }) {
             Reserva tu espacio
           </button>
 
-          {/* Botón 2 */}
           <button className="hero-btn" style={{
-            backgroundColor: "transparent", // Transparente con borde
+            backgroundColor: "transparent",
             border: "2px solid white",
             color: "white",
             padding: "18px 45px",
@@ -169,7 +171,6 @@ export default function TourHero({ tour }) {
             backdropFilter: "blur(2px)",
             letterSpacing: "0.5px"
           }}
-          // Pequeño truco para cambiar el fondo al pasar el mouse en estilo en línea (aunque la clase CSS ya lo maneja mejor)
           onMouseOver={(e) => { e.target.style.backgroundColor = "white"; e.target.style.color = "#c59d5f"; }}
           onMouseOut={(e) => { e.target.style.backgroundColor = "transparent"; e.target.style.color = "white"; }}
           >

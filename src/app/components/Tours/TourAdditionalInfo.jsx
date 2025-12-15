@@ -14,17 +14,21 @@ const IconVestimenta = () => (
 const IconClima = () => (
   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
 );
-// Icono por defecto (una estrella) por si creas una sección nueva en el futuro
 const IconDefault = () => (
   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
 );
 
 export default function TourAdditionalInfo({ secciones }) {
-  // Si no hay secciones cargadas en el backend, no mostramos nada
-  if (!secciones || secciones.length === 0) return null;
+  // 1. FILTRO: Quitamos todo lo que sea políticas
+  // Usamos "!includes" para decir "que NO incluya la palabra politica"
+  const infoSections = secciones 
+    ? secciones.filter(s => s.tipo && !s.tipo.includes('politica')) 
+    : [];
 
-  // --- 2. FUNCIÓN PARA ELEGIR ICONO SEGÚN EL TÍTULO ---
-  // Esto detecta palabras clave en el título que pongas en la base de datos
+  // Si después de filtrar no queda nada (ej: solo había políticas), no mostramos el componente
+  if (infoSections.length === 0) return null;
+
+  // --- 2. FUNCIÓN PARA ELEGIR ICONO ---
   const getIcon = (titulo) => {
     const t = titulo.toLowerCase();
     if (t.includes("consejo") || t.includes("tips") || t.includes("general")) return <IconConsejos />;
@@ -50,11 +54,11 @@ export default function TourAdditionalInfo({ secciones }) {
           position: relative;
         }
 
-        /* Diseño Desktop: 4 columnas con líneas doradas */
+        /* Diseño Desktop: Columnas dinámicas */
         @media (min-width: 1024px) {
           .info-grid {
-            /* Se ajusta automáticamente al número de secciones que tengas (idealmente 4) */
-            grid-template-columns: repeat(${secciones.length}, 1fr);
+            /* IMPORTANTE: Usamos infoSections.length, no secciones.length */
+            grid-template-columns: repeat(${infoSections.length}, 1fr);
             gap: 0; 
           }
           
@@ -65,17 +69,12 @@ export default function TourAdditionalInfo({ secciones }) {
       `}</style>
 
       <div className="info-grid">
-        {secciones.map((sec) => {
+        {/* Mapeamos sobre infoSections (la lista filtrada) */}
+        {infoSections.map((sec) => {
             
-          // 3. LOGICA PARA CONVERTIR TEXTO DE LA BD EN LISTA
-          // Si en la base de datos escribiste todo seguido con puntos (.), aquí lo separamos.
-          // Si usaste guiones (-) o saltos de línea (\n), también intentamos separarlo.
           let listaItems = [];
           if (sec.contenido) {
-            // Intenta separar por saltos de linea o puntos seguido de espacio
             listaItems = sec.contenido.split(/\r\n|\n|•/).filter(item => item.trim().length > 0);
-            
-            // Si después de intentar separar solo queda 1 elemento muy largo, intentamos separar por puntos "."
             if (listaItems.length === 1 && listaItems[0].length > 50) {
                  listaItems = sec.contenido.split('.').filter(item => item.trim().length > 0);
             }
@@ -84,7 +83,7 @@ export default function TourAdditionalInfo({ secciones }) {
           return (
             <div key={sec.id} className="info-col">
               
-              {/* Icono (Dinámico según título) */}
+              {/* Icono */}
               <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
                 <div style={{
                   width: "70px", height: "70px",
@@ -97,7 +96,7 @@ export default function TourAdditionalInfo({ secciones }) {
                 </div>
               </div>
 
-              {/* Título (Desde Backend) */}
+              {/* Título */}
               <h3 style={{
                 textAlign: "center", fontFamily: "Georgia, serif", color: "#c59d5f",
                 fontSize: "1.8rem", marginBottom: "30px", fontWeight: "bold"
@@ -105,7 +104,7 @@ export default function TourAdditionalInfo({ secciones }) {
                 {sec.titulo}
               </h3>
 
-              {/* Lista (Procesada desde Backend) */}
+              {/* Lista */}
               <ul style={{ paddingLeft: "20px", listStyle: "none" }}>
                 {listaItems.map((texto, i) => (
                   <li key={i} style={{ 
