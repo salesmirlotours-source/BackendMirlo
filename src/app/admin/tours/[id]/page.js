@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useState, useCallback, useMemo } from "react"; // Agregamos useMemo
-import dynamic from 'next/dynamic'; // Para cargar Quill sin SSR
+import { useEffect, useState, useCallback, useMemo } from "react";
+import dynamic from 'next/dynamic';
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { adminGetTour, adminUpdateTour, adminCreateTour, adminListGuias } from "@/app/services/services";
 import Swal from "sweetalert2";
-// NUEVO (USAR ESTO)
+
 import 'react-quill-new/dist/quill.snow.css'; 
 const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 
@@ -16,6 +16,8 @@ import TourGalleryManager from "@/app/components/Admin/TourGalleryManager";
 import TourSeccionesManager from "@/app/components/Admin/TourSeccionesManager";
 import TourIncluyeManager from "@/app/components/Admin/TourIncluyeManager";
 import TourGuidesManager from "@/app/components/Admin/TourGuidesManager";
+import TourPortadaManager from "@/app/components/Tours/Tourportadamanager";
+import AdminTourBanners from "@/app/components/Admin/AdminToursBanners";
 
 export default function TourEditorPage() {
   const { id } = useParams();
@@ -71,7 +73,8 @@ export default function TourEditorPage() {
     } else {
       setTourData({
         nombre: "", pais: "", precio_pp: "", duracion_dias: "", 
-        nivel_actividad: "moderada", activo: true, guia_principal_id: ""
+        nivel_actividad: "moderada", activo: true, guia_principal_id: "",
+        foto_portada: ""
       });
       setLoading(false);
     }
@@ -108,6 +111,18 @@ export default function TourEditorPage() {
 
   if (loading || !tourData) return <div style={{padding: "40px"}}>Cargando...</div>;
 
+  // ⭐ TABS ACTUALIZADOS CON BANNERS
+  const tabs = [
+    { id: "general", label: "📝 Info Básica" }, 
+    { id: "banners", label: "🖼️ Portada" },  // ⭐ NUEVA PESTAÑA
+    { id: "itinerario", label: "📅 Itinerario" }, 
+    { id: "fechas", label: "🗓️ Fechas" }, 
+    { id: "galeria", label: "📸 Galería" }, 
+    { id: "secciones", label: "ℹ️ Info Extra" }, 
+    { id: "incluye", label: "✅ Incluye" }, 
+    { id: "guias", label: "🧑‍🏫 Guías" }
+  ];
+
   return (
     <div style={{ maxWidth: "1200px", margin: "0 auto", fontFamily: "'Helvetica Neue', sans-serif" }}>
       
@@ -124,7 +139,7 @@ export default function TourEditorPage() {
 
         {/* TABS */}
         <div style={tabsContainerStyle}>
-          {[{ id: "general", label: "Información Básica" }, { id: "itinerario", label: "Itinerario" }, { id: "fechas", label: "Fechas" }, { id: "galeria", label: "Fotos" }, { id: "secciones", label: "Info Extra" }, { id: "incluye", label: "Incluye" }, { id: "guias", label: "Guías" }].map(tab => (
+          {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => !isNew && setActiveTab(tab.id)}
@@ -143,60 +158,126 @@ export default function TourEditorPage() {
 
         {/* --- PESTAÑA GENERAL --- */}
         {activeTab === "general" && (
-          <form onSubmit={handleGeneralSubmit}>
-            <h3 style={sectionTitleStyle}>Información básica:</h3>
-            
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }}>
+          <>
+            {/* COMPONENTE DE PORTADA THUMBNAIL (solo si NO es nuevo) */}
+            {!isNew && (
+              <TourPortadaManager 
+                tourId={id} 
+                currentPortada={tourData.foto_portada} 
+                token={token} 
+                onUpdate={refreshData} 
+              />
+            )}
+
+            {/* FORMULARIO DE DATOS BÁSICOS */}
+            <form onSubmit={handleGeneralSubmit}>
+              <h3 style={sectionTitleStyle}>Información básica</h3>
               
-              {/* Inputs Simples */}
-              <div><label style={labelStyle}>Nombre:</label><input name="nombre" defaultValue={tourData.nombre} required style={inputStyle} /></div>
-              <div><label style={labelStyle}>Ubicación:</label><input name="pais" defaultValue={tourData.pais} required style={inputStyle} /></div>
-              <div><label style={labelStyle}>Duración (días):</label><input name="duracion_dias" type="number" defaultValue={tourData.duracion_dias} style={inputStyle} /></div>
-              <div>
-                <label style={labelStyle}>Nivel de actividad:</label>
-                <select name="nivel_actividad" defaultValue={tourData.nivel_actividad} style={inputStyle}>
-                  <option value="baja">Baja</option><option value="moderada">Moderada</option><option value="alta">Alta</option><option value="extremo">Extremo</option>
-                </select>
-              </div>
-              <div><label style={labelStyle}>Precio por persona:</label><input name="precio_pp" type="number" defaultValue={tourData.precio_pp} style={inputStyle} /></div>
-              <div><label style={labelStyle}>Tipo de tour (Slug):</label><input name="slug" defaultValue={tourData.slug} required style={inputStyle} /></div>
-              <div>
-                <label style={labelStyle}>Guía Principal:</label>
-                <select name="guia_principal_id" defaultValue={tourData.guia_principal_id || ""} style={inputStyle}>
-                    <option value="">-- Sin asignar --</option>
-                    {allGuias.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
-                </select>
-              </div>
-              <div style={{ paddingTop: "30px" }}>
-                <label style={{ display: "flex", alignItems: "center", gap: "10px", fontWeight: "bold", color: "#C1A919", cursor: "pointer" }}>
-                  <input type="checkbox" name="activo" defaultChecked={tourData.activo} style={{ width: "20px", height: "20px", accentColor: "#C1A919" }} />
-                  Tour Activo
-                </label>
-              </div>
-
-              {/* EDITORES DE TEXTO RICO (Estilo visual mejorado) */}
-              <div style={{ gridColumn: "1 / -1" }}>
-                <label style={labelStyle}>Descripción Corta:</label>
-                <div style={editorWrapperStyle}>
-                  <ReactQuill theme="snow" value={descCorta} onChange={setDescCorta} modules={quillModules} />
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }}>
+                
+                {/* Inputs Simples */}
+                <div>
+                  <label style={labelStyle}>Nombre del Tour *</label>
+                  <input name="nombre" defaultValue={tourData.nombre} required style={inputStyle} placeholder="Ej: Safari Fotográfico en el Pantanal" />
                 </div>
-              </div>
-
-              <div style={{ gridColumn: "1 / -1" }}>
-                <label style={labelStyle}>Descripción Larga / Ruta resumida:</label>
-                <div style={editorWrapperStyle}>
-                  <ReactQuill theme="snow" value={descLarga} onChange={setDescLarga} modules={quillModules} style={{ height: "200px", marginBottom: "50px" }} />
+                <div>
+                  <label style={labelStyle}>País / Ubicación *</label>
+                  <input name="pais" defaultValue={tourData.pais} required style={inputStyle} placeholder="Ej: Brasil" />
                 </div>
+                <div>
+                  <label style={labelStyle}>Duración (días) *</label>
+                  <input name="duracion_dias" type="number" min="1" defaultValue={tourData.duracion_dias} required style={inputStyle} placeholder="Ej: 7" />
+                </div>
+                <div>
+                  <label style={labelStyle}>Nivel de actividad</label>
+                  <select name="nivel_actividad" defaultValue={tourData.nivel_actividad} style={inputStyle}>
+                    <option value="baja">🟢 Baja</option>
+                    <option value="moderada">🟡 Moderada</option>
+                    <option value="alta">🟠 Alta</option>
+                    <option value="extremo">🔴 Extremo</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>Precio por persona (USD) *</label>
+                  <input name="precio_pp" type="number" min="0" step="0.01" defaultValue={tourData.precio_pp} required style={inputStyle} placeholder="Ej: 1500" />
+                </div>
+                <div>
+                  <label style={labelStyle}>Slug (URL) *</label>
+                  <input name="slug" defaultValue={tourData.slug} required style={inputStyle} placeholder="Ej: safari-pantanal-2025" />
+                  <small style={{ color: "#888", fontSize: "0.8rem" }}>Se usará en la URL: /tours/safari-pantanal-2025</small>
+                </div>
+                <div>
+                  <label style={labelStyle}>Guía Principal</label>
+                  <select name="guia_principal_id" defaultValue={tourData.guia_principal_id || ""} style={inputStyle}>
+                      <option value="">-- Sin asignar --</option>
+                      {allGuias.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
+                  </select>
+                </div>
+                <div style={{ paddingTop: "30px" }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: "10px", fontWeight: "bold", color: "#C1A919", cursor: "pointer" }}>
+                    <input type="checkbox" name="activo" defaultChecked={tourData.activo} style={{ width: "20px", height: "20px", accentColor: "#C1A919" }} />
+                    Tour Activo (visible en el catálogo)
+                  </label>
+                </div>
+
+                {/* EDITORES DE TEXTO RICO */}
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <label style={labelStyle}>Descripción Corta</label>
+                  <p style={{ margin: "0 0 10px 0", fontSize: "0.85rem", color: "#888" }}>
+                    Resumen breve que aparecerá en las tarjetas del catálogo (2-3 líneas)
+                  </p>
+                  <div style={editorWrapperStyle}>
+                    <ReactQuill theme="snow" value={descCorta} onChange={setDescCorta} modules={quillModules} />
+                  </div>
+                </div>
+
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <label style={labelStyle}>Descripción Larga / Ruta Resumida</label>
+                  <p style={{ margin: "0 0 10px 0", fontSize: "0.85rem", color: "#888" }}>
+                    Descripción detallada del tour que aparecerá en la página de detalle
+                  </p>
+                  <div style={editorWrapperStyle}>
+                    <ReactQuill theme="snow" value={descLarga} onChange={setDescLarga} modules={quillModules} style={{ height: "200px", marginBottom: "50px" }} />
+                  </div>
+                </div>
+
               </div>
 
+              <div style={{ textAlign: "center", marginTop: "40px" }}>
+                <button type="submit" style={saveBtnStyle}>
+                  {isNew ? "🚀 Crear Tour" : "💾 Guardar Cambios"}
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+
+        {/* ⭐ NUEVA PESTAÑA DE BANNERS */}
+        {activeTab === "banners" && (
+          <div>
+            <h3 style={sectionTitleStyle}>🖼️ Banners de Portada</h3>
+            <p style={{ color: "#666", marginBottom: "20px" }}>
+              Configura las imágenes y videos que aparecerán en la portada del tour. 
+              Puedes agregar múltiples banners que rotarán automáticamente.
+            </p>
+            
+            {/* Info box */}
+            <div style={infoBoxStyle}>
+              <h4 style={{ margin: "0 0 10px 0", color: "#C1A919" }}>💡 ¿Cómo funciona?</h4>
+              <ul style={{ margin: 0, paddingLeft: "20px", color: "#555" }}>
+                <li>Puedes subir <strong>imágenes</strong> (JPG, PNG, WebP) o <strong>videos</strong> (MP4, WebM)</li>
+                <li>Los banners rotarán automáticamente cada 6 segundos</li>
+                <li>El banner marcado como <strong>"Principal"</strong> se mostrará primero</li>
+                <li>Puedes personalizar el título, subtítulo y opacidad del overlay para cada banner</li>
+                <li>Arrastra los banners para reordenarlos</li>
+              </ul>
             </div>
 
-            <div style={{ textAlign: "center", marginTop: "40px" }}>
-              <button type="submit" style={saveBtnStyle}>
-                {isNew ? "Crear Tour" : "Guardar Cambios"}
-              </button>
-            </div>
-          </form>
+            <AdminTourBanners 
+              tourId={id} 
+              tourNombre={tourData.nombre}
+            />
+          </div>
         )}
 
         {/* RESTO DE PESTAÑAS */}
@@ -222,4 +303,13 @@ const sectionTitleStyle = { color: "#C1A919", marginBottom: "25px", fontSize: "1
 const labelStyle = { display: "block", marginBottom: "8px", fontWeight: "bold", fontSize: "1rem", color: "#6d5e2e" };
 const inputStyle = { width: "100%", padding: "12px 15px", borderRadius: "10px", border: "1px solid #C1A919", fontSize: "1rem", outline: "none", background: "white" };
 const saveBtnStyle = { background: "#C1A919", color: "white", border: "none", padding: "15px 80px", borderRadius: "30px", cursor: "pointer", fontWeight: "bold", fontSize: "1.3rem", boxShadow: "0 5px 15px rgba(193, 169, 25, 0.4)", transition: "transform 0.2s" };
-const editorWrapperStyle = { background: "white", borderRadius: "10px", overflow: "hidden", border: "1px solid #C1A919" }; // Contenedor blanco para el editor
+const editorWrapperStyle = { background: "white", borderRadius: "10px", overflow: "hidden", border: "1px solid #C1A919" };
+
+// ⭐ NUEVO ESTILO
+const infoBoxStyle = {
+  background: "white",
+  border: "1px solid #C1A919",
+  borderRadius: "12px",
+  padding: "20px",
+  marginBottom: "20px"
+};

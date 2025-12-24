@@ -11,11 +11,12 @@ import TourOverview from "@/app/components/Tours/TourOverview";
 import TourItinerary from "@/app/components/Tours/TourItinerary";
 import TourGallery from "@/app/components/Tours/TourGallery";
 import TourIncludes from "@/app/components/Tours/TourIncludes";
-import TourAdditionalInfo from "@/app/components/Tours/TourAdditionalInfo"; // <--- NUEVO COMPONENTE
+import TourAdditionalInfo from "@/app/components/Tours/TourAdditionalInfo";
 import TourLeader from "@/app/components/Tours/TourLeader";
 import TourPolicies from "@/app/components/Tours/TourPolicies";
 import TourContact from "@/app/components/Tours/TourContact";
 import TourBookingCTA from "@/app/components/Tours/TourBookingCTA";
+import TourReservaForm from "@/app/components/Tours/TourReservaForm";
 
 const BACKEND_URL = "http://localhost:5000"; 
 
@@ -78,13 +79,20 @@ export default function TourDetailPage() {
       {/* 6. INFORMACIÓN ADICIONAL (CONSEJOS, CLIMA, ETC.) */}
       <TourAdditionalInfo secciones={tour.secciones} />
 
-      {/* 7. gUIAS */}
+      {/* 7. GUÍAS */}
       <TourLeader guia={tour.guia_principal} />
 
+      {/* 8. POLÍTICAS */}
       <TourPolicies secciones={tour.secciones} />
+
+      {/* ⭐ 9. FORMULARIO DE RESERVA (NUEVO) */}
+      <TourReservaForm tour={tour} />
+
+      {/* 10. CONTACTO */}
       <TourContact slug={tour.slug} />
-        <TourBookingCTA tourImage={tour.banner_url} />
-     
+
+      {/* 11. CTA FINAL */}
+      <TourBookingCTA tourImage={tour.banner_url} />
     </>
   );
 }

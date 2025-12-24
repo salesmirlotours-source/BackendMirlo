@@ -7,7 +7,6 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import styles from "./Header.module.css";
 import LanguageSwitcher from "../LanguageSwitcher";
-// 1. IMPORTAR EL COMPONENTE DEL SELECTOR DE IDIOMAS
 
 export default function Header() {
   const { data: session } = useSession();
@@ -16,7 +15,14 @@ export default function Header() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const menuRef = useRef(null);
 
-  const isActive = (path) => pathname === path;
+  // ⭐ CORRECCIÓN: Comparar con las rutas reales
+  const isActive = (path) => {
+    // Comparación exacta o que empiece con esa ruta (para subrutas)
+    if (path === '/content/Home') {
+      return pathname === '/content/Home' || pathname === '/';
+    }
+    return pathname === path || pathname.startsWith(path + '/');
+  };
 
   // Cerrar menú al hacer click afuera
   useEffect(() => {
@@ -43,7 +49,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        {/* Logo con texto */}
+        {/* Logo */}
         <Link href="/content/Home" className={styles.logoLink}>
           <div className={styles.logoContainer}>
             <Image
@@ -54,7 +60,6 @@ export default function Header() {
               className={styles.logoImage}
               priority
             />
-          
           </div>
         </Link>
 
@@ -62,28 +67,28 @@ export default function Header() {
         <nav className={styles.nav}>
           <Link 
             href="/content/Home" 
-            className={`${styles.navLink} ${isActive('/') ? styles.active : ''}`}
+            className={`${styles.navLink} ${isActive('/content/Home') ? styles.active : ''}`}
           >
             Inicio
           </Link>
           
           <Link 
             href="/content/tours" 
-            className={`${styles.navLink} ${isActive('/tours') ? styles.active : ''}`}
+            className={`${styles.navLink} ${isActive('/content/tours') ? styles.active : ''}`}
           >
             Tours
           </Link>
           
           <Link 
             href="/content/nosotros" 
-            className={`${styles.navLink} ${isActive('/nosotros') ? styles.active : ''}`}
+            className={`${styles.navLink} ${isActive('/content/nosotros') ? styles.active : ''}`}
           >
             Sobre nosotros
           </Link>
           
           <Link 
             href="/content/contactanos" 
-            className={`${styles.navLink} ${isActive('/contactanos') ? styles.active : ''}`}
+            className={`${styles.navLink} ${isActive('/content/contactanos') ? styles.active : ''}`}
           >
             Contáctanos
           </Link>
@@ -92,7 +97,7 @@ export default function Header() {
           {(user?.role === "admin" || user?.role === "super_admin") && (
             <Link 
               href="/admin" 
-              className={`${styles.navLink} ${styles.adminLink}`}
+              className={`${styles.navLink} ${styles.adminLink} ${isActive('/admin') ? styles.active : ''}`}
             >
               Panel Admin
             </Link>
@@ -100,10 +105,8 @@ export default function Header() {
         </nav>
 
         {/* Auth Section */}
-        {/* 2. ENVOLVER authSection para alinear el selector y los botones/avatar */}
         <div className={styles.authSection} style={{ display: 'flex', alignItems: 'center' }}>
           
-          {/* 3. COLOCAR EL SELECTOR DE IDIOMA AQUÍ */}
           <LanguageSwitcher />
 
           {!session ? (
@@ -138,7 +141,7 @@ export default function Header() {
                   <div className={styles.dropdownDivider}></div>
                   
                   <Link 
-                    href="/profile" 
+                    href="/content/profile" 
                     className={styles.dropdownItem}
                     onClick={() => setShowUserMenu(false)}
                   >
@@ -150,7 +153,7 @@ export default function Header() {
                   </Link>
 
                   <Link 
-                    href="/my-bookings" 
+                    href="/content/mis-reservas" 
                     className={styles.dropdownItem}
                     onClick={() => setShowUserMenu(false)}
                   >

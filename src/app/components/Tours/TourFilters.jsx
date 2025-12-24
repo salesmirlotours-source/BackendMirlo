@@ -1,5 +1,4 @@
 "use client";
-import styles from "./ToursCatalog.module.css";
 
 export default function TourFilters({ 
   filters = { query: "", country: "", duration: "", price: "", category: "" }, 
@@ -13,21 +12,43 @@ export default function TourFilters({
     }
   };
 
+  const clearFilters = () => {
+    setFilters({ query: "", country: "", duration: "", price: "", category: "" });
+  };
+
+  const hasFilters = filters.query || filters.country || filters.duration || filters.price || filters.category;
+
   return (
-    <div className={styles.filtersWrapper}>
+    <div style={{
+      backgroundColor: "white",
+      borderRadius: "16px",
+      padding: "30px",
+      marginBottom: "50px",
+      boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
+      border: "1px solid #eee",
+    }}>
       
-      {/* 1. Fila Superior: Búsqueda */}
-      <div className={styles.searchRow}>
-        <div className={styles.searchInputContainer}>
+      {/* Búsqueda */}
+      <div style={{ marginBottom: "25px" }}>
+        <div style={{
+          position: "relative",
+          maxWidth: "100%",
+        }}>
           <svg 
-            className={styles.searchIcon} 
+            style={{
+              position: "absolute",
+              left: "18px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: "20px",
+              height: "20px",
+              color: "#999",
+            }}
             xmlns="http://www.w3.org/2000/svg" 
             viewBox="0 0 24 24" 
             fill="none" 
             stroke="currentColor" 
-            strokeWidth="2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round"
+            strokeWidth="2"
           >
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -35,21 +56,59 @@ export default function TourFilters({
           <input
             type="text"
             name="query"
-            placeholder="Busca tours (ej: Selva, Andes...)"
+            placeholder="🔍 Busca por nombre, destino, actividad..."
             value={filters.query || ""}
             onChange={handleChange}
-            className={styles.searchInput}
+            style={{
+              width: "100%",
+              padding: "16px 20px 16px 50px",
+              border: "2px solid #e8e8e8",
+              borderRadius: "12px",
+              fontSize: "1rem",
+              backgroundColor: "#fafafa",
+              transition: "all 0.3s ease",
+              outline: "none",
+            }}
+            onFocus={(e) => {
+              e.target.style.borderColor = "#c59d5f";
+              e.target.style.backgroundColor = "#fff";
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = "#e8e8e8";
+              e.target.style.backgroundColor = "#fafafa";
+            }}
           />
         </div>
       </div>
 
-      {/* 2. Fila Inferior: Filtros Específicos */}
-      <div className={styles.controlsRow}>
+      {/* Filtros en grid */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+        gap: "20px",
+        alignItems: "end",
+      }}>
         
         {/* Duración */}
-        <div className={styles.controlGroup}>
-          <label className={styles.label}>Duración:</label>
-          <div className={styles.inputGroup}>
+        <div>
+          <label style={{
+            display: "block",
+            fontSize: "0.85rem",
+            fontWeight: "600",
+            color: "#555",
+            marginBottom: "8px",
+          }}>
+            📅 Duración mínima
+          </label>
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            backgroundColor: "#fafafa",
+            border: "2px solid #e8e8e8",
+            borderRadius: "10px",
+            padding: "12px 15px",
+            transition: "border 0.3s",
+          }}>
             <input
               type="number"
               name="duration"
@@ -57,16 +116,39 @@ export default function TourFilters({
               placeholder="0"
               value={filters.duration || ""}
               onChange={handleChange}
-              className={styles.numberInput}
+              style={{
+                border: "none",
+                background: "transparent",
+                width: "60px",
+                fontSize: "1rem",
+                outline: "none",
+                textAlign: "center",
+              }}
             />
-            <span className={styles.suffix}>días</span>
+            <span style={{ color: "#888", fontSize: "0.9rem", marginLeft: "5px" }}>días</span>
           </div>
         </div>
 
         {/* Precio */}
-        <div className={styles.controlGroup}>
-          <label className={styles.label}>Precio:</label>
-          <div className={styles.inputGroup}>
+        <div>
+          <label style={{
+            display: "block",
+            fontSize: "0.85rem",
+            fontWeight: "600",
+            color: "#555",
+            marginBottom: "8px",
+          }}>
+            💰 Precio máximo
+          </label>
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            backgroundColor: "#fafafa",
+            border: "2px solid #e8e8e8",
+            borderRadius: "10px",
+            padding: "12px 15px",
+          }}>
+            <span style={{ color: "#888", fontSize: "0.9rem", marginRight: "5px" }}>$</span>
             <input
               type="number"
               name="price"
@@ -74,49 +156,118 @@ export default function TourFilters({
               placeholder="0"
               value={filters.price || ""}
               onChange={handleChange}
-              className={styles.numberInput}
+              style={{
+                border: "none",
+                background: "transparent",
+                width: "80px",
+                fontSize: "1rem",
+                outline: "none",
+                textAlign: "center",
+              }}
             />
-            <span className={styles.suffix}>dólares</span>
+            <span style={{ color: "#888", fontSize: "0.9rem", marginLeft: "5px" }}>USD</span>
           </div>
         </div>
 
         {/* País */}
-        <div className={styles.controlGroup}>
-          <label className={styles.label}>País:</label>
-          <div className={styles.selectWrapper}>
-            <select
-              name="country"
-              value={filters.country || ""}
-              onChange={handleChange}
-              className={styles.selectInput}
-            >
-              <option value="">Todos los países</option>
-              <option value="Ecuador">Ecuador</option>
-              <option value="Perú">Perú</option>
-              <option value="Costa Rica">Costa Rica</option>
-            </select>
-          </div>
+        <div>
+          <label style={{
+            display: "block",
+            fontSize: "0.85rem",
+            fontWeight: "600",
+            color: "#555",
+            marginBottom: "8px",
+          }}>
+            📍 País
+          </label>
+          <select
+            name="country"
+            value={filters.country || ""}
+            onChange={handleChange}
+            style={{
+              width: "100%",
+              padding: "14px 15px",
+              border: "2px solid #e8e8e8",
+              borderRadius: "10px",
+              fontSize: "0.95rem",
+              backgroundColor: "#fafafa",
+              cursor: "pointer",
+              outline: "none",
+              appearance: "none",
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "right 15px center",
+            }}
+          >
+            <option value="">Todos los países</option>
+            <option value="Ecuador">🇪🇨 Ecuador</option>
+            <option value="Brasil">🇧🇷 Brasil</option>
+            <option value="Perú">🇵🇪 Perú</option>
+            <option value="Costa Rica">🇨🇷 Costa Rica</option>
+            <option value="Colombia">🇨🇴 Colombia</option>
+          </select>
         </div>
 
         {/* Tipo */}
-        <div className={styles.controlGroup}>
-          <label className={styles.label}>Tipo:</label>
-          <div className={styles.selectWrapper}>
-            <select
-              name="category"
-              value={filters.category || ""}
-              onChange={handleChange}
-              className={styles.selectInput}
-            >
-              <option value="">Seleccione opción</option>
-              <option value="Foto Tour">Foto Tour</option>
-              <option value="Wildlife">Wildlife</option>
-              <option value="Expedición">Expedición</option>
-            </select>
-          </div>
+        <div>
+          <label style={{
+            display: "block",
+            fontSize: "0.85rem",
+            fontWeight: "600",
+            color: "#555",
+            marginBottom: "8px",
+          }}>
+            🎯 Tipo de tour
+          </label>
+          <select
+            name="category"
+            value={filters.category || ""}
+            onChange={handleChange}
+            style={{
+              width: "100%",
+              padding: "14px 15px",
+              border: "2px solid #e8e8e8",
+              borderRadius: "10px",
+              fontSize: "0.95rem",
+              backgroundColor: "#fafafa",
+              cursor: "pointer",
+              outline: "none",
+              appearance: "none",
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "right 15px center",
+            }}
+          >
+            <option value="">Todos los tipos</option>
+            <option value="Foto Tour">📸 Foto Tour</option>
+            <option value="Wildlife">🦜 Wildlife</option>
+            <option value="Expedición">🏔️ Expedición</option>
+            <option value="Aventura">🚣 Aventura</option>
+          </select>
         </div>
-
       </div>
+
+      {/* Botón limpiar */}
+      {hasFilters && (
+        <div style={{ marginTop: "20px", textAlign: "right" }}>
+          <button
+            onClick={clearFilters}
+            style={{
+              background: "none",
+              border: "none",
+              color: "#c59d5f",
+              fontSize: "0.9rem",
+              cursor: "pointer",
+              fontWeight: "600",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+            }}
+          >
+            ✕ Limpiar filtros
+          </button>
+        </div>
+      )}
     </div>
   );
 }

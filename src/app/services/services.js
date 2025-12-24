@@ -82,6 +82,17 @@ export function logoutUser() {
     localStorage.removeItem("token");
   }
 }
+// En tu archivo services.js, agrega esta función:
+
+export async function adminDeleteIncluye(itemId, token) {
+  const res = await fetch(`${API_URL}/admin/incluye/${itemId}`, {
+    method: "DELETE",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+    },
+  });
+  return handleResponse(res);
+}
 
 /**
  * Obtiene el usuario actual a partir del token.
@@ -140,14 +151,8 @@ export async function fetchTourBySlug(slug) {
   return handleResponse(res); // { tour, comentarios }
 }
 
-export async function createConsulta(slug, payload) {
-  const res = await fetch(`${API_URL}/tours/${slug}/consulta`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  return handleResponse(res);
-}
+
+
 
 // ======================== COMENTARIOS (CLIENTE) ========================
 
@@ -540,4 +545,38 @@ export async function adminUpdateReserva(id, payload, token) {
     body: JSON.stringify(payload),
   });
   return handleResponse(res);
+}
+
+// Obtener detalle de una reserva específica (cliente)
+export async function fetchMiReserva(reservaId, token) {
+  const res = await fetch(`${API_URL}/reservas/${reservaId}`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+// =====================================================
+// AGREGAR A services.js
+// =====================================================
+
+/**
+ * Enviar consulta desde el formulario de contacto de un tour
+ * @param {string} slug - Slug del tour
+ * @param {object} data - { nombre, email, telefono, mensaje }
+ */
+export async function createConsulta(slug, data) {
+  const response = await fetch(`${API_URL}/tours/${slug}/consulta`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.message || "Error al enviar la consulta");
+  }
+
+  return response.json();
 }

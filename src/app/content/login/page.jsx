@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { signIn, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import styles from "./LoginPage.module.css";
 
-export default function LoginPage() {
+// ⭐ Componente interno que usa useSearchParams
+function LoginForm() {
   const router = useRouter();
-  const { status } = useSession();
+  const searchParams = useSearchParams();
+  const { data: session, status } = useSession();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -23,11 +25,28 @@ export default function LoginPage() {
   });
   const [showPassword, setShowPassword] = useState(false);
 
+  // Obtener URL de redirección (si viene de una página protegida)
+  const callbackUrl = searchParams.get("callbackUrl") || searchParams.get("redirect");
+
+  // Si ya está autenticado, redirigir
   useEffect(() => {
-    if (status === "authenticated") {
+    if (status === "authenticated" && session) {
+      if (callbackUrl && callbackUrl.startsWith("/admin")) {
+        const userRol = session.user?.rol;
+        if (userRol === "admin" || userRol === "super_admin") {
+          router.replace(callbackUrl);
+          return;
+        }
+      }
+      
+      if (callbackUrl && !callbackUrl.startsWith("/admin")) {
+        router.replace(callbackUrl);
+        return;
+      }
+
       router.replace("/content/Home");
     }
-  }, [status, router]);
+  }, [status, session, router, callbackUrl]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -101,7 +120,6 @@ export default function LoginPage() {
         showConfirmButton: false,
       });
 
-      router.replace("/");
       router.refresh();
       
     } catch (error) {
@@ -119,6 +137,15 @@ export default function LoginPage() {
     return (
       <div className={styles.loadingContainer}>
         <div className={styles.spinner}></div>
+      </div>
+    );
+  }
+
+  if (status === "authenticated") {
+    return (
+      <div className={styles.loadingContainer}>
+        <div className={styles.spinner}></div>
+        <p style={{ marginTop: "20px", color: "#666" }}>Redirigiendo...</p>
       </div>
     );
   }
@@ -201,7 +228,7 @@ export default function LoginPage() {
 
             <div className={styles.footer}>
               ¿Aún no tienes cuenta?{" "}
-              <Link href="/content/register" className={styles.link}>
+              <Link href="/auth/register" className={styles.link}>
                 Regístrate
               </Link>
             </div>
@@ -217,5 +244,23 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// ⭐ Componente principal envuelto en Suspense
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div style={{ 
+        display: "flex", 
+        justifyContent: "center", 
+        alignItems: "center", 
+        height: "100vh" 
+      }}>
+        <div>Cargando...</div>
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   );
 }
