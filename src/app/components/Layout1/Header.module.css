@@ -706,6 +706,32 @@
   color: #F4B000;
 }
 
+/* Mobile Language Selector */
+.mobileLanguage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid #E8E6D9;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #333;
+}
+
+.mobileLanguage svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+:global([data-theme="dark"]) .mobileLanguage {
+  border-color: #2a2a2a;
+  color: #e8e8e8;
+}
+
 /* Mobile User Section */
 .mobileUserSection {
   padding: 20px;
