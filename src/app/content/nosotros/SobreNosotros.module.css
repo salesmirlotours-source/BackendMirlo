@@ -246,97 +246,180 @@
   line-height: 1.6;
 }
 
-/* ========== NUESTROS GUÍAS ========== */
+/* ========== NUESTROS GUÍAS - MEJORADO ========== */
 .guias {
-  padding: 0 0 100px 0;
-  background: #fff;
+  padding: 100px 20px;
+  background: linear-gradient(180deg, #faf9f6 0%, #fff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.guias::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #C1A919 0%, #d4af37 50%, #C1A919 100%);
 }
 
 .guiasHeader {
-  background: #C1A919;
-  padding: 30px 20px;
+  text-align: center;
   margin-bottom: 60px;
 }
 
 .guiasTitle {
   font-family: Georgia, serif;
-  font-size: 2.5rem;
-  color: white;
-  text-align: center;
-  margin: 0;
+  font-size: 2.8rem;
+  color: #C1A919;
+  margin: 0 0 15px 0;
   font-weight: 400;
+  font-style: italic;
+}
+
+.guiasSubtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
 .guiasContainer {
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 0 20px;
 }
 
 .guiasGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 30px;
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
 }
 
 .guiaCard {
-  width: 100%;
-  max-width: 220px;
-  text-align: center;
+  width: 280px;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(193, 169, 25, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.guiaCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #C1A919 0%, #d4af37 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.guiaCard:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 60px rgba(193, 169, 25, 0.25);
+  border-color: rgba(193, 169, 25, 0.3);
+}
+
+.guiaCard:hover::before {
+  opacity: 1;
 }
 
 .guiaImageWrapper {
-  width: 180px;
-  height: 180px;
-  margin: 0 auto 15px;
-  border-radius: 20px;
+  width: 100%;
+  height: 300px;
+  position: relative;
   overflow: hidden;
-  border: 4px solid #C1A919;
-  box-shadow: 0 8px 25px rgba(193, 169, 25, 0.2);
-  transition: all 0.3s ease;
 }
 
-.guiaImageWrapper:hover {
-  transform: scale(1.05);
-  box-shadow: 0 12px 35px rgba(193, 169, 25, 0.3);
+.guiaImageWrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.guiaCard:hover .guiaImageWrapper::after {
+  opacity: 1;
 }
 
 .guiaImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.guiaCard:hover .guiaImage {
+  transform: scale(1.08);
 }
 
 .guiaInfo {
-  background: #C1A919;
-  padding: 12px 15px;
-  border-radius: 25px;
-  margin-top: -20px;
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 4px 15px rgba(193, 169, 25, 0.3);
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff 0%, #fdfbf7 100%);
 }
 
 .guiaNombre {
   font-family: Georgia, serif;
-  font-size: 1rem;
-  color: white;
-  margin: 0;
-  font-weight: 600;
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.guiaCard:hover .guiaNombre {
+  color: #C1A919;
 }
 
 .guiaEspecialidad {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.85);
-  margin: 5px 0 0 0;
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, #C1A919 0%, #d4af37 100%);
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin: 8px 0 0 0;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.guiaClickHint {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+}
+
+.guiaCard:hover .guiaClickHint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .loading, .noGuias {
   text-align: center;
   color: #888;
   font-size: 1.1rem;
-  padding: 40px;
+  padding: 60px 20px;
+  background: #f9f9f9;
+  border-radius: 16px;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 /* ========== CTA FINAL ========== */
@@ -413,19 +496,19 @@
     gap: 50px;
     text-align: center;
   }
-  
+
   .quienesTexto p {
     text-align: center;
   }
-  
+
   .quienesLogo {
     order: -1;
   }
-  
+
   .quienesLogo img {
     max-width: 280px;
   }
-  
+
   .valoresGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -435,25 +518,50 @@
   .heroTitle {
     font-size: 2.5rem;
   }
-  
+
   .quienesTitle {
     font-size: 2.2rem;
   }
-  
+
   .valoresGrid {
     grid-template-columns: 1fr;
     max-width: 400px;
     margin: 0 auto;
   }
-  
-  .guiasGrid {
-    grid-template-columns: repeat(2, 1fr);
+
+  /* Guías responsive tablet */
+  .guias {
+    padding: 80px 15px;
   }
-  
+
+  .guiasTitle {
+    font-size: 2.2rem;
+  }
+
+  .guiasGrid {
+    gap: 25px;
+  }
+
+  .guiaCard {
+    width: 260px;
+  }
+
+  .guiaImageWrapper {
+    height: 260px;
+  }
+
+  .guiaInfo {
+    padding: 20px;
+  }
+
+  .guiaNombre {
+    font-size: 1.15rem;
+  }
+
   .cta h2 {
     font-size: 2rem;
   }
-  
+
   .ctaButtons {
     flex-direction: column;
     align-items: center;
@@ -461,13 +569,39 @@
 }
 
 @media (max-width: 480px) {
-  .guiasGrid {
-    grid-template-columns: 1fr;
+  /* Guías responsive móvil */
+  .guias {
+    padding: 60px 10px;
   }
-  
+
+  .guiasTitle {
+    font-size: 1.9rem;
+  }
+
+  .guiasGrid {
+    gap: 20px;
+  }
+
+  .guiaCard {
+    width: 100%;
+    max-width: 320px;
+  }
+
   .guiaImageWrapper {
-    width: 150px;
-    height: 150px;
+    height: 280px;
+  }
+
+  .guiaInfo {
+    padding: 18px;
+  }
+
+  .guiaNombre {
+    font-size: 1.1rem;
+  }
+
+  .guiaEspecialidad {
+    font-size: 0.8rem;
+    padding: 5px 14px;
   }
 }
 /* ========== MODAL DE GUÍA ========== */
@@ -628,27 +762,350 @@
   .modalBody {
     grid-template-columns: 1fr;
   }
-  
+
   .modalImage {
     min-height: 250px;
     max-height: 300px;
   }
-  
+
   .modalImage img {
     border-radius: 20px 20px 0 0;
   }
-  
+
   .modalInfo {
     padding: 25px 20px;
   }
-  
+
   .modalNombre {
     font-size: 1.5rem;
   }
-  
+
   .modalClose {
     top: 10px;
     right: 10px;
     background: rgba(255, 255, 255, 0.9);
   }
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+
+/* Quiénes Somos */
+:global([data-theme="dark"]) .quienesSomos {
+  background: var(--background-page);
+}
+
+:global([data-theme="dark"]) .quienesTexto p {
+  color: var(--text-secondary);
+}
+
+/* Valores */
+:global([data-theme="dark"]) .valores {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .valorCard {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .valorCard:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .valorCard h3 {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .valorCard p {
+  color: var(--text-secondary);
+}
+
+/* Guías */
+:global([data-theme="dark"]) .guias {
+  background: linear-gradient(180deg, var(--background-section) 0%, var(--background-page) 100%);
+}
+
+:global([data-theme="dark"]) .guiasSubtitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .guiaCard {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .guiaCard:hover {
+  box-shadow: 0 25px 60px rgba(212, 188, 42, 0.2);
+  border-color: rgba(212, 188, 42, 0.3);
+}
+
+:global([data-theme="dark"]) .guiaInfo {
+  background: linear-gradient(180deg, var(--background-card) 0%, var(--background-section) 100%);
+}
+
+:global([data-theme="dark"]) .guiaNombre {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .guiaClickHint {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .loading,
+:global([data-theme="dark"]) .noGuias {
+  color: var(--text-muted);
+  background: var(--background-section);
+}
+
+/* CTA Final - Se adapta al modo oscuro */
+:global([data-theme="dark"]) .cta {
+  background: linear-gradient(135deg, #0a0a0a 0%, #161616 100%);
+}
+
+:global([data-theme="dark"]) .cta h2 {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .cta p {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .ctaPrimary {
+  background: var(--primary-gold);
+  box-shadow: 0 4px 20px rgba(212, 188, 42, 0.3);
+}
+
+:global([data-theme="dark"]) .ctaPrimary:hover {
+  box-shadow: 0 8px 30px rgba(212, 188, 42, 0.4);
+}
+
+:global([data-theme="dark"]) .ctaSecondary {
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .ctaSecondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary-gold);
+}
+
+/* Modal */
+:global([data-theme="dark"]) .modalContent {
+  background: var(--background-card);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+:global([data-theme="dark"]) .modalClose {
+  background: var(--background-section);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .modalClose:hover {
+  background: var(--primary-gold);
+  color: white;
+}
+
+:global([data-theme="dark"]) .modalNombre {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .modalDetalle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .modalDetalle strong {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .modalBio {
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .modalBio p {
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   SECCIONES LEGALES (Privacidad y Términos)
+   ========================================== */
+
+.legalSection {
+  padding: 80px 20px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.legalSection:nth-of-type(even) {
+  background: #faf9f6;
+}
+
+.legalContainer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.legalTitle {
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+  color: #C1A919;
+  text-align: center;
+  margin: 0 0 10px 0;
+  font-style: italic;
+}
+
+.legalUpdate {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0 0 40px 0;
+}
+
+.legalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.legalBlock {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  border-left: 4px solid #C1A919;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.legalSection:nth-of-type(even) .legalBlock {
+  background: #fff;
+}
+
+.legalBlock h3 {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  color: #333;
+  margin: 0 0 15px 0;
+  font-weight: 600;
+}
+
+.legalBlock p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.8;
+  margin: 0 0 12px 0;
+}
+
+.legalBlock p:last-child {
+  margin-bottom: 0;
+}
+
+.legalBlock ul {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+}
+
+.legalBlock li {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.legalBlock li::marker {
+  color: #C1A919;
+}
+
+.legalBlock li strong {
+  color: #333;
+}
+
+.legalLink {
+  color: #C1A919;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.legalLink:hover {
+  color: #a08915;
+  text-decoration: underline;
+}
+
+/* Legal Sections Responsive */
+@media (max-width: 768px) {
+  .legalSection {
+    padding: 60px 15px;
+  }
+
+  .legalTitle {
+    font-size: 1.8rem;
+  }
+
+  .legalBlock {
+    padding: 20px;
+  }
+
+  .legalBlock h3 {
+    font-size: 1.05rem;
+  }
+
+  .legalBlock p,
+  .legalBlock li {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .legalSection {
+    padding: 50px 12px;
+  }
+
+  .legalTitle {
+    font-size: 1.5rem;
+  }
+
+  .legalBlock {
+    padding: 18px 15px;
+    border-left-width: 3px;
+  }
+}
+
+/* Legal Sections - Modo Oscuro */
+:global([data-theme="dark"]) .legalSection {
+  background: var(--background-page);
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .legalSection:nth-of-type(even) {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .legalUpdate {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .legalBlock {
+  background: var(--background-card);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .legalSection:nth-of-type(even) .legalBlock {
+  background: var(--background-card);
+}
+
+:global([data-theme="dark"]) .legalBlock h3 {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .legalBlock p,
+:global([data-theme="dark"]) .legalBlock li {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .legalBlock li strong {
+  color: var(--text-main);
 }

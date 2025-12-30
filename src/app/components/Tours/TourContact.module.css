@@ -251,3 +251,138 @@
     padding: 12px;
   }
 }
+
+/* ==========================================
+   MODO OSCURO - DISEÑO MEJORADO
+   ========================================== */
+
+/* Lado izquierdo (Logo) - Fondo oscuro elegante */
+:global([data-theme="dark"]) .leftSide {
+  background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+}
+
+:global([data-theme="dark"]) .contactInfo {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px 25px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+:global([data-theme="dark"]) .contactInfo p {
+  color: var(--text-secondary);
+}
+
+/* Lado derecho (Formulario) - Gradiente dorado elegante */
+:global([data-theme="dark"]) .rightSide {
+  background: linear-gradient(135deg, #8B7A12 0%, #6d5f0e 50%, #5a4e0c 100%);
+  position: relative;
+}
+
+:global([data-theme="dark"]) .rightSide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(255,255,255,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .formTitle {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .formSubtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+:global([data-theme="dark"]) .label {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .required {
+  color: #ffd9d9;
+}
+
+/* Inputs en modo oscuro - Estilo elegante */
+:global([data-theme="dark"]) .input,
+:global([data-theme="dark"]) .textarea {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #1a1a1a;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .input:focus,
+:global([data-theme="dark"]) .textarea:focus {
+  border-color: #f5d996;
+  box-shadow: 0 0 0 4px rgba(245, 217, 150, 0.3), 0 4px 15px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+}
+
+:global([data-theme="dark"]) .input::placeholder,
+:global([data-theme="dark"]) .textarea::placeholder {
+  color: #888888;
+}
+
+:global([data-theme="dark"]) .input:disabled,
+:global([data-theme="dark"]) .textarea:disabled {
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #666666;
+}
+
+/* Error states en modo oscuro */
+:global([data-theme="dark"]) .inputError {
+  border-color: #ff6b6b !important;
+  background-color: #fff5f5 !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2), 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+:global([data-theme="dark"]) .errorText {
+  color: #ffd6d6;
+  background: rgba(255, 107, 107, 0.15);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+:global([data-theme="dark"]) .charCount {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Botón submit - Estilo premium */
+:global([data-theme="dark"]) .submitButton {
+  background: linear-gradient(135deg, #f5d996 0%, #e8c56a 100%);
+  color: #1a1a1a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  font-weight: 700;
+}
+
+:global([data-theme="dark"]) .submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fff0c4 0%, #f5d996 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="dark"]) .submitButton:disabled {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+
+:global([data-theme="dark"]) .spinner {
+  border-color: rgba(0, 0, 0, 0.2);
+  border-top-color: #1a1a1a;
+}
+
+:global([data-theme="dark"]) .privacyNote {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(0, 0, 0, 0.15);
+  padding: 12px 20px;
+  border-radius: 30px;
+  margin-top: 20px;
+}

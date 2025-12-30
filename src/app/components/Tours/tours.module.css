@@ -312,3 +312,374 @@
     font-size: 2rem;
   }
 }
+/* Agrega estos estilos a tu archivo tours.module.css (o el CSS que ya tienes) */
+
+/* Loading state */
+.loadingContainer {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.loadingIcon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Grid de tours - CENTRADO Y RESPONSIVE */
+.toursGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Tarjeta de tour - MEJORADA */
+.tourCard {
+  background: linear-gradient(145deg, #ffffff 0%, #fdfbf7 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(197, 157, 95, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.tourCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #c59d5f 0%, #d4af37 50%, #c59d5f 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tourCard:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(197, 157, 95, 0.2);
+  border-color: rgba(197, 157, 95, 0.3);
+}
+
+.tourCard:hover::before {
+  opacity: 1;
+}
+
+/* Imagen del tour - MEJORADA */
+.tourImageWrapper {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.tourImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tourCard:hover .tourImage {
+  transform: scale(1.08);
+}
+
+.countryBadge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 100%);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(10px);
+}
+
+/* Contenido de la tarjeta - MEJORADO */
+.tourCardBody {
+  padding: 28px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tourTitle {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.tourCard:hover .tourTitle {
+  color: #c59d5f;
+}
+
+.tourMeta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.activityLevel {
+  background: linear-gradient(135deg, #f8f4ec 0%, #f0e8d8 100%);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8b7355;
+  border: 1px solid rgba(197, 157, 95, 0.2);
+}
+
+/* Precio - MEJORADO */
+.priceContainer {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  background: linear-gradient(135deg, #fdfbf7 0%, #f8f4ec 100%);
+  border-radius: 12px;
+}
+
+.priceLabel {
+  color: #999;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.priceAmount {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #c59d5f 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.priceCurrency {
+  color: #aaa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Botón de detalles - MEJORADO */
+.detailsButton {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #c59d5f 0%, #d4af37 50%, #c59d5f 100%);
+  background-size: 200% 200%;
+  color: white;
+  text-decoration: none;
+  padding: 15px 0;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(197, 157, 95, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detailsButton:hover {
+  background-position: 100% 0;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(197, 157, 95, 0.45);
+}
+
+/* Sin resultados */
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  color: #666;
+}
+
+.noResultsIcon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.noResultsText {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.noResultsHint {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* ============================================
+   RESPONSIVE - TOURS GRID
+   ============================================ */
+
+/* Tablets grandes y laptops pequeñas */
+@media (max-width: 1200px) {
+  .toursGrid {
+    gap: 30px;
+    padding: 15px;
+  }
+
+  .tourCard {
+    width: 340px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .toursGrid {
+    gap: 25px;
+  }
+
+  .tourCard {
+    width: 320px;
+  }
+
+  .tourImageWrapper {
+    height: 200px;
+  }
+
+  .tourCardBody {
+    padding: 22px;
+  }
+
+  .tourTitle {
+    font-size: 1.25rem;
+  }
+
+  .priceAmount {
+    font-size: 1.9rem;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  .toursGrid {
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .tourCard {
+    width: calc(50% - 10px);
+    min-width: 280px;
+    max-width: 350px;
+    border-radius: 16px;
+  }
+
+  .tourImageWrapper {
+    height: 180px;
+  }
+
+  .tourCardBody {
+    padding: 20px;
+  }
+
+  .tourTitle {
+    font-size: 1.15rem;
+  }
+
+  .tourMeta {
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  .priceContainer {
+    padding: 10px;
+  }
+
+  .priceAmount {
+    font-size: 1.7rem;
+  }
+
+  .detailsButton {
+    padding: 13px 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .toursGrid {
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .tourCard {
+    width: 100%;
+    max-width: 360px;
+    min-width: unset;
+    border-radius: 14px;
+  }
+
+  .tourImageWrapper {
+    height: 200px;
+  }
+
+  .countryBadge {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+
+  .tourCardBody {
+    padding: 18px;
+  }
+
+  .tourTitle {
+    font-size: 1.1rem;
+  }
+
+  .priceAmount {
+    font-size: 1.6rem;
+  }
+
+  .detailsButton {
+    padding: 12px 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+
+  .loadingContainer {
+    padding: 40px 15px;
+  }
+
+  .noResults {
+    padding: 40px 15px;
+    border-radius: 12px;
+  }
+
+  .noResultsIcon {
+    font-size: 2.5rem;
+  }
+
+  .noResultsText {
+    font-size: 1rem;
+  }
+}

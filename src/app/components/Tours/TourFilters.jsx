@@ -1,8 +1,8 @@
 "use client";
 
-export default function TourFilters({ 
-  filters = { query: "", country: "", duration: "", price: "", category: "" }, 
-  setFilters 
+export default function TourFilters({
+  filters = { query: "", country: "", duration: "", price: "", category: "" },
+  setFilters
 }) {
 
   const handleChange = (e) => {
@@ -20,21 +20,21 @@ export default function TourFilters({
 
   return (
     <div style={{
-      backgroundColor: "white",
+      backgroundColor: "var(--background-card)",
       borderRadius: "16px",
       padding: "30px",
       marginBottom: "50px",
-      boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-      border: "1px solid #eee",
+      boxShadow: "var(--shadow-md)",
+      border: "1px solid var(--border-color)",
     }}>
-      
+
       {/* Búsqueda */}
       <div style={{ marginBottom: "25px" }}>
         <div style={{
           position: "relative",
           maxWidth: "100%",
         }}>
-          <svg 
+          <svg
             style={{
               position: "absolute",
               left: "18px",
@@ -42,12 +42,12 @@ export default function TourFilters({
               transform: "translateY(-50%)",
               width: "20px",
               height: "20px",
-              color: "#999",
+              color: "var(--text-muted)",
             }}
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
             strokeWidth="2"
           >
             <circle cx="11" cy="11" r="8"></circle>
@@ -62,20 +62,21 @@ export default function TourFilters({
             style={{
               width: "100%",
               padding: "16px 20px 16px 50px",
-              border: "2px solid #e8e8e8",
+              border: "2px solid var(--border-color)",
               borderRadius: "12px",
               fontSize: "1rem",
-              backgroundColor: "#fafafa",
+              backgroundColor: "var(--background-input)",
+              color: "var(--text-main)",
               transition: "all 0.3s ease",
               outline: "none",
             }}
             onFocus={(e) => {
-              e.target.style.borderColor = "#c59d5f";
-              e.target.style.backgroundColor = "#fff";
+              e.target.style.borderColor = "var(--primary-gold)";
+              e.target.style.boxShadow = "0 0 0 3px rgba(193, 169, 25, 0.15)";
             }}
             onBlur={(e) => {
-              e.target.style.borderColor = "#e8e8e8";
-              e.target.style.backgroundColor = "#fafafa";
+              e.target.style.borderColor = "var(--border-color)";
+              e.target.style.boxShadow = "none";
             }}
           />
         </div>
@@ -88,14 +89,14 @@ export default function TourFilters({
         gap: "20px",
         alignItems: "end",
       }}>
-        
+
         {/* Duración */}
         <div>
           <label style={{
             display: "block",
             fontSize: "0.85rem",
             fontWeight: "600",
-            color: "#555",
+            color: "var(--text-secondary)",
             marginBottom: "8px",
           }}>
             📅 Duración mínima
@@ -103,8 +104,8 @@ export default function TourFilters({
           <div style={{
             display: "flex",
             alignItems: "center",
-            backgroundColor: "#fafafa",
-            border: "2px solid #e8e8e8",
+            backgroundColor: "var(--background-input)",
+            border: "2px solid var(--border-color)",
             borderRadius: "10px",
             padding: "12px 15px",
             transition: "border 0.3s",
@@ -119,13 +120,14 @@ export default function TourFilters({
               style={{
                 border: "none",
                 background: "transparent",
+                color: "var(--text-main)",
                 width: "60px",
                 fontSize: "1rem",
                 outline: "none",
                 textAlign: "center",
               }}
             />
-            <span style={{ color: "#888", fontSize: "0.9rem", marginLeft: "5px" }}>días</span>
+            <span style={{ color: "var(--text-light)", fontSize: "0.9rem", marginLeft: "5px" }}>días</span>
           </div>
         </div>
 
@@ -135,7 +137,7 @@ export default function TourFilters({
             display: "block",
             fontSize: "0.85rem",
             fontWeight: "600",
-            color: "#555",
+            color: "var(--text-secondary)",
             marginBottom: "8px",
           }}>
             💰 Precio máximo
@@ -143,12 +145,12 @@ export default function TourFilters({
           <div style={{
             display: "flex",
             alignItems: "center",
-            backgroundColor: "#fafafa",
-            border: "2px solid #e8e8e8",
+            backgroundColor: "var(--background-input)",
+            border: "2px solid var(--border-color)",
             borderRadius: "10px",
             padding: "12px 15px",
           }}>
-            <span style={{ color: "#888", fontSize: "0.9rem", marginRight: "5px" }}>$</span>
+            <span style={{ color: "var(--text-light)", fontSize: "0.9rem", marginRight: "5px" }}>$</span>
             <input
               type="number"
               name="price"
@@ -159,13 +161,14 @@ export default function TourFilters({
               style={{
                 border: "none",
                 background: "transparent",
+                color: "var(--text-main)",
                 width: "80px",
                 fontSize: "1rem",
                 outline: "none",
                 textAlign: "center",
               }}
             />
-            <span style={{ color: "#888", fontSize: "0.9rem", marginLeft: "5px" }}>USD</span>
+            <span style={{ color: "var(--text-light)", fontSize: "0.9rem", marginLeft: "5px" }}>USD</span>
           </div>
         </div>
 
@@ -175,7 +178,7 @@ export default function TourFilters({
             display: "block",
             fontSize: "0.85rem",
             fontWeight: "600",
-            color: "#555",
+            color: "var(--text-secondary)",
             marginBottom: "8px",
           }}>
             📍 País
@@ -187,14 +190,15 @@ export default function TourFilters({
             style={{
               width: "100%",
               padding: "14px 15px",
-              border: "2px solid #e8e8e8",
+              border: "2px solid var(--border-color)",
               borderRadius: "10px",
               fontSize: "0.95rem",
-              backgroundColor: "#fafafa",
+              backgroundColor: "var(--background-input)",
+              color: "var(--text-main)",
               cursor: "pointer",
               outline: "none",
               appearance: "none",
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23808080' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
               backgroundRepeat: "no-repeat",
               backgroundPosition: "right 15px center",
             }}
@@ -214,7 +218,7 @@ export default function TourFilters({
             display: "block",
             fontSize: "0.85rem",
             fontWeight: "600",
-            color: "#555",
+            color: "var(--text-secondary)",
             marginBottom: "8px",
           }}>
             🎯 Tipo de tour
@@ -226,14 +230,15 @@ export default function TourFilters({
             style={{
               width: "100%",
               padding: "14px 15px",
-              border: "2px solid #e8e8e8",
+              border: "2px solid var(--border-color)",
               borderRadius: "10px",
               fontSize: "0.95rem",
-              backgroundColor: "#fafafa",
+              backgroundColor: "var(--background-input)",
+              color: "var(--text-main)",
               cursor: "pointer",
               outline: "none",
               appearance: "none",
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23808080' d='M6 8L1 3h10z'/%3E%3C/svg%3E")`,
               backgroundRepeat: "no-repeat",
               backgroundPosition: "right 15px center",
             }}
@@ -255,7 +260,7 @@ export default function TourFilters({
             style={{
               background: "none",
               border: "none",
-              color: "#c59d5f",
+              color: "var(--primary-gold)",
               fontSize: "0.9rem",
               cursor: "pointer",
               fontWeight: "600",

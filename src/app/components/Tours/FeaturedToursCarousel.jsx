@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import styles from "./FeaturedToursCarousel.module.css";
-import { fetchTours } from "@/app/services/services"; 
+import { fetchTours } from "@/app/services/services";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -45,6 +45,10 @@ export default function FeaturedToursCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFallback, setIsFallback] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [slideDirection, setSlideDirection] = useState("next");
+  const intervalRef = useRef(null);
 
   useEffect(() => {
     async function loadTours() {
@@ -69,20 +73,52 @@ export default function FeaturedToursCarousel() {
     loadTours();
   }, []);
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % tours.length);
-  };
+  // Auto-play cada 5 segundos
+  useEffect(() => {
+    if (tours.length === 0 || isPaused) return;
 
-  const prevSlide = () => {
+    intervalRef.current = setInterval(() => {
+      setSlideDirection("next");
+      setIsAnimating(true);
+      setCurrentIndex((prev) => (prev + 1) % tours.length);
+      setTimeout(() => setIsAnimating(false), 600);
+    }, 5000);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [tours.length, isPaused]);
+
+  const nextSlide = useCallback(() => {
+    if (isAnimating) return;
+    setSlideDirection("next");
+    setIsAnimating(true);
+    setCurrentIndex((prev) => (prev + 1) % tours.length);
+    setTimeout(() => setIsAnimating(false), 600);
+  }, [tours.length, isAnimating]);
+
+  const prevSlide = useCallback(() => {
+    if (isAnimating) return;
+    setSlideDirection("prev");
+    setIsAnimating(true);
     setCurrentIndex((prev) => (prev - 1 + tours.length) % tours.length);
-  };
+    setTimeout(() => setIsAnimating(false), 600);
+  }, [tours.length, isAnimating]);
+
+  const goToSlide = useCallback((index) => {
+    if (isAnimating || index === currentIndex) return;
+    setSlideDirection(index > currentIndex ? "next" : "prev");
+    setIsAnimating(true);
+    setCurrentIndex(index);
+    setTimeout(() => setIsAnimating(false), 600);
+  }, [currentIndex, isAnimating]);
 
   const getVisibleTours = () => {
     if (!tours.length) return [];
     const visible = [];
     for (let i = 0; i < 3; i++) {
         const index = (currentIndex + i) % tours.length;
-        visible.push(tours[index]);
+        visible.push({ ...tours[index], position: i });
     }
     return visible;
   };
@@ -96,11 +132,20 @@ export default function FeaturedToursCarousel() {
   };
 
   if (loading) {
-    return <section className={styles.sectionLoading}><div>Cargando experiencias...</div></section>;
+    return (
+      <section className={styles.sectionLoading}>
+        <div className={styles.loadingSpinner}></div>
+        <p>Cargando experiencias...</p>
+      </section>
+    );
   }
 
   return (
-    <section className={styles.section}>
+    <section
+      className={styles.section}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className={styles.header}>
         <h2 className={styles.title}>Tours Destacados</h2>
         <div className={styles.separator}></div>
@@ -111,21 +156,34 @@ export default function FeaturedToursCarousel() {
 
       <div className={styles.carouselContainer}>
         {/* Flecha Izquierda */}
-        <button className={`${styles.arrow} ${styles.arrowLeft}`} onClick={prevSlide} aria-label="Anterior">
+        <button
+          className={`${styles.arrow} ${styles.arrowLeft}`}
+          onClick={prevSlide}
+          aria-label="Anterior"
+          disabled={isAnimating}
+        >
            &#10094;
         </button>
 
         {/* Cards Wrapper */}
-        <div className={styles.cardsWrapper}>
+        <div className={`${styles.cardsWrapper} ${isAnimating ? styles.animating : ""}`}>
           {visibleTours.map((tour, idx) => (
-            <div key={`${tour.id}-${idx}`} className={styles.card}>
-              
+            <div
+              key={`${tour.id}-${currentIndex}-${idx}`}
+              className={`${styles.card} ${styles.cardAnimated}`}
+              style={{
+                animationDelay: `${idx * 0.1}s`,
+                "--card-index": idx
+              }}
+            >
+
               <div className={styles.imageWrapper}>
                 <img
                   src={getImageUrl(tour.banner_url || tour.foto_portada)}
                   alt={tour.nombre}
                   className={styles.cardImage}
                 />
+                <div className={styles.imageOverlay}></div>
                 <div className={styles.badges}>
                     {tour.pais && <span className={styles.countryBadge}>{tour.pais}</span>}
                     {tour.nivel_actividad && (
@@ -138,7 +196,7 @@ export default function FeaturedToursCarousel() {
 
               <div className={styles.cardBody}>
                 <h3 className={styles.cardTitle}>{tour.nombre}</h3>
-                
+
                 <div className={styles.metaInfo}>
                     <span>⏱ {tour.duracion_dias || tour.duracion} días</span>
                     <span className={styles.priceHighlight}>
@@ -156,9 +214,36 @@ export default function FeaturedToursCarousel() {
         </div>
 
         {/* Flecha Derecha */}
-        <button className={`${styles.arrow} ${styles.arrowRight}`} onClick={nextSlide} aria-label="Siguiente">
+        <button
+          className={`${styles.arrow} ${styles.arrowRight}`}
+          onClick={nextSlide}
+          aria-label="Siguiente"
+          disabled={isAnimating}
+        >
           &#10095;
         </button>
+      </div>
+
+      {/* Indicadores de navegación (dots) */}
+      {tours.length > 3 && (
+        <div className={styles.dotsContainer}>
+          {tours.map((_, index) => (
+            <button
+              key={index}
+              className={`${styles.dot} ${index === currentIndex ? styles.dotActive : ""}`}
+              onClick={() => goToSlide(index)}
+              aria-label={`Ir al tour ${index + 1}`}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Barra de progreso del auto-play */}
+      <div className={styles.progressContainer}>
+        <div
+          className={`${styles.progressBar} ${isPaused ? styles.progressPaused : ""}`}
+          key={currentIndex}
+        ></div>
       </div>
 
       {isFallback && (

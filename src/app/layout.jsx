@@ -1,11 +1,7 @@
 // src/app/layout.jsx
 
-// 1. CAMBIAMOS LAS IMPORTACIONES DIRECTAS POR LOS WRAPPERS
-// import Footer from "./components/Layout1/Footer";  <-- BORRAR O COMENTAR
-// import Header from "./components/Layout1/Header";  <-- BORRAR O COMENTAR
-
-import HeaderWrapper from "./components/reutilizables/HeaderWrapper"; // <-- NUEVO
-import FooterWrapper from "./components/reutilizables/FooterWrapper"; // <-- NUEVO
+import HeaderWrapper from "./components/reutilizables/HeaderWrapper";
+import FooterWrapper from "./components/reutilizables/FooterWrapper";
 
 import "./globals.css";
 import { Providers } from "./providers";
@@ -18,44 +14,45 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" suppressHydrationWarning={true}> 
-      <body>
+    <html lang="es" suppressHydrationWarning={true} translate="no"> 
+      <head>
+        <meta name="google" content="notranslate" />
+      </head>
+      <body suppressHydrationWarning={true} className="notranslate">
         <Providers>
-          <div className="app-container">
-            
-            {/* 2. USAMOS EL WRAPPER EN LUGAR DEL COMPONENTE DIRECTO */}
+          <div className="app-container translate" suppressHydrationWarning={true}>
             <HeaderWrapper />
-            
-            <main className="main-content">
+            <main className="main-content" suppressHydrationWarning={true}>
               {children}
             </main>
-            
-            {/* 3. LO MISMO PARA EL FOOTER */}
             <FooterWrapper />
-            
           </div>
         </Providers>
 
-        {/* Scripts de Google Translate (SE MANTIENEN IGUAL) */}
+        {/* Contenedor de Google Translate - fuera del flujo de React */}
+        <div id="google_translate_element" style={{ display: 'none' }}></div>
+
+        {/* Scripts de Google Translate - cargar al final */}
         <Script
           id="google-translate-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         >
           {`
             function googleTranslateElementInit() {
-              new google.translate.TranslateElement({
-                pageLanguage: 'es',
-                autoDisplay: false,
-                includedLanguages: 'en,es,fr,de',
-              }, 'google_translate_element');
+              if (typeof google !== 'undefined' && google.translate) {
+                new google.translate.TranslateElement({
+                  pageLanguage: 'es',
+                  autoDisplay: false,
+                  includedLanguages: 'en,es,fr,de',
+                }, 'google_translate_element');
+              }
             }
           `}
         </Script>
         <Script
           src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <div id="google_translate_element" style={{ display: 'none' }}></div>
       </body>
     </html>
   );

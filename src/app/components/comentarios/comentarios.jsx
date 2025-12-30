@@ -95,7 +95,7 @@ export default function TourComentarios({ tourId, comentariosAprobados = [] }) {
             <p style={{ margin: "0 0 20px 0", color: "#666" }}>
               Inicia sesión para compartir tu opinión y ayudar a otros viajeros
             </p>
-            <Link href={`/auth/login?redirect=/content/tours/${tourId}`} style={loginBtnStyle}>
+            <Link href={`/content/login?redirect=/content/tours/${tourId}`} style={loginBtnStyle}>
               Iniciar Sesión
             </Link>
           </div>

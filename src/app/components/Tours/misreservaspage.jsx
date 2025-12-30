@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { fetchMisReservas } from "@/app/services/services";
 import Swal from "sweetalert2";
+import styles from "./MisReservas.module.css";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -36,7 +37,7 @@ export default function MisReservasPage() {
     if (status === "loading") return;
     
     if (status === "unauthenticated" || !session) {
-      router.push("/auth/login?redirect=/content/mis-reservas");
+      router.push("/content/login?redirect=/content/mis-reservas");
       return;
     }
 
@@ -73,52 +74,52 @@ export default function MisReservasPage() {
 
   if (status === "loading" || loading) {
     return (
-      <div style={loadingContainerStyle}>
-        <div style={spinnerStyle}></div>
+      <div className={styles.loadingContainer}>
+        <div className={styles.spinner}></div>
         <p>Cargando tus reservas...</p>
       </div>
     );
   }
 
   return (
-    <div style={pageContainerStyle}>
+    <div className={styles.pageContainer}>
       {/* HEADER */}
-      <div style={headerStyle}>
-        <div style={headerContentStyle}>
-          <h1 style={titleStyle}>🎒 Mis Reservas</h1>
-          <p style={subtitleStyle}>
+      <div className={styles.header}>
+        <div className={styles.headerContent}>
+          <h1 className={styles.title}>🎒 Mis Reservas</h1>
+          <p className={styles.subtitle}>
             Gestiona tus viajes y aventuras
           </p>
         </div>
-        <Link href="/content/tours" style={newReservaBtnStyle}>
+        <Link href="/content/tours" className={styles.newReservaBtn}>
           ➕ Nueva Reserva
         </Link>
       </div>
 
       {/* STATS RÁPIDOS */}
-      <div style={statsContainerStyle}>
-        <div style={statCardStyle}>
-          <span style={statNumberStyle}>{reservas.length}</span>
-          <span style={statLabelStyle}>Total Reservas</span>
+      <div className={styles.statsContainer}>
+        <div className={styles.statCard}>
+          <span className={styles.statNumber}>{reservas.length}</span>
+          <span className={styles.statLabel}>Total Reservas</span>
         </div>
-        <div style={{...statCardStyle, borderColor: "#28a745"}}>
-          <span style={{...statNumberStyle, color: "#28a745"}}>
+        <div className={styles.statCardGreen}>
+          <span className={styles.statNumberGreen}>
             {reservas.filter(r => r.estado_reserva === "confirmada").length}
           </span>
-          <span style={statLabelStyle}>Confirmadas</span>
+          <span className={styles.statLabel}>Confirmadas</span>
         </div>
-        <div style={{...statCardStyle, borderColor: "#f0ad4e"}}>
-          <span style={{...statNumberStyle, color: "#f0ad4e"}}>
+        <div className={styles.statCardOrange}>
+          <span className={styles.statNumberOrange}>
             {reservas.filter(r => r.estado_reserva === "pre_reserva").length}
           </span>
-          <span style={statLabelStyle}>Pendientes</span>
+          <span className={styles.statLabel}>Pendientes</span>
         </div>
       </div>
 
       {/* FILTROS */}
-      <div style={filtrosContainerStyle}>
-        <span style={{ fontWeight: "bold", color: "#666" }}>Filtrar por:</span>
-        <div style={filtrosBtnsStyle}>
+      <div className={styles.filtrosContainer}>
+        <span className={styles.filtrosLabel}>Filtrar por:</span>
+        <div className={styles.filtrosBtns}>
           {[
             { value: "todas", label: "Todas" },
             { value: "pre_reserva", label: "⏳ Pendientes" },
@@ -128,11 +129,7 @@ export default function MisReservasPage() {
             <button
               key={f.value}
               onClick={() => setFiltroEstado(f.value)}
-              style={{
-                ...filtroBtnStyle,
-                background: filtroEstado === f.value ? "#C1A919" : "white",
-                color: filtroEstado === f.value ? "white" : "#666",
-              }}
+              className={filtroEstado === f.value ? styles.filtroBtnActive : styles.filtroBtn}
             >
               {f.label}
             </button>
@@ -142,19 +139,19 @@ export default function MisReservasPage() {
 
       {/* CONTENIDO */}
       {reservas.length === 0 ? (
-        <div style={emptyStateStyle}>
-          <span style={{ fontSize: "4rem" }}>🏝️</span>
+        <div className={styles.emptyState}>
+          <span className={styles.emptyIcon}>🏝️</span>
           <h2>¡Aún no tienes reservas!</h2>
           <p>Explora nuestros tours y reserva tu próxima aventura</p>
-          <Link href="/content/tours" style={exploreBtnStyle}>
+          <Link href="/content/tours" className={styles.exploreBtn}>
             🔍 Explorar Tours
           </Link>
         </div>
       ) : reservasFiltradas.length === 0 ? (
-        <div style={emptyStateStyle}>
-          <span style={{ fontSize: "3rem" }}>🔍</span>
+        <div className={styles.emptyState}>
+          <span className={styles.emptyIconSmall}>🔍</span>
           <h3>No hay reservas con este filtro</h3>
-          <button onClick={() => setFiltroEstado("todas")} style={exploreBtnStyle}>
+          <button onClick={() => setFiltroEstado("todas")} className={styles.exploreBtn}>
             Ver todas
           </button>
         </div>
@@ -162,9 +159,9 @@ export default function MisReservasPage() {
         <>
           {/* RESERVAS ACTIVAS */}
           {reservasActivas.length > 0 && (
-            <section style={{ marginBottom: "40px" }}>
-              <h2 style={sectionTitleStyle}>📅 Próximos Viajes</h2>
-              <div style={reservasGridStyle}>
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>📅 Próximos Viajes</h2>
+              <div className={styles.reservasGrid}>
                 {reservasActivas.map(reserva => (
                   <ReservaCard key={reserva.id} reserva={reserva} onUpdate={loadReservas} token={token} />
                 ))}
@@ -175,8 +172,8 @@ export default function MisReservasPage() {
           {/* RESERVAS PASADAS */}
           {reservasPasadas.length > 0 && (
             <section>
-              <h2 style={{...sectionTitleStyle, color: "#999"}}>📜 Historial</h2>
-              <div style={reservasGridStyle}>
+              <h2 className={styles.sectionTitlePast}>📜 Historial</h2>
+              <div className={styles.reservasGrid}>
                 {reservasPasadas.map(reserva => (
                   <ReservaCard key={reserva.id} reserva={reserva} onUpdate={loadReservas} token={token} isPast />
                 ))}
@@ -187,14 +184,14 @@ export default function MisReservasPage() {
       )}
 
       {/* INFO DE CONTACTO */}
-      <div style={contactInfoStyle}>
+      <div className={styles.contactInfo}>
         <h3>¿Necesitas ayuda con tu reserva?</h3>
         <p>Contáctanos por WhatsApp o correo electrónico</p>
-        <div style={{ display: "flex", gap: "15px", justifyContent: "center", marginTop: "15px" }}>
-          <a href="https://wa.me/593999999999" target="_blank" rel="noopener noreferrer" style={contactBtnStyle}>
+        <div className={styles.contactBtns}>
+          <a href="https://wa.me/593999999999" target="_blank" rel="noopener noreferrer" className={styles.contactBtn}>
             📱 WhatsApp
           </a>
-          <a href="mailto:info@mirlotours.com" style={{...contactBtnStyle, background: "#C1A919"}}>
+          <a href="mailto:info@mirlotours.com" className={styles.contactBtnEmail}>
             ✉️ Email
           </a>
         </div>
@@ -207,7 +204,6 @@ export default function MisReservasPage() {
 // COMPONENTE CARD DE RESERVA
 // ==========================================
 function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
-  const router = useRouter();
   const estadoReserva = ESTADOS_RESERVA[reserva.estado_reserva] || ESTADOS_RESERVA.pre_reserva;
   const estadoPago = ESTADOS_PAGO[reserva.estado_pago] || ESTADOS_PAGO.pendiente;
 
@@ -251,26 +247,24 @@ function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
   };
 
   return (
-    <div style={{
-      ...cardStyle,
-      opacity: isPast ? 0.7 : 1,
-      borderLeftColor: estadoReserva.color,
-    }}>
+    <div
+      className={isPast ? styles.cardPast : styles.card}
+      style={{ borderLeftColor: estadoReserva.color }}
+    >
       {/* HEADER DE LA CARD */}
-      <div style={cardHeaderStyle}>
+      <div className={styles.cardHeader}>
         <div>
-          <span style={{
-            ...estadoBadgeStyle,
-            background: estadoReserva.bg,
-            color: estadoReserva.color,
-          }}>
+          <span
+            className={styles.estadoBadge}
+            style={{ background: estadoReserva.bg, color: estadoReserva.color }}
+          >
             {estadoReserva.label}
           </span>
-          <span style={{ fontSize: "0.8rem", color: "#999", marginLeft: "10px" }}>
+          <span className={styles.reservaId}>
             #{reserva.id}
           </span>
         </div>
-        <span style={{ fontSize: "0.85rem", color: "#666" }}>
+        <span className={styles.cardDate}>
           {new Date(reserva.created_at).toLocaleDateString('es-ES', {
             day: 'numeric',
             month: 'short',
@@ -280,40 +274,40 @@ function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
       </div>
 
       {/* CONTENIDO */}
-      <div style={cardBodyStyle}>
-        <h3 style={tourNameStyle}>
+      <div className={styles.cardBody}>
+        <h3 className={styles.tourName}>
           {reserva.tour_nombre || `Tour #${reserva.tour_id}`}
         </h3>
-        
-        <div style={detailsGridStyle}>
-          <div style={detailItemStyle}>
-            <span style={detailIconStyle}>👥</span>
+
+        <div className={styles.detailsGrid}>
+          <div className={styles.detailItem}>
+            <span className={styles.detailIcon}>👥</span>
             <span>{reserva.numero_personas} persona(s)</span>
           </div>
-          <div style={detailItemStyle}>
-            <span style={detailIconStyle}>💵</span>
+          <div className={styles.detailItem}>
+            <span className={styles.detailIcon}>💵</span>
             <span>${reserva.monto_total || 0} {reserva.moneda || "USD"}</span>
           </div>
-          <div style={detailItemStyle}>
-            <span style={detailIconStyle}>📅</span>
+          <div className={styles.detailItem}>
+            <span className={styles.detailIcon}>📅</span>
             <span>{reserva.fecha_inicio || "Por confirmar"}</span>
           </div>
-          <div style={detailItemStyle}>
-            <span style={detailIconStyle}>💳</span>
+          <div className={styles.detailItem}>
+            <span className={styles.detailIcon}>💳</span>
             <span style={{ color: estadoPago.color }}>{estadoPago.label}</span>
           </div>
         </div>
 
         {/* MENSAJE SEGÚN ESTADO */}
         {reserva.estado_reserva === "pre_reserva" && (
-          <div style={alertBoxStyle}>
+          <div className={styles.alertBox}>
             <strong>⏳ Pendiente de confirmación</strong>
             <p>Tu reserva está siendo procesada. Te contactaremos pronto para coordinar el pago.</p>
           </div>
         )}
 
         {reserva.estado_reserva === "confirmada" && reserva.estado_pago === "pagado" && (
-          <div style={{...alertBoxStyle, background: "#e8f5e9", borderColor: "#28a745"}}>
+          <div className={styles.alertBoxSuccess}>
             <strong>✅ ¡Todo listo!</strong>
             <p>Tu viaje está confirmado. ¡Prepárate para la aventura!</p>
           </div>
@@ -321,23 +315,23 @@ function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
       </div>
 
       {/* ACCIONES */}
-      <div style={cardActionsStyle}>
-        <Link href={`/content/mis-reservas/${reserva.id}`} style={actionBtnStyle}>
+      <div className={styles.cardActions}>
+        <Link href={`/content/mis-reservas/${reserva.id}`} className={styles.actionBtn}>
           👁️ Ver Detalles
         </Link>
-        
+
         {reserva.estado_reserva === "pre_reserva" && (
-          <button onClick={handleCancelar} style={cancelBtnStyle}>
+          <button onClick={handleCancelar} className={styles.cancelBtn}>
             ❌ Cancelar
           </button>
         )}
 
         {reserva.estado_reserva === "confirmada" && (
-          <a 
+          <a
             href={`https://wa.me/593999999999?text=Hola, tengo una consulta sobre mi reserva #${reserva.id}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={{...actionBtnStyle, background: "#25D366", color: "white"}}
+            className={styles.whatsappBtn}
           >
             📱 Contactar
           </a>
@@ -347,260 +341,3 @@ function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
   );
 }
 
-// ==========================================
-// ESTILOS
-// ==========================================
-const pageContainerStyle = {
-  maxWidth: "1200px",
-  margin: "0 auto",
-  padding: "30px 20px",
-  fontFamily: "'Segoe UI', sans-serif",
-};
-
-const loadingContainerStyle = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "50vh",
-  color: "#666",
-};
-
-const spinnerStyle = {
-  width: "50px",
-  height: "50px",
-  border: "4px solid #f0f0f0",
-  borderTop: "4px solid #C1A919",
-  borderRadius: "50%",
-  animation: "spin 1s linear infinite",
-};
-
-const headerStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  marginBottom: "30px",
-  flexWrap: "wrap",
-  gap: "20px",
-};
-
-const headerContentStyle = {};
-
-const titleStyle = {
-  margin: 0,
-  fontSize: "2.2rem",
-  color: "#333",
-};
-
-const subtitleStyle = {
-  margin: "5px 0 0 0",
-  color: "#666",
-  fontSize: "1rem",
-};
-
-const newReservaBtnStyle = {
-  background: "#C1A919",
-  color: "white",
-  padding: "12px 25px",
-  borderRadius: "30px",
-  textDecoration: "none",
-  fontWeight: "bold",
-  boxShadow: "0 4px 15px rgba(193, 169, 25, 0.3)",
-  transition: "transform 0.2s",
-};
-
-const statsContainerStyle = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-  gap: "20px",
-  marginBottom: "30px",
-};
-
-const statCardStyle = {
-  background: "white",
-  padding: "20px",
-  borderRadius: "15px",
-  textAlign: "center",
-  boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
-  borderLeft: "4px solid #C1A919",
-};
-
-const statNumberStyle = {
-  display: "block",
-  fontSize: "2rem",
-  fontWeight: "bold",
-  color: "#C1A919",
-};
-
-const statLabelStyle = {
-  fontSize: "0.85rem",
-  color: "#666",
-};
-
-const filtrosContainerStyle = {
-  display: "flex",
-  alignItems: "center",
-  gap: "15px",
-  marginBottom: "30px",
-  flexWrap: "wrap",
-};
-
-const filtrosBtnsStyle = {
-  display: "flex",
-  gap: "10px",
-  flexWrap: "wrap",
-};
-
-const filtroBtnStyle = {
-  padding: "8px 16px",
-  border: "1px solid #ddd",
-  borderRadius: "20px",
-  cursor: "pointer",
-  fontSize: "0.9rem",
-  transition: "all 0.2s",
-};
-
-const emptyStateStyle = {
-  textAlign: "center",
-  padding: "60px 20px",
-  background: "#f9f9f9",
-  borderRadius: "20px",
-};
-
-const exploreBtnStyle = {
-  display: "inline-block",
-  marginTop: "20px",
-  padding: "12px 30px",
-  background: "#C1A919",
-  color: "white",
-  borderRadius: "30px",
-  textDecoration: "none",
-  fontWeight: "bold",
-  border: "none",
-  cursor: "pointer",
-};
-
-const sectionTitleStyle = {
-  fontSize: "1.3rem",
-  color: "#333",
-  marginBottom: "20px",
-  paddingBottom: "10px",
-  borderBottom: "2px solid #f0f0f0",
-};
-
-const reservasGridStyle = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(350px, 1fr))",
-  gap: "25px",
-};
-
-const cardStyle = {
-  background: "white",
-  borderRadius: "15px",
-  overflow: "hidden",
-  boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-  borderLeft: "5px solid #C1A919",
-  transition: "transform 0.2s, box-shadow 0.2s",
-};
-
-const cardHeaderStyle = {
-  display: "flex",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: "15px 20px",
-  background: "#fafafa",
-  borderBottom: "1px solid #f0f0f0",
-};
-
-const estadoBadgeStyle = {
-  padding: "5px 12px",
-  borderRadius: "20px",
-  fontSize: "0.8rem",
-  fontWeight: "bold",
-};
-
-const cardBodyStyle = {
-  padding: "20px",
-};
-
-const tourNameStyle = {
-  margin: "0 0 15px 0",
-  fontSize: "1.2rem",
-  color: "#333",
-};
-
-const detailsGridStyle = {
-  display: "grid",
-  gridTemplateColumns: "1fr 1fr",
-  gap: "12px",
-};
-
-const detailItemStyle = {
-  display: "flex",
-  alignItems: "center",
-  gap: "8px",
-  fontSize: "0.9rem",
-  color: "#555",
-};
-
-const detailIconStyle = {
-  fontSize: "1.1rem",
-};
-
-const alertBoxStyle = {
-  marginTop: "15px",
-  padding: "12px 15px",
-  background: "#fff8e6",
-  borderRadius: "10px",
-  border: "1px solid #f0ad4e",
-  fontSize: "0.85rem",
-};
-
-const cardActionsStyle = {
-  display: "flex",
-  gap: "10px",
-  padding: "15px 20px",
-  background: "#fafafa",
-  borderTop: "1px solid #f0f0f0",
-};
-
-const actionBtnStyle = {
-  flex: 1,
-  padding: "10px",
-  background: "#f0f0f0",
-  color: "#333",
-  border: "none",
-  borderRadius: "8px",
-  textDecoration: "none",
-  textAlign: "center",
-  fontSize: "0.85rem",
-  fontWeight: "500",
-  cursor: "pointer",
-  transition: "background 0.2s",
-};
-
-const cancelBtnStyle = {
-  ...actionBtnStyle,
-  background: "#ffeaea",
-  color: "#dc3545",
-};
-
-const contactInfoStyle = {
-  marginTop: "50px",
-  padding: "30px",
-  background: "linear-gradient(135deg, #f8f4e8 0%, #fff 100%)",
-  borderRadius: "20px",
-  textAlign: "center",
-  border: "1px solid #e0d9c8",
-};
-
-const contactBtnStyle = {
-  display: "inline-block",
-  padding: "10px 25px",
-  background: "#25D366",
-  color: "white",
-  borderRadius: "25px",
-  textDecoration: "none",
-  fontWeight: "bold",
-  fontSize: "0.9rem",
-};

@@ -1,77 +1,355 @@
-/* src/components/Tours/TourPolicies.module.css */
+/* TourPolicies.module.css - Diseño Moderno con Acordeón */
 
-.container {
+.section {
   max-width: 1200px;
-  margin: 4rem auto;
-  padding: 0 20px;
-  font-family: 'Helvetica Neue', sans-serif;
+  margin: 0 auto;
+  padding: 80px 20px;
 }
 
-.title {
-  color: #c89d28; /* Dorado Mirlo */
-  font-size: 2.5rem;
+/* === HEADER === */
+.sectionHeader {
   text-align: center;
-  margin-bottom: 3rem;
-  font-family: serif; 
-  font-weight: bold;
+  margin-bottom: 50px;
 }
 
-.contentWrapper {
-  display: flex;
-  gap: 4rem;
-  align-items: flex-start;
-}
-
-/* Columna de Texto */
-.textColumn {
-  flex: 1;
-}
-
-.policyItem {
-  margin-bottom: 2rem;
-}
-
-.policyTitle {
-  font-size: 1.1rem;
-  font-weight: 800; /* Negrita fuerte */
-  color: #000;
-  margin-bottom: 0.5rem;
-}
-
-.policyContent {
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(193, 169, 25, 0.15) 0%, rgba(193, 169, 25, 0.08) 100%);
+  border: 1px solid rgba(193, 169, 25, 0.3);
+  color: var(--primary-gold, #C1A919);
+  padding: 10px 24px;
+  border-radius: 50px;
   font-size: 0.95rem;
-  color: #333;
-  line-height: 1.6;
-  white-space: pre-line; /* Respeta los párrafos de la base de datos */
-  text-align: justify;
+  font-weight: 600;
+  margin-bottom: 20px;
 }
 
-/* Columna de Imagen */
-.imageColumn {
-  flex: 0 0 450px;
+.sectionTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--text-main, #1a1a1a);
+  margin: 0 0 15px 0;
 }
 
-.policyImage {
+.sectionSubtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary, #666);
+  margin: 0;
+}
+
+/* === GRID === */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* === ACORDEÓN === */
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordionItem {
+  background: var(--background-card, #ffffff);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
+  transition: all 0.3s ease;
+}
+
+.accordionItem.active {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.accordionHeader {
   width: 100%;
-  height: 500px; /* Altura fija para que cuadre bien */
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
 }
 
-/* Móvil */
+.accordionHeader:hover {
+  background: var(--background-section, #f9f9f9);
+}
+
+.accordionIcon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary-gold, #C1A919) 0%, #a08915 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.accordionTitle {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main, #1a1a1a);
+}
+
+.chevron {
+  color: var(--text-muted, #888);
+  transition: transform 0.3s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.accordionContent {
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordionBody {
+  padding: 0 24px 24px 84px;
+}
+
+.policyText {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #555);
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* === NOTA === */
+.noteCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(193, 169, 25, 0.08) 0%, rgba(193, 169, 25, 0.03) 100%);
+  border: 1px solid rgba(193, 169, 25, 0.2);
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.noteCard svg {
+  color: var(--primary-gold, #C1A919);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.noteText {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #666);
+  margin: 0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* === IMAGEN === */
+.imageContainer {
+  position: sticky;
+  top: 100px;
+}
+
+.imageWrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+}
+
+.imageContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imageLabel {
+  font-size: 0.85rem;
+  color: var(--primary-gold, #C1A919);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.imageTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: white;
+  line-height: 1.3;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+  }
+
+  .image {
+    height: 400px;
+  }
+}
+
 @media (max-width: 900px) {
-  .contentWrapper {
-    flex-direction: column-reverse; /* Foto abajo en móvil, o arriba si prefieres */
-    gap: 2rem;
+  .contentGrid {
+    grid-template-columns: 1fr;
   }
 
-  .imageColumn {
-    flex: 0 0 auto;
-    width: 100%;
+  .imageContainer {
+    position: relative;
+    top: 0;
+    order: -1;
   }
 
-  .policyImage {
+  .image {
     height: 300px;
   }
+
+  .sectionTitle {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 60px 16px;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+
+  .accordionHeader {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .accordionIcon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .accordionTitle {
+    font-size: 1rem;
+  }
+
+  .accordionBody {
+    padding: 0 18px 18px 68px;
+  }
+
+  .policyText {
+    font-size: 0.9rem;
+  }
+
+  .image {
+    height: 250px;
+  }
+
+  .imageTitle {
+    font-size: 1.2rem;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+
+:global([data-theme="dark"]) .badge {
+  background: linear-gradient(135deg, rgba(212, 188, 42, 0.2) 0%, rgba(212, 188, 42, 0.1) 100%);
+  border-color: rgba(212, 188, 42, 0.4);
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .sectionSubtitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .accordionItem {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .accordionItem.active {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="dark"]) .accordionHeader:hover {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .accordionIcon {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #b8a020 100%);
+  color: #0a0a0a;
+}
+
+:global([data-theme="dark"]) .accordionTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .chevron {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .policyText {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .noteCard {
+  background: linear-gradient(135deg, rgba(212, 188, 42, 0.1) 0%, rgba(212, 188, 42, 0.05) 100%);
+  border-color: rgba(212, 188, 42, 0.25);
+}
+
+:global([data-theme="dark"]) .noteCard svg {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .noteText {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .imageWrapper {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .imageLabel {
+  color: var(--primary-gold);
 }

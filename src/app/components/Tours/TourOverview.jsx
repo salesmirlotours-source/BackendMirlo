@@ -1,146 +1,188 @@
 "use client";
 import React from "react";
+import styles from "./TourOverview.module.css";
 
-// Iconos SVG
-const IconCupos = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+// Iconos SVG mejorados
+const IconLocation = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
 );
-const IconFecha = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+
+const IconCalendar = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+  </svg>
 );
-const IconGrupo = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+
+const IconUsers = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="9" cy="7" r="4"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+  </svg>
+);
+
+const IconClock = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <polyline points="12 6 12 12 16 14"></polyline>
+  </svg>
+);
+
+const IconActivity = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+  </svg>
+);
+
+const IconArrowRight = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </svg>
 );
 
 export default function TourOverview({ tour }) {
   if (!tour) return null;
 
-  const rutaLista = tour.ruta_resumida 
+  const rutaLista = tour.ruta_resumida
     ? tour.ruta_resumida.split(/[-–]/).filter(t => t.trim().length > 0)
     : [];
-  const proximasFechas = tour.fechas ? tour.fechas.slice(0, 3) : [];
+  const proximasFechas = tour.fechas ? tour.fechas.filter(f => f.estado === "abierta").slice(0, 3) : [];
   const cupos = tour.fechas && tour.fechas.length > 0 ? tour.fechas[0].cupos_totales : 10;
-  
-  const goldColor = "#c59d5f"; 
+
+  const formatFecha = (fechaStr) => {
+    if (!fechaStr) return "";
+    const fecha = new Date(fechaStr);
+    return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  };
 
   return (
-    <section style={{ fontFamily: "'Helvetica Neue', sans-serif", color: "#333", marginBottom: "60px" }}>
-      
-      {/* --- PARTE SUPERIOR --- */}
-      <div style={{ 
-        display: "grid", 
-        gridTemplateColumns: "1fr 1fr", 
-        gap: "50px", 
-        alignItems: "center", 
-        marginBottom: "60px" 
-      }}>
-        
-        {/* Texto Izquierda */}
-        <div>
-          <h2 style={{ 
-            color: goldColor, 
-            fontSize: "3rem", 
-            marginBottom: "25px", 
-            fontFamily: "Georgia, serif", 
-            fontWeight: "normal"
-          }}>
-            Sobre el tour
-          </h2>
-          
-          <h3 style={{ fontSize: "1.3rem", fontWeight: "bold", marginBottom: "15px" }}>Descripción:</h3>
-          <p style={{ lineHeight: "1.7", color: "#444", marginBottom: "30px", fontSize: "1.05rem" }}>
-            {tour.descripcion_larga || tour.descripcion_corta}
-          </p>
+    <section className={styles.section}>
+      {/* Badge decorativo */}
+      <div className={styles.badge}>
+        <span className={styles.badgeIcon}>✨</span>
+        Experiencia única
+      </div>
 
-          <h3 style={{ fontSize: "1.3rem", fontWeight: "bold", marginBottom: "15px" }}>Ruta resumida:</h3>
-          <ul style={{ paddingLeft: "20px", color: "#444", lineHeight: "1.7", fontSize: "1.05rem" }}>
-             {rutaLista.length > 0 ? (
-                rutaLista.map((item, i) => <li key={i} style={{marginBottom: "8px"}}>• {item.trim()}</li>)
-             ) : (
-                <li>{tour.ruta_resumida}</li>
-             )}
-          </ul>
+      {/* Título principal */}
+      <h2 className={styles.mainTitle}>Sobre este tour</h2>
+
+      {/* Descripción destacada */}
+      <div className={styles.descriptionCard}>
+        <div
+          className={styles.description}
+          dangerouslySetInnerHTML={{
+            __html: tour.descripcion_larga || tour.descripcion_corta || ""
+          }}
+        />
+      </div>
+
+      {/* Stats rápidos */}
+      <div className={styles.statsGrid}>
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <IconClock />
+          </div>
+          <div className={styles.statContent}>
+            <span className={styles.statValue}>{tour.duracion_dias || 5} días</span>
+            <span className={styles.statLabel}>Duración</span>
+          </div>
         </div>
 
-        {/* Imagen Derecha */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-            <img 
-              src="/mirlo1.png" 
-              alt="Mirlo Tours" 
-              style={{ width: "100%", height: "auto", maxWidth: "500px" }} 
-            />
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <IconUsers />
+          </div>
+          <div className={styles.statContent}>
+            <span className={styles.statValue}>{cupos} max</span>
+            <span className={styles.statLabel}>Por grupo</span>
+          </div>
+        </div>
+
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <IconActivity />
+          </div>
+          <div className={styles.statContent}>
+            <span className={styles.statValue}>{tour.nivel_actividad || "Moderado"}</span>
+            <span className={styles.statLabel}>Nivel</span>
+          </div>
+        </div>
+
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <IconLocation />
+          </div>
+          <div className={styles.statContent}>
+            <span className={styles.statValue}>{tour.pais || "Ecuador"}</span>
+            <span className={styles.statLabel}>Destino</span>
+          </div>
         </div>
       </div>
 
-      {/* --- PARTE INFERIOR: TARJETAS CREMA --- */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "30px" }}>
-        
-        {/* Tarjeta 1 */}
-        <div style={cardStyle}>
-            <div style={iconCircleStyle}><IconCupos /></div>
-            <h4 style={cardTitleStyle}>Cupos disponibles</h4>
-            <p style={cardTextStyle}>{cupos} por salida</p>
+      {/* Sección de ruta y fechas */}
+      <div className={styles.infoGrid}>
+        {/* Ruta del viaje */}
+        <div className={styles.infoCard}>
+          <div className={styles.infoCardHeader}>
+            <IconLocation />
+            <h3>Ruta del viaje</h3>
+          </div>
+          <div className={styles.rutaTimeline}>
+            {rutaLista.length > 0 ? (
+              rutaLista.map((item, i) => (
+                <div key={i} className={styles.rutaItem}>
+                  <div className={styles.rutaDot}></div>
+                  <span className={styles.rutaText}>{item.trim()}</span>
+                  {i < rutaLista.length - 1 && <div className={styles.rutaLine}></div>}
+                </div>
+              ))
+            ) : (
+              <p className={styles.rutaSimple}>{tour.ruta_resumida || "Ruta por definir"}</p>
+            )}
+          </div>
         </div>
 
-        {/* Tarjeta 2 */}
-        <div style={cardStyle}>
-            <div style={iconCircleStyle}><IconFecha /></div>
-            <h4 style={cardTitleStyle}>Próximas fechas</h4>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, ...cardTextStyle }}>
-                {proximasFechas.map(f => (
-                    <li key={f.id} style={{marginBottom: "4px"}}>• {f.fecha_inicio}</li>
-                ))}
-            </ul>
+        {/* Próximas fechas */}
+        <div className={styles.infoCard}>
+          <div className={styles.infoCardHeader}>
+            <IconCalendar />
+            <h3>Próximas salidas</h3>
+          </div>
+          <div className={styles.fechasList}>
+            {proximasFechas.length > 0 ? (
+              proximasFechas.map(f => (
+                <div key={f.id} className={styles.fechaItem}>
+                  <div className={styles.fechaDate}>
+                    <span className={styles.fechaDay}>{new Date(f.fecha_inicio).getDate()}</span>
+                    <span className={styles.fechaMonth}>
+                      {new Date(f.fecha_inicio).toLocaleDateString('es-ES', { month: 'short' })}
+                    </span>
+                  </div>
+                  <div className={styles.fechaDetails}>
+                    <span className={styles.fechaRange}>
+                      {formatFecha(f.fecha_inicio)} <IconArrowRight /> {formatFecha(f.fecha_fin)}
+                    </span>
+                    <span className={styles.fechaCupos}>
+                      {f.cupos_totales - (f.cupos_ocupados || 0)} cupos disponibles
+                    </span>
+                  </div>
+                  <div className={styles.fechaStatus}>Disponible</div>
+                </div>
+              ))
+            ) : (
+              <p className={styles.noFechas}>Próximamente nuevas fechas</p>
+            )}
+          </div>
         </div>
-
-        {/* Tarjeta 3 */}
-        <div style={cardStyle}>
-            <div style={iconCircleStyle}><IconGrupo /></div>
-            <h4 style={cardTitleStyle}>Personas por grupo</h4>
-            <p style={cardTextStyle}>{cupos} personas por grupo</p>
-        </div>
-
       </div>
     </section>
   );
 }
-
-// --- ESTILOS ---
-
-const cardStyle = {
-  backgroundColor: "#F9F6EF", // <--- COLOR CREMA CORRECTO
-  padding: "40px 25px",
-  borderRadius: "12px",
-  textAlign: "center",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "15px",
-  boxShadow: "0 4px 15px rgba(0,0,0,0.03)"
-};
-
-const iconCircleStyle = {
-  backgroundColor: "#ffc107", 
-  width: "70px", 
-  height: "70px", 
-  borderRadius: "50%", 
-  display: "flex", 
-  alignItems: "center", 
-  justifyContent: "center",
-  color: "white",
-  marginBottom: "10px"
-};
-
-const cardTitleStyle = {
-  fontSize: "1.2rem",
-  fontWeight: "bold",
-  margin: "0",
-  color: "#000"
-};
-
-const cardTextStyle = {
-  fontSize: "1rem",
-  color: "#555",
-  margin: 0
-};

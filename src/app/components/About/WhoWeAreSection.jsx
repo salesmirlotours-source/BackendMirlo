@@ -5,9 +5,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import styles from "./WhoWeAreSection.module.css";
+import { useTheme } from "@/app/providers";
 
 export default function WhoWeAreSection() {
   const router = useRouter();
+  const { theme } = useTheme();
 
   const handleContactClick = () => {
     Swal.fire({
@@ -23,7 +25,7 @@ export default function WhoWeAreSection() {
         popup: `${styles.swalHide}`,
       },
     }).then(() => {
-      router.push("/contacto"); // ajusta la ruta si tu página de contacto es otra
+      router.push("/content/contactanos"); // ajusta la ruta si tu página de contacto es otra
     });
   };
 
@@ -67,7 +69,7 @@ export default function WhoWeAreSection() {
         <div className={styles.logoColumn}>
           <div className={styles.logoWrapper}>
             <Image
-              src="/logoVertical.png"
+              src={theme === "dark" ? "/mirloNegro.png" : "/logoVertical.png"}
               alt="Logo Mirlo Tours"
               width={320}
               height={380}

@@ -380,3 +380,100 @@
     margin-bottom: 1rem;
   }
 }
+
+/* ==========================================
+   MODO OSCURO - REGISTER PAGE
+   ========================================== */
+
+:global([data-theme="dark"]) .container::before {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+:global([data-theme="dark"]) .card {
+  background: var(--background-card);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Sección Izquierda - Formulario */
+:global([data-theme="dark"]) .leftSection {
+  background: var(--background-card);
+}
+
+:global([data-theme="dark"]) .title {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .label {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .input {
+  background-color: var(--background-section);
+  border-color: var(--primary-gold);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .input:focus {
+  background-color: var(--background-card);
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 4px rgba(212, 188, 42, 0.2);
+}
+
+:global([data-theme="dark"]) .input::placeholder {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .input:disabled {
+  background-color: var(--background-section);
+  opacity: 0.5;
+}
+
+:global([data-theme="dark"]) .inputError {
+  border-color: #ff6b6b !important;
+  background-color: rgba(255, 107, 107, 0.1) !important;
+}
+
+:global([data-theme="dark"]) .errorText {
+  color: #ff8a8a;
+}
+
+:global([data-theme="dark"]) .togglePassword {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .togglePassword:hover {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .button {
+  background-color: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .button:hover:not(:disabled) {
+  background-color: var(--primary-color);
+  box-shadow: 0 8px 20px rgba(212, 188, 42, 0.3);
+}
+
+:global([data-theme="dark"]) .btnSpinner {
+  border-color: rgba(0, 0, 0, 0.3);
+  border-top-color: #000000;
+}
+
+:global([data-theme="dark"]) .footer {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .link {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .link:hover {
+  color: var(--primary-gold);
+}
+
+/* Sección Derecha - Logo */
+:global([data-theme="dark"]) .rightSection {
+  background: var(--background-section);
+  border-left-color: var(--border-color);
+}

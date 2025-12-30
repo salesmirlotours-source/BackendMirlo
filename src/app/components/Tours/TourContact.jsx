@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import styles from './TourContact.module.css';
 import { createConsulta } from '@/app/services/services';
 import Swal from 'sweetalert2';
+import { useTheme } from "@/app/providers";
 
 const TourContact = ({ slug, tourNombre }) => {
+  const { theme } = useTheme();
   const [formData, setFormData] = useState({
     nombre: '',
     apellido: '',
@@ -185,10 +187,10 @@ const TourContact = ({ slug, tourNombre }) => {
       
       {/* --- IZQUIERDA: LOGO VERTICAL --- */}
       <div className={styles.leftSide}>
-        <img 
-          src="/logoVertical.png" 
-          alt="Mirlo Tours Logo" 
-          className={styles.logoImage} 
+        <img
+          src={theme === "dark" ? "/mirloNegro.png" : "/logoVertical.png"}
+          alt="Mirlo Tours Logo"
+          className={styles.logoImage}
         />
         
         {/* Info de contacto adicional */}

@@ -1,0 +1,253 @@
+/* TourAdditionalInfo.module.css - Diseño Moderno */
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+/* === HEADER === */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.sectionTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--text-main, #1a1a1a);
+  margin: 0 0 15px 0;
+}
+
+.sectionSubtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary, #666);
+  margin: 0;
+}
+
+/* === GRID === */
+.grid {
+  display: grid;
+  gap: 25px;
+}
+
+.grid1 {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* === CARDS === */
+.card {
+  background: var(--background-card, #ffffff);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color, #f0f0f0);
+}
+
+.iconCircle {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary-gold, #C1A919) 0%, #a08915 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(193, 169, 25, 0.3);
+}
+
+.cardTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-main, #1a1a1a);
+  margin: 0;
+}
+
+/* === LISTA === */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--background-section, #f9f9f9);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.listItem:hover {
+  background: var(--background-hover, #f0f0f0);
+}
+
+.checkIcon {
+  width: 24px;
+  height: 24px;
+  background: rgba(76, 175, 80, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4caf50;
+  flex-shrink: 0;
+}
+
+.itemText {
+  font-size: 0.95rem;
+  color: var(--text-main, #333);
+  line-height: 1.5;
+  padding-top: 2px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .grid3,
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 16px;
+  }
+
+  .sectionTitle {
+    font-size: 2.2rem;
+  }
+
+  .grid,
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .iconCircle {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .cardTitle {
+    font-size: 1.15rem;
+  }
+
+  .listItem {
+    padding: 10px 12px;
+  }
+
+  .itemText {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .sectionSubtitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .card {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="dark"]) .cardHeader {
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .iconCircle {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #b8a020 100%);
+  color: #0a0a0a;
+  box-shadow: 0 4px 12px rgba(212, 188, 42, 0.3);
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .listItem {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .listItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme="dark"]) .checkIcon {
+  background: rgba(102, 187, 106, 0.2);
+  color: #81c784;
+}
+
+:global([data-theme="dark"]) .itemText {
+  color: var(--text-secondary);
+}

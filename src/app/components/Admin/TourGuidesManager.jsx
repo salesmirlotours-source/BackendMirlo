@@ -6,7 +6,9 @@ import Swal from "sweetalert2";
 export default function TourGuidesManager({ tourId, tourData, token, onUpdate }) {
   const [allGuias, setAllGuias] = useState([]);
   const [selectedGuia, setSelectedGuia] = useState("");
-  
+  const [adding, setAdding] = useState(false);
+  const [removingId, setRemovingId] = useState(null);
+
   // URL para las fotos
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -18,12 +20,14 @@ export default function TourGuidesManager({ tourId, tourData, token, onUpdate })
   }, [token]);
 
   const handleAdd = async () => {
-    if (!selectedGuia) return alert("Selecciona un guía primero");
-    
+    if (!selectedGuia) return Swal.fire("Aviso", "Selecciona un guía primero", "warning");
+    if (adding) return;
+
     // Validar si ya está en el equipo para no duplicar visualmente antes de enviar
     const yaExiste = tourData.guias_equipo?.some(g => g.guia_id === parseInt(selectedGuia));
     if (yaExiste) return Swal.fire("Aviso", "Este guía ya está en el equipo", "warning");
 
+    setAdding(true);
     try {
       await adminAddGuiaToTour(tourId, selectedGuia, token);
       Swal.fire("Asignado", "Guía agregado al equipo", "success");
@@ -32,16 +36,33 @@ export default function TourGuidesManager({ tourId, tourData, token, onUpdate })
     } catch (error) {
       console.error(error);
       Swal.fire("Error", "No se pudo asignar", "error");
+    } finally {
+      setAdding(false);
     }
   };
 
   const handleRemove = async (guiaId) => {
-    if (confirm("¿Quitar a este guía del tour?")) {
+    if (removingId) return;
+
+    const result = await Swal.fire({
+      title: '¿Quitar a este guía del tour?',
+      text: 'Se eliminará del equipo de este tour',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Sí, quitar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (result.isConfirmed) {
+      setRemovingId(guiaId);
       try {
         await adminRemoveGuiaFromTour(tourId, guiaId, token);
         onUpdate();
       } catch (error) {
         Swal.fire("Error", "No se pudo eliminar", "error");
+      } finally {
+        setRemovingId(null);
       }
     }
   };
@@ -69,7 +90,17 @@ export default function TourGuidesManager({ tourId, tourData, token, onUpdate })
               </option>
             ))}
           </select>
-          <button onClick={handleAdd} style={btnAddStyle}>Agregar</button>
+          <button
+            onClick={handleAdd}
+            disabled={adding}
+            style={{
+              ...btnAddStyle,
+              opacity: adding ? 0.7 : 1,
+              cursor: adding ? "not-allowed" : "pointer"
+            }}
+          >
+            {adding ? "⏳ Agregando..." : "Agregar"}
+          </button>
         </div>
 
         <p style={{fontSize: "0.85rem", color: "#666", marginTop: "15px", lineHeight: "1.4"}}>
@@ -104,12 +135,17 @@ export default function TourGuidesManager({ tourId, tourData, token, onUpdate })
                 </div>
 
                 {/* Botón Borrar */}
-                <button 
-                  onClick={() => handleRemove(miembro.guia_id)} 
-                  style={btnDeleteStyle}
+                <button
+                  onClick={() => handleRemove(miembro.guia_id)}
+                  disabled={removingId !== null}
+                  style={{
+                    ...btnDeleteStyle,
+                    opacity: removingId === miembro.guia_id ? 0.6 : 1,
+                    cursor: removingId ? "not-allowed" : "pointer"
+                  }}
                   title="Quitar del equipo"
                 >
-                  ✕
+                  {removingId === miembro.guia_id ? "⏳" : "✕"}
                 </button>
               </div>
             ))}

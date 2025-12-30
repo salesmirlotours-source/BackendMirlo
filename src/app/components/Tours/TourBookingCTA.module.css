@@ -113,3 +113,33 @@
     font-size: 1rem;
   }
 }
+
+/* ==========================================
+   MODO OSCURO - TOUR BOOKING CTA
+   ========================================== */
+
+:global([data-theme="dark"]) .overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+:global([data-theme="dark"]) .btnPrimary {
+  background-color: var(--primary-gold);
+  color: #000000;
+  box-shadow: 0 4px 15px rgba(212, 188, 42, 0.4);
+}
+
+:global([data-theme="dark"]) .btnPrimary:hover {
+  background-color: var(--primary-color);
+}
+
+:global([data-theme="dark"]) .btnSecondary {
+  background-color: var(--primary-gold);
+  color: #000000;
+  border-color: var(--primary-gold);
+  box-shadow: 0 4px 15px rgba(212, 188, 42, 0.4);
+}
+
+:global([data-theme="dark"]) .btnWhatsapp {
+  background-color: var(--primary-gold);
+  color: #000000;
+}

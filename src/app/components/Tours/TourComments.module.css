@@ -1,0 +1,239 @@
+/* ========== SECCIÓN COMENTARIOS ========== */
+.commentsSection {
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, var(--background-section) 0%, var(--background-page) 100%);
+  position: relative;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.headerIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 1.5rem;
+}
+
+.ratingSummary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ratingNumber {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-gold);
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: #ddd;
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.starFilled {
+  color: var(--primary-gold);
+}
+
+.totalReviews {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* ========== SIN COMENTARIOS ========== */
+.noComments {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--background-card);
+  border-radius: 16px;
+  border: 2px dashed var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.noCommentsIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.noComments p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.noCommentsSubtext {
+  margin-top: 0.5rem !important;
+  font-size: 0.95rem !important;
+  opacity: 0.8;
+}
+
+/* ========== LISTA DE COMENTARIOS ========== */
+.commentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.commentCard {
+  background: var(--background-card);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.commentCard:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.commentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.userAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #a08915 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.userName {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.commentText {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.commentDate {
+  font-size: 0.8rem;
+  color: var(--text-muted, #999);
+}
+
+/* ========== NOTA INFORMATIVA ========== */
+.infoNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--background-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-top: 2rem;
+}
+
+.infoIcon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.infoNote p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .commentsSection {
+    padding: 3rem 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .ratingNumber {
+    font-size: 2rem;
+  }
+
+  .commentCard {
+    padding: 1.25rem;
+  }
+
+  .infoNote {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .commentsSection {
+    padding: 2rem 0.75rem;
+  }
+
+  .commentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ========== DARK MODE ========== */
+:global([data-theme="dark"]) .commentsSection {
+  background: linear-gradient(180deg, var(--background-section) 0%, #1a1a1a 100%);
+}
+
+:global([data-theme="dark"]) .commentCard {
+  background: var(--background-card);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .commentCard:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .infoNote {
+  background: var(--background-card);
+}

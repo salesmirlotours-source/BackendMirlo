@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import styles from "./RegisterPage.module.css";
+import { useTheme } from "@/app/providers";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { theme } = useTheme();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -254,9 +256,9 @@ export default function RegisterPage() {
         </div>
 
         <div className={styles.rightSection}>
-          <img 
-            src="/logoVertical.png" 
-            alt="MIRLO TOURS" 
+          <img
+            src={theme === "dark" ? "/mirloNegro.png" : "/logoVertical.png"}
+            alt="MIRLO TOURS"
             className={styles.logo}
           />
         </div>

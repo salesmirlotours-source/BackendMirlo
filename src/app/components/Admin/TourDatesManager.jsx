@@ -4,25 +4,51 @@ import { adminCreateFecha, adminDeleteFecha } from "@/app/services/services";
 import Swal from "sweetalert2";
 
 export default function TourDatesManager({ tourId, fechas = [], token, onUpdate }) {
-  const [formData, setFormData] = useState({ 
-    fecha_inicio: "", fecha_fin: "", cupos_totales: 10, estado: "abierta" 
+  const [formData, setFormData] = useState({
+    fecha_inicio: "", fecha_fin: "", cupos_totales: 10, estado: "abierta"
   });
+  const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
+
+    setSaving(true);
     try {
       await adminCreateFecha(tourId, formData, token);
       Swal.fire("Éxito", "Fecha de salida creada", "success");
       onUpdate();
     } catch (error) {
       Swal.fire("Error", "No se pudo crear la fecha", "error");
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (confirm("¿Eliminar esta fecha?")) {
-      await adminDeleteFecha(id, token);
-      onUpdate();
+    if (deletingId) return;
+
+    const result = await Swal.fire({
+      title: '¿Eliminar esta fecha?',
+      text: 'Esta acción no se puede deshacer',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (result.isConfirmed) {
+      setDeletingId(id);
+      try {
+        await adminDeleteFecha(id, token);
+        onUpdate();
+      } catch (error) {
+        Swal.fire("Error", "No se pudo eliminar la fecha", "error");
+      } finally {
+        setDeletingId(null);
+      }
     }
   };
 
@@ -54,7 +80,17 @@ export default function TourDatesManager({ tourId, fechas = [], token, onUpdate 
               <option value="llena">Llena</option>
             </select>
           </div>
-          <button type="submit" style={btnStyle}>Crear</button>
+          <button
+            type="submit"
+            disabled={saving}
+            style={{
+              ...btnStyle,
+              opacity: saving ? 0.7 : 1,
+              cursor: saving ? "not-allowed" : "pointer"
+            }}
+          >
+            {saving ? "⏳ Creando..." : "Crear"}
+          </button>
         </form>
       </div>
 
@@ -76,7 +112,19 @@ export default function TourDatesManager({ tourId, fechas = [], token, onUpdate 
               <td style={{padding: "8px"}}>{f.cupos_ocupados} / {f.cupos_totales}</td>
               <td style={{padding: "8px"}}>{f.estado}</td>
               <td style={{padding: "8px"}}>
-                <button onClick={() => handleDelete(f.id)} style={{ color: "red", border: "none", background: "none", cursor: "pointer" }}>Eliminar</button>
+                <button
+                  onClick={() => handleDelete(f.id)}
+                  disabled={deletingId !== null}
+                  style={{
+                    color: "red",
+                    border: "none",
+                    background: "none",
+                    cursor: deletingId ? "not-allowed" : "pointer",
+                    opacity: deletingId === f.id ? 0.6 : 1
+                  }}
+                >
+                  {deletingId === f.id ? "⏳ Eliminando..." : "Eliminar"}
+                </button>
               </td>
             </tr>
           ))}

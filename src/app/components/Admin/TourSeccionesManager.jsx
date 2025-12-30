@@ -5,9 +5,14 @@ import Swal from "sweetalert2";
 
 export default function TourSeccionesManager({ tourId, secciones = [], token, onUpdate }) {
   const [formData, setFormData] = useState({ tipo: "que_llevar", titulo: "", contenido: "" });
+  const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
+
+    setSaving(true);
     try {
       await adminCreateSeccion(tourId, formData, token);
       Swal.fire("Creado", "Sección agregada", "success");
@@ -15,13 +20,34 @@ export default function TourSeccionesManager({ tourId, secciones = [], token, on
       onUpdate();
     } catch (error) {
       Swal.fire("Error", "Fallo al crear sección", "error");
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (confirm("¿Eliminar esta sección?")) {
-      await adminDeleteSeccion(id, token);
-      onUpdate();
+    if (deletingId) return;
+
+    const result = await Swal.fire({
+      title: '¿Eliminar esta sección?',
+      text: 'Esta acción no se puede deshacer',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (result.isConfirmed) {
+      setDeletingId(id);
+      try {
+        await adminDeleteSeccion(id, token);
+        onUpdate();
+      } catch (error) {
+        Swal.fire("Error", "No se pudo eliminar", "error");
+      } finally {
+        setDeletingId(null);
+      }
     }
   };
 
@@ -56,7 +82,17 @@ export default function TourSeccionesManager({ tourId, secciones = [], token, on
             onChange={(e) => setFormData({...formData, contenido: e.target.value})}
           />
           
-          <button type="submit" style={btnStyle}>Agregar Sección</button>
+          <button
+              type="submit"
+              disabled={saving}
+              style={{
+                ...btnStyle,
+                opacity: saving ? 0.7 : 1,
+                cursor: saving ? "not-allowed" : "pointer"
+              }}
+            >
+              {saving ? "⏳ Guardando..." : "Agregar Sección"}
+            </button>
         </form>
       </div>
 
@@ -66,7 +102,19 @@ export default function TourSeccionesManager({ tourId, secciones = [], token, on
           <div key={sec.id} style={{ border: "1px solid #ddd", padding: "15px", borderRadius: "8px", background: "white" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span style={{ fontSize: "0.8rem", textTransform: "uppercase", color: "#C1A919", fontWeight: "bold" }}>{sec.tipo}</span>
-              <button onClick={() => handleDelete(sec.id)} style={{color: "red", border:"none", background:"none", cursor:"pointer"}}>🗑️</button>
+              <button
+                  onClick={() => handleDelete(sec.id)}
+                  disabled={deletingId !== null}
+                  style={{
+                    color: "red",
+                    border: "none",
+                    background: "none",
+                    cursor: deletingId ? "not-allowed" : "pointer",
+                    opacity: deletingId === sec.id ? 0.6 : 1
+                  }}
+                >
+                  {deletingId === sec.id ? "⏳" : "🗑️"}
+                </button>
             </div>
             <h4 style={{ margin: "5px 0" }}>{sec.titulo}</h4>
             <p style={{ fontSize: "0.9rem", whiteSpace: "pre-line", color: "#555" }}>{sec.contenido}</p>

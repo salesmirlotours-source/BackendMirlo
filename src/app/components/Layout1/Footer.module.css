@@ -2,108 +2,168 @@
 
 .footer {
   width: 100%;
-  background: #F9F6EF;
-  border-top: 4px solid #5DADE2;
+  background: linear-gradient(180deg, #faf9f6 0%, #f5f3ed 100%);
   position: relative;
+  overflow: hidden;
 }
 
+/* Barra decorativa superior */
+.topBar {
+  height: 4px;
+  background: linear-gradient(90deg, #C1A919 0%, #e8d54a 50%, #C1A919 100%);
+}
+
+/* Container principal */
 .container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 2.5rem 2rem;
+  padding: 4rem 2rem 3rem;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: auto 1.5fr 1fr 1fr 1fr;
   gap: 3rem;
   align-items: start;
 }
 
-/* Logo y Descripción */
-.leftSection {
+/* ========== SECCIÓN DEL LOGO (INDEPENDIENTE) ========== */
+.logoSection {
   display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
-.logoContainer {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.logoLink {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.logoLink:hover {
+  transform: scale(1.05);
 }
 
 .logo {
-  width: 80px;
+  width: 120px;
   height: auto;
 }
 
-.logoText {
+/* ========== SECCIÓN DE MARCA (DESCRIPCIÓN) ========== */
+.brandSection {
   display: flex;
   flex-direction: column;
-  line-height: 1;
-}
-
-.logoMirlo {
-  font-family: 'Times New Roman', serif;
-  font-size: 32px;
-  font-weight: bold;
-  color: #000000;
-  letter-spacing: 0.5px;
-}
-
-.logoTours {
-  font-family: 'Times New Roman', serif;
-  font-size: 32px;
-  font-weight: bold;
-  color: #C1A919;
-  letter-spacing: 0.5px;
+  gap: 1.5rem;
 }
 
 .description {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  color: #000000;
-  line-height: 1.7;
-  max-width: 400px;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.8;
+  max-width: 320px;
   margin: 0;
 }
 
-/* Enlaces */
+/* Redes sociales en móvil (ocultas por defecto) */
+.socialMobile {
+  display: none;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+/* ========== SECCIÓN DE ENLACES ========== */
 .linksSection {
   display: flex;
   flex-direction: column;
 }
 
 .sectionTitle {
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #000000;
-  margin-bottom: 1rem;
+  color: #C1A919;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.8rem;
 }
 
-.linkList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #C1A919;
+}
+
+.navLinks {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.8rem;
 }
 
 .link {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  color: #000000;
+  font-size: 0.95rem;
+  color: #444;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   transition: all 0.3s ease;
-  display: inline-block;
+}
+
+.linkArrow {
+  color: #C1A919;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
 }
 
 .link:hover {
   color: #C1A919;
-  padding-left: 8px;
+  padding-left: 5px;
 }
 
-/* Redes Sociales */
+.link:hover .linkArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== SECCIÓN DE CONTACTO ========== */
+.contactSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contactItem {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #444;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  margin: 0;
+}
+
+a.contactItem:hover {
+  color: #C1A919;
+}
+
+.contactIcon {
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* ========== SECCIÓN DE REDES SOCIALES ========== */
 .socialSection {
   display: flex;
   flex-direction: column;
@@ -111,27 +171,27 @@
 
 .socialLinks {
   display: flex;
-  gap: 1rem;
-  margin-top: 0.3rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
 .socialIcon {
-  width: 45px;
-  height: 45px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: #C1A919;
-  color: #000000;
+  background: linear-gradient(135deg, #C1A919 0%, #d4af37 100%);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   text-decoration: none;
+  box-shadow: 0 4px 15px rgba(193, 169, 25, 0.25);
 }
 
 .socialIcon:hover {
-  background-color: #A89116;
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(193, 169, 25, 0.4);
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(193, 169, 25, 0.4);
 }
 
 .socialIcon svg {
@@ -139,83 +199,216 @@
   height: 20px;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
+/* ========== BARRA INFERIOR ========== */
+.bottomBar {
+  background: #1a1a1a;
+  padding: 1.2rem 2rem;
+}
+
+.bottomContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.copyright {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.copyright span {
+  color: #C1A919;
+  font-weight: 600;
+}
+
+/* Sección del desarrollador */
+.developerSection {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.developerCredit {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+.developerCredit span {
+  color: #C1A919;
+  font-weight: 600;
+}
+
+.developerSocials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.developerIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.developerIcon:hover {
+  background: #C1A919;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bottomLink {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.bottomLink:hover {
+  color: #C1A919;
+}
+
+.divider {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.8rem;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1200px) {
   .container {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: auto 1.2fr 1fr 1fr;
     gap: 2rem;
+    padding: 3rem 2rem 2.5rem;
   }
 
-  .logoMirlo,
-  .logoTours {
-    font-size: 28px;
+  .socialSection {
+    display: none;
+  }
+
+  .socialMobile {
+    display: flex;
   }
 
   .logo {
-    width: 70px;
+    width: 100px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: auto 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .brandSection {
+    grid-column: span 2;
+  }
+
+  .logo {
+    width: 90px;
   }
 }
 
 @media (max-width: 768px) {
   .container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
-    padding: 2rem 1.5rem;
-    text-align: center;
+    padding: 2.5rem 1.5rem 2rem;
   }
 
-  .leftSection {
-    align-items: center;
-  }
-
-  .logoContainer {
+  .logoSection {
+    grid-column: 1 / -1;
     justify-content: center;
+  }
+
+  .brandSection {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
   }
 
   .description {
-    text-align: center;
     max-width: 100%;
+    text-align: center;
+  }
+
+  .socialMobile {
+    justify-content: center;
   }
 
   .linksSection,
-  .socialSection {
+  .contactSection {
+    align-items: center;
+    text-align: center;
+  }
+
+  .sectionTitle::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .navLinks {
     align-items: center;
   }
 
-  .linkList {
-    align-items: center;
-  }
-
-  .socialLinks {
+  .link {
     justify-content: center;
+  }
+
+  .contactInfo {
+    align-items: center;
+  }
+
+  .bottomContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
   }
 }
 
 @media (max-width: 480px) {
   .container {
-    padding: 1.5rem 1rem;
+    grid-template-columns: 1fr;
     gap: 2rem;
-  }
-
-  .logoMirlo,
-  .logoTours {
-    font-size: 24px;
+    padding: 2rem 1rem 1.5rem;
   }
 
   .logo {
-    width: 60px;
+    width: 80px;
   }
 
   .sectionTitle {
-    font-size: 16px;
+    font-size: 1.1rem;
   }
 
   .description {
-    font-size: 13px;
+    font-size: 0.9rem;
   }
 
-  .link {
-    font-size: 13px;
+  .link,
+  .contactItem {
+    font-size: 0.9rem;
   }
 
   .socialIcon {
@@ -228,7 +421,111 @@
     height: 18px;
   }
 
-  .socialLinks {
-    gap: 0.8rem;
+  .bottomBar {
+    padding: 1rem;
   }
+
+  .copyright {
+    font-size: 0.8rem;
+  }
+
+  .developerCredit {
+    font-size: 0.75rem;
+  }
+
+  .bottomLinks {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .divider {
+    display: none;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+
+:global([data-theme="dark"]) .footer {
+  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+}
+
+:global([data-theme="dark"]) .topBar {
+  background: linear-gradient(90deg, var(--primary-gold) 0%, #e8d54a 50%, var(--primary-gold) 100%);
+}
+
+:global([data-theme="dark"]) .description {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .sectionTitle::after {
+  background: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .link {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .link:hover {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .linkArrow {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .contactItem {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) a.contactItem:hover {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .socialIcon {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #e8d54a 100%);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(212, 188, 42, 0.2);
+}
+
+:global([data-theme="dark"]) .socialIcon:hover {
+  box-shadow: 0 8px 25px rgba(212, 188, 42, 0.35);
+}
+
+:global([data-theme="dark"]) .bottomBar {
+  background: #000;
+  border-top: 1px solid var(--border-color);
+}
+
+:global([data-theme="dark"]) .copyright {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .copyright span {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .developerCredit {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .developerCredit span {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .bottomLink {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .bottomLink:hover {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .divider {
+  color: var(--border-color);
 }

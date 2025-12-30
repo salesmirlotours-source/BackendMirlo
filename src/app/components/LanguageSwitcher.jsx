@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
-import styles from "./Layout1/Header.module.css"; 
+import styles from "./Layout1/Header.module.css";
+import { useTheme } from "@/app/providers"; 
 
 const languages = [
   { code: "es", label: "Español", flag: "🇪🇸", loadingText: "Cargando..." },
@@ -12,6 +13,7 @@ const languages = [
 ];
 
 export default function LanguageSwitcher() {
+  const { theme } = useTheme();
   const [currentLang, setCurrentLang] = useState("es");
   const [isOpen, setIsOpen] = useState(false);
   const [isSwitching, setIsSwitching] = useState(true); // IMPORTANTE: Empezamos en true para evitar parpadeos
@@ -97,11 +99,11 @@ export default function LanguageSwitcher() {
         <div className={styles.loadingOverlay}>
           <div className={styles.loadingContent}>
             <div className={styles.loadingLogoContainer}>
-               <Image 
-                 src="/logoVertical.png" 
-                 alt="Loading..." 
-                 width={80} 
-                 height={80} 
+               <Image
+                 src={theme === "dark" ? "/mirloNegro.png" : "/logoVertical.png"}
+                 alt="Loading..."
+                 width={80}
+                 height={80}
                  className={styles.animatePulse}
                  priority // Carga prioritaria para que el logo salga rápido
                />

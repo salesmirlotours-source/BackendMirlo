@@ -1,104 +1,346 @@
+/* TravelersTestimonialsSection.module.css */
+
 .section {
-  padding: 5rem 2rem;
-  background-color: #ffffff;
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, #f9f6ef 0%, #ffffff 100%);
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header mejorado */
+.headerSection {
+  margin-bottom: 4rem;
+}
+
+.tagline {
+  display: inline-block;
+  background: linear-gradient(135deg, #C1A919 0%, #e8d54a 100%);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
 }
 
 .title {
   font-family: "Times New Roman", serif;
-  font-size: 54px;
+  font-size: 3.2rem;
   font-weight: 700;
   color: #C1A919;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
 }
 
 .subtitle {
   font-family: "Inter", sans-serif;
-  font-size: 18px;
-  color: #000000;
-  margin-bottom: 3rem;
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Carousel Wrapper */
+.carouselWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
 }
 
 /* Grid de cards */
-
 .grid {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 2rem;
+  justify-content: center;
+  flex-wrap: nowrap;
 }
 
 /* Card */
-
 .card {
-  background-color: #F9F6EF;
-  border-radius: 16px;
-  padding: 1.8rem 1.6rem;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
   text-align: left;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  border: 1px solid #E8E6D9;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(193, 169, 25, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  animation: fadeInUp 0.6s ease-out;
+  gap: 1.2rem;
+  min-width: 340px;
+  max-width: 380px;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Animación de entrada */
+.cardAnimated {
+  animation: cardFadeIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: calc(var(--card-index, 0) * 0.15s);
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(193, 169, 25, 0.15);
+  border-color: rgba(193, 169, 25, 0.3);
+}
+
+/* Icono de comillas */
+.quoteIcon {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 5rem;
+  color: rgba(193, 169, 25, 0.1);
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
 }
 
 /* Estrellas */
-
 .stars {
   color: #C1A919;
-  font-size: 18px;
-  letter-spacing: 2px;
+  font-size: 1.3rem;
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
 }
 
-/* Texto */
-
+/* Texto del comentario */
 .comment {
   font-family: "Inter", sans-serif;
-  font-size: 14px;
-  color: #000000;
-  line-height: 1.6;
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.8;
+  flex-grow: 1;
+  font-style: italic;
+}
+
+/* Sección del autor */
+.authorSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.authorAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C1A919 0%, #e8d54a 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
 }
 
 .name {
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 700;
-  color: #000000;
+  color: #333;
+  margin: 0;
 }
 
-/* Animación */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Flechas de navegación */
+.navArrow {
+  background: #fff;
+  border: 2px solid #eee;
+  color: #333;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 10;
 }
 
-/* Responsive */
+.navArrow:hover {
+  background: #C1A919;
+  color: #fff;
+  border-color: #C1A919;
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(193, 169, 25, 0.3);
+}
+
+.navArrow:active {
+  transform: scale(0.95);
+}
+
+.navArrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Indicadores (Dots) */
+.dotsContainer {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ddd;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.dot:hover {
+  background-color: #bbb;
+  transform: scale(1.2);
+}
+
+.dotActive {
+  background-color: #C1A919;
+  width: 30px;
+  border-radius: 5px;
+}
+
+/* Barra de progreso */
+.progressContainer {
+  width: 180px;
+  height: 3px;
+  background-color: #eee;
+  border-radius: 2px;
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #C1A919, #e8d54a);
+  border-radius: 2px;
+  animation: progressFill 6s linear forwards;
+}
+
+.progressPaused {
+  animation-play-state: paused;
+}
+
+@keyframes progressFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Animación durante transición */
+.grid.animating .card {
+  animation: cardFadeIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 1200px) {
+  .card {
+    min-width: 300px;
+    max-width: 340px;
+  }
+
+  .carouselWrapper {
+    gap: 1rem;
+  }
+}
 
 @media (max-width: 992px) {
+  .section {
+    padding: 5rem 1.5rem;
+  }
+
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .navArrow {
+    display: none;
+  }
+
+  .carouselWrapper {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .carouselWrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grid {
+    flex-wrap: nowrap;
+    padding-left: 1rem;
+  }
+
+  .card {
+    min-width: 320px;
+    flex-shrink: 0;
   }
 }
 
 @media (max-width: 640px) {
   .section {
-    padding: 4rem 1.5rem;
+    padding: 4rem 1rem;
   }
 
   .title {
-    font-size: 40px;
+    font-size: 2.2rem;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .card {
+    min-width: 85vw;
+    padding: 2rem 1.5rem;
+  }
+
+  .quoteIcon {
+    font-size: 3.5rem;
+    top: 15px;
+    right: 15px;
+  }
+
+  .authorAvatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .dotsContainer {
+    margin-top: 2rem;
   }
 }

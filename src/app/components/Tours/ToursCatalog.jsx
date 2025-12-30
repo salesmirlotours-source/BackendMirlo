@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { fetchTours } from "@/app/services/services";
+import styles from "./tours.module.css"; // Ajusta la ruta según tu estructura
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -54,52 +55,24 @@ export default function ToursCatalog({ filters }) {
 
   if (loading) {
     return (
-      <div style={{ textAlign: "center", padding: "60px 20px", color: "#888" }}>
-        <div style={{ fontSize: "2rem", marginBottom: "10px" }}>⏳</div>
-        Cargando tours...
+      <div className={styles.loadingContainer}>
+        <div className={styles.loadingIcon}>⏳</div>
+        <span suppressHydrationWarning>Cargando tours...</span>
       </div>
     );
   }
 
   return (
-    <div style={{
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(350px, 1fr))",
-      gap: "35px",
-    }}>
+    <div className={styles.toursGrid}>
       {filteredTours.length > 0 ? (
         filteredTours.map((tour) => (
-          <div 
-            key={tour.id || tour.slug} 
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: "16px",
-              overflow: "hidden",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.06)",
-              border: "1px solid #eee",
-              transition: "all 0.3s ease",
-              display: "flex",
-              flexDirection: "column",
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = "translateY(-8px)";
-              e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.1)";
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,0,0,0.06)";
-            }}
-          >
+          <div key={tour.id || tour.slug} className={styles.tourCard}>
             {/* Imagen */}
-            <div style={{ position: "relative", height: "220px" }}>
+            <div className={styles.tourImageWrapper}>
               <img 
                 src={getImageUrl(tour)} 
                 alt={tour.nombre}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
+                className={styles.tourImage}
                 onError={(e) => {
                   if (e.target.src !== FALLBACK_IMAGE) {
                     e.target.src = FALLBACK_IMAGE;
@@ -107,64 +80,23 @@ export default function ToursCatalog({ filters }) {
                 }}
               />
               {tour.pais && (
-                <span style={{
-                  position: "absolute",
-                  top: "15px",
-                  left: "15px",
-                  backgroundColor: "rgba(255,255,255,0.95)",
-                  padding: "6px 14px",
-                  borderRadius: "25px",
-                  fontSize: "0.8rem",
-                  fontWeight: "700",
-                  color: "#333",
-                  boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.5px",
-                }}>
+                <span className={styles.countryBadge} suppressHydrationWarning>
                   📍 {tour.pais}
                 </span>
               )}
             </div>
             
             {/* Contenido */}
-            <div style={{
-              padding: "25px",
-              textAlign: "center",
-              flexGrow: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}>
+            <div className={styles.tourCardBody}>
               <div>
-                <h3 style={{
-                  fontFamily: "Georgia, serif",
-                  fontSize: "1.35rem",
-                  margin: "0 0 12px 0",
-                  color: "#1a1a1a",
-                  fontWeight: "700",
-                  lineHeight: "1.3",
-                }}>
+                <h3 className={styles.tourTitle} suppressHydrationWarning>
                   {tour.nombre}
                 </h3>
                 
-                <div style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  gap: "15px",
-                  fontSize: "0.9rem",
-                  color: "#666",
-                  marginBottom: "20px",
-                  flexWrap: "wrap",
-                }}>
+                <div className={styles.tourMeta} suppressHydrationWarning>
                   <span>📅 {tour.duracion_dias} días</span>
                   {tour.nivel_actividad && (
-                    <span style={{
-                      backgroundColor: "#f5f5f5",
-                      padding: "3px 12px",
-                      borderRadius: "15px",
-                      fontSize: "0.8rem",
-                      fontWeight: "600",
-                    }}>
+                    <span className={styles.activityLevel}>
                       {tour.nivel_actividad}
                     </span>
                   )}
@@ -172,47 +104,18 @@ export default function ToursCatalog({ filters }) {
               </div>
 
               <div>
-                <div style={{
-                  marginBottom: "20px",
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "center",
-                  gap: "5px",
-                }}>
-                  <span style={{ color: "#888", fontSize: "0.9rem" }}>Desde</span>
-                  <span style={{
-                    fontSize: "2rem",
-                    fontWeight: "800",
-                    color: "#c59d5f",
-                  }}>
+                <div className={styles.priceContainer} suppressHydrationWarning>
+                  <span className={styles.priceLabel}>Desde</span>
+                  <span className={styles.priceAmount}>
                     ${tour.precio_pp || 0}
                   </span>
-                  <span style={{ color: "#aaa", fontSize: "0.8rem", fontWeight: "600" }}>USD</span>
+                  <span className={styles.priceCurrency}>USD</span>
                 </div>
 
                 <Link 
                   href={`/content/tours/${tour.slug}`}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    backgroundColor: "#c59d5f",
-                    color: "white",
-                    textDecoration: "none",
-                    padding: "14px 0",
-                    borderRadius: "50px",
-                    fontWeight: "700",
-                    fontSize: "1rem",
-                    transition: "all 0.3s ease",
-                    boxShadow: "0 4px 15px rgba(197, 157, 95, 0.3)",
-                  }}
-                  onMouseOver={(e) => {
-                    e.target.style.backgroundColor = "#b08a4a";
-                    e.target.style.transform = "translateY(-2px)";
-                  }}
-                  onMouseOut={(e) => {
-                    e.target.style.backgroundColor = "#c59d5f";
-                    e.target.style.transform = "translateY(0)";
-                  }}
+                  className={styles.detailsButton}
+                  suppressHydrationWarning
                 >
                   Ver detalles →
                 </Link>
@@ -221,17 +124,14 @@ export default function ToursCatalog({ filters }) {
           </div>
         ))
       ) : (
-        <div style={{
-          gridColumn: "1 / -1",
-          textAlign: "center",
-          padding: "60px 20px",
-          backgroundColor: "#f9f9f9",
-          borderRadius: "16px",
-          color: "#666",
-        }}>
-          <div style={{ fontSize: "3rem", marginBottom: "15px" }}>🔍</div>
-          <p style={{ fontSize: "1.1rem", marginBottom: "10px" }}>No se encontraron tours con esos criterios.</p>
-          <p style={{ fontSize: "0.9rem", color: "#999" }}>Intenta ajustar los filtros</p>
+        <div className={styles.noResults}>
+          <div className={styles.noResultsIcon}>🔍</div>
+          <p className={styles.noResultsText} suppressHydrationWarning>
+            No se encontraron tours con esos criterios.
+          </p>
+          <p className={styles.noResultsHint} suppressHydrationWarning>
+            Intenta ajustar los filtros
+          </p>
         </div>
       )}
     </div>

@@ -5,21 +5,37 @@ import Swal from "sweetalert2";
 
 export default function TourIncluyeManager({ tourId, incluye = [], token, onUpdate }) {
   const [formData, setFormData] = useState({ tipo: "incluye", descripcion: "" });
+  const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
+
+    setSaving(true);
     try {
       await adminCreateIncluye(tourId, formData, token);
       setFormData({ ...formData, descripcion: "" });
       onUpdate();
     } catch (error) {
       Swal.fire("Error", "No se pudo agregar", "error");
+    } finally {
+      setSaving(false);
     }
   };
 
   const handleDelete = async (id) => {
-    await adminDeleteIncluye(id, token);
-    onUpdate();
+    if (deletingId) return;
+
+    setDeletingId(id);
+    try {
+      await adminDeleteIncluye(id, token);
+      onUpdate();
+    } catch (error) {
+      Swal.fire("Error", "No se pudo eliminar", "error");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -42,7 +58,17 @@ export default function TourIncluyeManager({ tourId, incluye = [], token, onUpda
             value={formData.descripcion}
             onChange={(e) => setFormData({...formData, descripcion: e.target.value})}
           />
-          <button type="submit" style={btnStyle}>+</button>
+          <button
+            type="submit"
+            disabled={saving}
+            style={{
+              ...btnStyle,
+              opacity: saving ? 0.7 : 1,
+              cursor: saving ? "not-allowed" : "pointer"
+            }}
+          >
+            {saving ? "⏳" : "+"}
+          </button>
         </form>
       </div>
 
@@ -53,8 +79,18 @@ export default function TourIncluyeManager({ tourId, incluye = [], token, onUpda
           <ul style={{ paddingLeft: "20px" }}>
             {incluye.filter(i => i.tipo === 'incluye').map(item => (
               <li key={item.id} style={{ marginBottom: "5px" }}>
-                {item.descripcion} 
-                <button onClick={() => handleDelete(item.id)} style={delBtn}>x</button>
+                {item.descripcion}
+                <button
+                  onClick={() => handleDelete(item.id)}
+                  disabled={deletingId !== null}
+                  style={{
+                    ...delBtn,
+                    opacity: deletingId === item.id ? 0.6 : 1,
+                    cursor: deletingId ? "not-allowed" : "pointer"
+                  }}
+                >
+                  {deletingId === item.id ? "⏳" : "x"}
+                </button>
               </li>
             ))}
           </ul>
@@ -66,7 +102,17 @@ export default function TourIncluyeManager({ tourId, incluye = [], token, onUpda
             {incluye.filter(i => i.tipo === 'no_incluye').map(item => (
               <li key={item.id} style={{ marginBottom: "5px" }}>
                 {item.descripcion}
-                <button onClick={() => handleDelete(item.id)} style={delBtn}>x</button>
+                <button
+                  onClick={() => handleDelete(item.id)}
+                  disabled={deletingId !== null}
+                  style={{
+                    ...delBtn,
+                    opacity: deletingId === item.id ? 0.6 : 1,
+                    cursor: deletingId ? "not-allowed" : "pointer"
+                  }}
+                >
+                  {deletingId === item.id ? "⏳" : "x"}
+                </button>
               </li>
             ))}
           </ul>

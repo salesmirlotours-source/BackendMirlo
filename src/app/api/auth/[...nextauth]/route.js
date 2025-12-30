@@ -55,13 +55,23 @@ const authOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.accessToken = user.accessToken;
+        token.id = user.id;
+        token.email = user.email;
+        token.name = user.nombre || user.name;
+        token.rol = user.rol;  // ⭐ IMPORTANTE: rol directamente en token
         token.user = user;
       }
       return token;
     },
     async session({ session, token }) {
       session.accessToken = token.accessToken;
-      session.user = token.user;
+      session.user = {
+        ...session.user,
+        id: token.id,
+        email: token.email,
+        name: token.name,
+        rol: token.rol,  // ⭐ IMPORTANTE: rol en session.user
+      };
       return session;
     },
   },

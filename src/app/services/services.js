@@ -62,7 +62,7 @@ export async function registerUser(payload) {
  * sino desde el authorize() de NextAuth.
  */
 export async function loginUser(email, password) {
-  const res = await fetch(`${API_URL}/auth/login`, {
+  const res = await fetch(`${API_URL}/content/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
@@ -248,6 +248,18 @@ export async function adminUpdateTour(id, payload, token) {
 
 export async function adminDeleteTour(id, token) {
   const res = await fetch(`${API_URL}/admin/tours/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Elimina un tour PERMANENTEMENTE (hard delete con cascade)
+ * Borra: fechas, itinerarios, galería, incluye, secciones, ubicaciones, asignaciones de guías
+ */
+export async function adminDeleteTourPermanente(id, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${id}/permanente`, {
     method: "DELETE",
     headers: getHeaders(false, token),
   });
@@ -579,4 +591,120 @@ export async function createConsulta(slug, data) {
   }
 
   return response.json();
+}
+
+// ======================== UBICACIONES (PÚBLICO) ========================
+
+/**
+ * Obtiene las ubicaciones de un tour para el mapa (público)
+ * @param {string} slug - Slug del tour
+ */
+export async function fetchTourUbicaciones(slug) {
+  const res = await fetch(`${API_URL}/tours/${slug}/ubicaciones`, {
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: UBICACIONES ========================
+
+/**
+ * Lista las ubicaciones de un tour (admin)
+ */
+export async function adminListUbicaciones(tourId, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/ubicaciones`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Crea una ubicación para un tour
+ * payload: { nombre, pais?, provincia?, ciudad?, descripcion?, latitud?, longitud?, orden?, dia_inicio?, dia_fin?, tipo_ubicacion?, imagen_url? }
+ */
+export async function adminCreateUbicacion(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/ubicaciones`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Crea múltiples ubicaciones de una vez (batch)
+ * payload: { ubicaciones: [...] }
+ */
+export async function adminCreateUbicacionesBatch(tourId, ubicaciones, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/ubicaciones/batch`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify({ ubicaciones }),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Actualiza una ubicación
+ */
+export async function adminUpdateUbicacion(ubicacionId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/ubicaciones/${ubicacionId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Elimina una ubicación
+ */
+export async function adminDeleteUbicacion(ubicacionId, token) {
+  const res = await fetch(`${API_URL}/admin/ubicaciones/${ubicacionId}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Reordena las ubicaciones
+ * orden: array de IDs en el orden deseado [3, 1, 2, 5, 4]
+ */
+export async function adminReorderUbicaciones(orden, token) {
+  const res = await fetch(`${API_URL}/admin/ubicaciones/reorder`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify({ orden }),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Actualiza descripción de un item de galería
+ */
+export async function adminUpdateGaleria(itemId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/galeria/${itemId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+// ======================== COMENTARIOS (PÚBLICO) ========================
+
+/**
+ * Crear un comentario/reseña para un tour (usuario logueado)
+ * @param {number} tourId - ID del tour
+ * @param {object} payload - { comentario: string, calificacion: number (1-5) }
+ * @param {string} token - Token de autenticación
+ */
+export async function createComentario(tourId, payload, token) {
+  const res = await fetch(`${API_URL}/tours/${tourId}/comentarios`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
 }

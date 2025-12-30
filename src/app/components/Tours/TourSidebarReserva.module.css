@@ -1,0 +1,657 @@
+/* TourSidebarReserva.module.css */
+
+.sidebar {
+  position: sticky;
+  top: 100px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.card {
+  background: var(--background-card, #ffffff);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-light, #eaeaea);
+}
+
+/* Header con precio */
+.priceHeader {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light, #eee);
+  margin-bottom: 20px;
+}
+
+.priceLabel {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #666);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.priceValue {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary-gold, #C1A919);
+  line-height: 1;
+}
+
+.priceUnit {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #666);
+}
+
+/* Info rápida */
+.quickInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light, #eee);
+  margin-bottom: 20px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--text-main, #333);
+}
+
+.infoIcon {
+  font-size: 1.1rem;
+}
+
+/* Fechas preview */
+.fechasPreview {
+  margin-bottom: 20px;
+}
+
+.fechasTitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #666);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px 0;
+}
+
+.fechasList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fechaItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--background-section, #f9f9f9);
+  border-radius: 12px;
+}
+
+.fechaDate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--primary-gold, #C1A919);
+  border-radius: 8px;
+  color: white;
+  min-width: 50px;
+}
+
+.fechaDay {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fechaMonth {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.fechaInfo {
+  flex: 1;
+}
+
+.fechaCupos {
+  font-size: 0.9rem;
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+/* Login section */
+.loginSection {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.loginText {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #666);
+  margin: 0 0 15px 0;
+}
+
+.btnLogin {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #C1A919 0%, #a08915 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnLogin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(193, 169, 25, 0.4);
+}
+
+.btnRegisterLink {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--primary-gold, #C1A919);
+  text-decoration: none;
+}
+
+.btnRegisterLink:hover {
+  text-decoration: underline;
+}
+
+/* Form section */
+.formSection {
+  padding-top: 10px;
+}
+
+.fieldGroup {
+  margin-bottom: 18px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main, #333);
+  margin-bottom: 8px;
+}
+
+.selectField,
+.inputField {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border-color, #ddd);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: var(--background-input, #fff);
+  color: var(--text-main, #333);
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.selectField:focus,
+.inputField:focus {
+  border-color: var(--primary-gold, #C1A919);
+}
+
+.textareaField {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border-color, #ddd);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: var(--background-input, #fff);
+  color: var(--text-main, #333);
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+.textareaField:focus {
+  border-color: var(--primary-gold, #C1A919);
+}
+
+/* Personas control */
+.personasControl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.personasBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-gold, #C1A919);
+  background: transparent;
+  color: var(--primary-gold, #C1A919);
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.personasBtn:hover:not(:disabled) {
+  background: var(--primary-gold, #C1A919);
+  color: white;
+}
+
+.personasBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.personasNum {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main, #333);
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Total box */
+.totalBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--background-section, #f9f9f9);
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-weight: 600;
+  color: var(--text-main, #333);
+}
+
+.totalValue {
+  font-size: 1.3rem;
+  color: var(--primary-gold, #C1A919);
+}
+
+/* Buttons */
+.btnPrimary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #C1A919 0%, #a08915 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(193, 169, 25, 0.4);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnReservar {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #C1A919 0%, #a08915 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(193, 169, 25, 0.3);
+}
+
+.btnReservar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(193, 169, 25, 0.4);
+}
+
+.formActions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btnSecondary {
+  flex: 1;
+  padding: 12px;
+  background: var(--background-section, #f0f0f0);
+  color: var(--text-secondary, #666);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnConfirm {
+  flex: 2;
+  padding: 12px;
+  background: linear-gradient(135deg, #4CAF50 0%, #2e7d32 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnConfirm:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btnCancel {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: var(--text-muted, #999);
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btnCancel:hover {
+  color: var(--text-secondary, #666);
+}
+
+/* No fechas */
+.noFechas {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.noFechas p {
+  color: var(--text-secondary, #666);
+  margin: 0 0 15px 0;
+}
+
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #25D366;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* WhatsApp link */
+.whatsappLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light, #eee);
+  color: #25D366;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.whatsappLink:hover {
+  opacity: 0.8;
+}
+
+/* Guarantees */
+.guarantees {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--background-section, #f9f9f9);
+  border-radius: 12px;
+}
+
+.guaranteeItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #666);
+  padding: 6px 0;
+}
+
+.guaranteeItem span {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+/* Responsive - En móvil se convierte en barra inferior */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    max-width: 100%;
+    z-index: 1000;
+    padding: 0;
+  }
+
+  .card {
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .priceHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .priceRow {
+    justify-content: flex-start;
+  }
+
+  .priceValue {
+    font-size: 2rem;
+  }
+
+  .quickInfo,
+  .fechasPreview,
+  .guarantees {
+    display: none;
+  }
+
+  .btnReservar {
+    padding: 14px;
+  }
+
+  .formSection {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO - TOUR SIDEBAR RESERVA
+   ========================================== */
+
+:global([data-theme="dark"]) .card {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .priceHeader {
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .priceLabel {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .priceValue {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .priceUnit {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .quickInfo {
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .infoItem {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .fechasTitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .fechaItem {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .fechaDate {
+  background: var(--primary-gold);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .fechaCupos {
+  color: #4ade80;
+}
+
+:global([data-theme="dark"]) .loginText {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .btnLogin {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #9a8510 100%);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .btnRegisterLink {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .fieldLabel {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .selectField,
+:global([data-theme="dark"]) .inputField,
+:global([data-theme="dark"]) .textareaField {
+  background: var(--background-section);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .selectField:focus,
+:global([data-theme="dark"]) .inputField:focus,
+:global([data-theme="dark"]) .textareaField:focus {
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .personasBtn {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .personasBtn:hover:not(:disabled) {
+  background: var(--primary-gold);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .personasNum {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .totalBox {
+  background: var(--background-section);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .totalValue {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .btnReservar,
+:global([data-theme="dark"]) .btnPrimary {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, #9a8510 100%);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .btnSecondary {
+  background: var(--background-section);
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .btnCancel {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .btnCancel:hover {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .noFechas p {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .whatsappLink {
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .guarantees {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .guaranteeItem {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .guaranteeItem span {
+  color: #4ade80;
+}
+
+@media (max-width: 1024px) {
+  :global([data-theme="dark"]) .card {
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.4);
+  }
+}

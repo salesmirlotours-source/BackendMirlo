@@ -1,109 +1,121 @@
 "use client";
 import React from "react";
+import styles from "./TourIncludes.module.css";
+
+// Iconos SVG
+const IconCheck = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
+const IconX = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"></line>
+    <line x1="6" y1="6" x2="18" y2="18"></line>
+  </svg>
+);
+
+const IconStar = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+);
 
 export default function TourIncludes({ incluye, precio }) {
-  // Filtramos la lista: unos van a la izquierda (Incluye) y otros a la derecha (No incluye)
-  // Asegúrate que en tu backend el tipo sea "INCLUYE" o "no_incluye" (o ajusta aquí si es diferente)
-  const includedItems = incluye ? incluye.filter(i => i.tipo === 'INCLUYE' || i.tipo === 'incluye') : [];
-  const notIncludedItems = incluye ? incluye.filter(i => i.tipo === 'no_incluye' || i.tipo === 'NO_INCLUYE') : [];
+  const includedItems = incluye
+    ? incluye.filter(i => i.tipo === 'INCLUYE' || i.tipo === 'incluye')
+    : [];
+  const notIncludedItems = incluye
+    ? incluye.filter(i => i.tipo === 'no_incluye' || i.tipo === 'NO_INCLUYE')
+    : [];
 
   return (
-    <section style={{ 
-      display: "flex", 
-      flexWrap: "wrap", // Esto hace que en celular se ponga uno debajo del otro
-      minHeight: "550px", // Altura mínima para que se vea imponente
-      marginTop: "0"      // Pegado a la sección anterior (o ponle margen si prefieres)
-    }}>
-      
-      {/* --- COLUMNA IZQUIERDA: LISTAS (Fondo Beige) --- */}
-      <div style={{ 
-        flex: "1 1 500px", // Ocupa mitad, pero si es pantalla chica ocupa todo
-        backgroundColor: "#EAE8DC", // <--- Color beige elegante de tu imagen
-        padding: "80px 50px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        color: "#1a1a1a"
-      }}>
-        
-        {/* Bloque INCLUYE */}
-        <div style={{ marginBottom: "50px" }}>
-           <h3 style={{ 
-             fontFamily: "Georgia, serif", 
-             fontSize: "2.8rem", 
-             marginBottom: "25px", 
-             fontWeight: "bold" 
-           }}>
-             Incluye:
-           </h3>
-           <ul style={{ listStyle: "none", padding: 0 }}>
-             {includedItems.length > 0 ? includedItems.map(item => (
-               <li key={item.id} style={{ marginBottom: "12px", fontSize: "1.1rem", display: "flex", alignItems: "flex-start", lineHeight: "1.5" }}>
-                 <span style={{ marginRight: "12px", fontSize: "1.5rem", lineHeight: "1" }}>•</span> 
-                 {item.descripcion}
-               </li>
-             )) : (
-               <li>No hay información disponible.</li>
-             )}
-           </ul>
+    <section className={styles.section}>
+      {/* Header de la sección */}
+      <div className={styles.sectionHeader}>
+        <div className={styles.badge}>
+          <IconStar />
+          <span>Todo incluido</span>
+        </div>
+        <h2 className={styles.sectionTitle}>¿Qué incluye tu aventura?</h2>
+        <p className={styles.sectionSubtitle}>
+          Conoce todos los servicios y beneficios que tendrás durante tu viaje
+        </p>
+      </div>
+
+      {/* Grid principal */}
+      <div className={styles.contentGrid}>
+        {/* Card de lo que INCLUYE */}
+        <div className={`${styles.card} ${styles.cardIncluye}`}>
+          <div className={styles.cardHeader}>
+            <div className={styles.cardIcon}>
+              <IconCheck />
+            </div>
+            <h3 className={styles.cardTitle}>Incluye</h3>
+            <span className={styles.itemCount}>{includedItems.length} servicios</span>
+          </div>
+
+          <ul className={styles.list}>
+            {includedItems.length > 0 ? (
+              includedItems.map(item => (
+                <li key={item.id} className={styles.listItem}>
+                  <span className={styles.checkIcon}>
+                    <IconCheck />
+                  </span>
+                  <span className={styles.itemText}>{item.descripcion}</span>
+                </li>
+              ))
+            ) : (
+              <li className={styles.emptyMessage}>No hay información disponible.</li>
+            )}
+          </ul>
         </div>
 
-        {/* Bloque NO INCLUYE */}
-        <div>
-           <h3 style={{ 
-             fontFamily: "Georgia, serif", 
-             fontSize: "2.8rem", 
-             marginBottom: "25px", 
-             fontWeight: "bold" 
-           }}>
-             No incluye:
-           </h3>
-           <ul style={{ listStyle: "none", padding: 0 }}>
-             {notIncludedItems.length > 0 ? notIncludedItems.map(item => (
-               <li key={item.id} style={{ marginBottom: "12px", fontSize: "1.1rem", display: "flex", alignItems: "flex-start", lineHeight: "1.5" }}>
-                 <span style={{ marginRight: "12px", fontSize: "1.5rem", lineHeight: "1" }}>•</span> 
-                 {item.descripcion}
-               </li>
-             )) : (
-               <li>Todo incluido.</li>
-             )}
-           </ul>
+        {/* Card de lo que NO INCLUYE */}
+        <div className={`${styles.card} ${styles.cardNoIncluye}`}>
+          <div className={styles.cardHeader}>
+            <div className={`${styles.cardIcon} ${styles.cardIconNo}`}>
+              <IconX />
+            </div>
+            <h3 className={styles.cardTitle}>No incluye</h3>
+            <span className={styles.itemCount}>{notIncludedItems.length} items</span>
+          </div>
+
+          <ul className={styles.list}>
+            {notIncludedItems.length > 0 ? (
+              notIncludedItems.map(item => (
+                <li key={item.id} className={`${styles.listItem} ${styles.listItemNo}`}>
+                  <span className={styles.xIcon}>
+                    <IconX />
+                  </span>
+                  <span className={styles.itemText}>{item.descripcion}</span>
+                </li>
+              ))
+            ) : (
+              <li className={styles.emptyMessage}>¡Todo está incluido!</li>
+            )}
+          </ul>
         </div>
       </div>
 
-      {/* --- COLUMNA DERECHA: IMAGEN Y PRECIO --- */}
-      <div style={{
-          flex: "1 1 500px",
-          backgroundImage: "url('/fondo2.png')", // <--- TU IMAGEN DE FONDO
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          position: "relative",
-          minHeight: "400px" // Altura mínima para asegurar que se vea la imagen en móviles
-      }}>
-         {/* Capa oscura suave para que el texto blanco resalte sobre las hojas */}
-         <div style={{ position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.3)" }}></div>
-         
-         <div style={{ position: "relative", zIndex: 1, textAlign: "center", color: "white", padding: "20px" }}>
-            <h2 style={{ 
-              fontFamily: "Georgia, serif", 
-              fontSize: "4rem", 
-              lineHeight: "1.1", 
-              textShadow: "0 4px 15px rgba(0,0,0,0.6)",
-              margin: 0
-            }}>
-              Por tan solo<br />
-              {/* Precio grande */}
-              <span style={{ fontSize: "6rem", fontWeight: "bold", display: "block", margin: "10px 0" }}>
-                {precio}$
-              </span>
-              por persona
-            </h2>
-         </div>
+      {/* Card de precio destacado */}
+      <div className={styles.priceCard}>
+        <div className={styles.priceDecoration}></div>
+        <div className={styles.priceContent}>
+          <div className={styles.priceLabel}>Precio por persona</div>
+          <div className={styles.priceAmount}>
+            <span className={styles.currency}>$</span>
+            <span className={styles.value}>{precio || "---"}</span>
+            <span className={styles.perPerson}>USD</span>
+          </div>
+          <p className={styles.priceNote}>Incluye todos los servicios mencionados arriba</p>
+        </div>
+        <div className={styles.priceImage}>
+          <img src="/fondo2.png" alt="Paisaje" />
+          <div className={styles.priceImageOverlay}></div>
+        </div>
       </div>
-
     </section>
   );
 }

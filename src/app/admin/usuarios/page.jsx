@@ -58,7 +58,7 @@ export default function AdminUsuariosPage() {
   useEffect(() => {
     if (status === "loading") return;
     if (status === "unauthenticated" || !session) {
-      router.push("/auth/login");
+      router.push("/content/login");
       return;
     }
     if (token) loadUsuarios();

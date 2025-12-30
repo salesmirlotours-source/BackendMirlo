@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { adminListTours, adminDeleteTour } from "@/app/services/services";
+import { adminListTours, adminDeleteTourPermanente } from "@/app/services/services";
 import Swal from "sweetalert2";
 
 export default function AdminToursList() {
@@ -12,6 +12,7 @@ export default function AdminToursList() {
   const [filteredTours, setFilteredTours] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
   const router = useRouter();
 
   const fetchToursData = (token) => {
@@ -32,7 +33,7 @@ export default function AdminToursList() {
   useEffect(() => {
     if (status === "loading") return;
     if (status === "unauthenticated" || !session) {
-      router.push("/auth/login");
+      router.push("/content/login");
       return;
     }
     const token = session?.accessToken || session?.user?.accessToken;
@@ -50,24 +51,29 @@ export default function AdminToursList() {
 
   const handleDelete = async (id) => {
     const token = session?.accessToken || session?.user?.accessToken;
-    if (!token) return;
+    if (!token || deletingId) return;
 
     const result = await Swal.fire({
-      title: '¿Estás seguro?',
-      text: "No podrás revertir esto.",
+      title: '⚠️ Eliminar Permanentemente',
+      text: "Se eliminarán TODOS los datos relacionados (fechas, itinerarios, galería, etc). Esta acción NO se puede deshacer.",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Sí, eliminar'
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Sí, eliminar permanentemente',
+      cancelButtonText: 'Cancelar'
     });
 
     if (result.isConfirmed) {
+      setDeletingId(id);
       try {
-        await adminDeleteTour(id, token);
-        await Swal.fire('Eliminado', 'El tour ha sido eliminado.', 'success');
+        await adminDeleteTourPermanente(id, token);
+        await Swal.fire('Eliminado', 'El tour ha sido eliminado permanentemente.', 'success');
         fetchToursData(token);
       } catch (error) {
-        Swal.fire('Error', 'No se pudo eliminar el tour.', 'error');
+        Swal.fire('Error', error.message || 'No se pudo eliminar el tour.', 'error');
+      } finally {
+        setDeletingId(null);
       }
     }
   };
@@ -151,8 +157,17 @@ export default function AdminToursList() {
                   </Link>
 
                   {/* Botón Eliminar (Basura) */}
-                  <button onClick={() => handleDelete(tour.id)} style={iconBtnStyle("red")} title="Eliminar">
-                    🗑️
+                  <button
+                    onClick={() => handleDelete(tour.id)}
+                    style={{
+                      ...iconBtnStyle("red"),
+                      opacity: deletingId === tour.id ? 0.6 : 1,
+                      cursor: deletingId ? "not-allowed" : "pointer"
+                    }}
+                    title="Eliminar"
+                    disabled={deletingId !== null}
+                  >
+                    {deletingId === tour.id ? "⏳" : "🗑️"}
                   </button>
                 </td>
               </tr>

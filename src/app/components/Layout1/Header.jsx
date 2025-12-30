@@ -7,17 +7,43 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import styles from "./Header.module.css";
 import LanguageSwitcher from "../LanguageSwitcher";
+import { useTheme } from "@/app/providers";
 
 export default function Header() {
   const { data: session } = useSession();
   const user = session?.user;
   const pathname = usePathname();
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef(null);
+  const { theme, toggleTheme } = useTheme();
 
-  // ⭐ CORRECCIÓN: Comparar con las rutas reales
+  // ⭐ DETECTAR SI ESTAMOS EN PÁGINAS CON HEADER TRANSPARENTE
+// ⭐ DETECTAR SI ESTAMOS EN PÁGINAS CON HEADER TRANSPARENTE
+const transparentRoutes = [
+  "/",
+  "/content/Home",
+  "/content/nosotros",
+  "/content/contactanos"
+];
+
+const isTransparentPage = 
+  transparentRoutes.includes(pathname) || 
+  pathname.startsWith("/content/tours"); // Incluye /content/tours y todos sus slugs
+
+  // ⭐ DETECTAR SCROLL (para cambiar el header cuando el usuario baja)
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100);
+    };
+
+    if (isTransparentPage) {
+      window.addEventListener("scroll", handleScroll);
+      return () => window.removeEventListener("scroll", handleScroll);
+    }
+  }, [isTransparentPage]);
+
   const isActive = (path) => {
-    // Comparación exacta o que empiece con esa ruta (para subrutas)
     if (path === '/content/Home') {
       return pathname === '/content/Home' || pathname === '/';
     }
@@ -36,7 +62,6 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Obtener iniciales del usuario
   const getInitials = (name) => {
     if (!name) return "U";
     const names = name.trim().split(" ");
@@ -46,19 +71,32 @@ export default function Header() {
     return name.substring(0, 2).toUpperCase();
   };
 
+  // ⭐ CLASES DINÁMICAS
+  const headerClasses = `
+    ${styles.header} 
+    ${isTransparentPage ? styles.headerTransparent : ""} 
+    ${isTransparentPage && isScrolled ? styles.headerScrolled : ""}
+  `.trim();
+
   return (
-    <header className={styles.header}>
+    <header className={headerClasses}>
       <div className={styles.container}>
         {/* Logo */}
         <Link href="/content/Home" className={styles.logoLink}>
           <div className={styles.logoContainer}>
             <Image
-              src="/logoVertical.png"
+              src={
+                // Modo CLARO → logo horizontal (tanto transparente como con scroll)
+                theme === "light" ? "/logoHorizontal.png" :
+                // Modo OSCURO → logo negro
+                "/mirloNegro.png"
+              }
               alt="Mirlo"
-              width={50}
+              width={150}
               height={50}
               className={styles.logoImage}
               priority
+              unoptimized
             />
           </div>
         </Link>
@@ -93,7 +131,6 @@ export default function Header() {
             Contáctanos
           </Link>
 
-          {/* Admin Panel (solo para admin/super_admin) */}
           {(user?.role === "admin" || user?.role === "super_admin") && (
             <Link 
               href="/admin" 
@@ -105,8 +142,33 @@ export default function Header() {
         </nav>
 
         {/* Auth Section */}
-        <div className={styles.authSection} style={{ display: 'flex', alignItems: 'center' }}>
-          
+        <div className={styles.authSection}>
+          {/* Botón de tema claro/oscuro */}
+          <button
+            onClick={toggleTheme}
+            className={styles.themeToggle}
+            aria-label={theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro"}
+            title={theme === "light" ? "Modo oscuro" : "Modo claro"}
+          >
+            {theme === "light" ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            )}
+          </button>
+
           <LanguageSwitcher />
 
           {!session ? (
@@ -125,7 +187,6 @@ export default function Header() {
                 </span>
               </button>
 
-              {/* Dropdown Menu */}
               {showUserMenu && (
                 <div className={styles.dropdown}>
                   <div className={styles.dropdownHeader}>

@@ -42,7 +42,7 @@ export default function DetalleReservaPage() {
     if (status === "loading") return;
     
     if (status === "unauthenticated" || !session) {
-      router.push("/auth/login");
+      router.push("/content/login");
       return;
     }
 

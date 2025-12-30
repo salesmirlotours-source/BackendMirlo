@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "geist": "^1.5.1",
+    "leaflet": "^1.9.4",
     "next": "15.0.3",
     "next-auth": "^4.24.13",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "react-leaflet": "^4.2.1",
     "react-quill-new": "^3.6.0",
     "sweetalert2": "^11.26.4"
   },

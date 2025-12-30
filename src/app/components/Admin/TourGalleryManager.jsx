@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useCallback } from "react";
-import { uploadFile, adminCreateGaleria, adminDeleteGaleria, adminUpdateGaleriaOrden } from "@/app/services/services";
+import { uploadFile, adminCreateGaleria, adminDeleteGaleria, adminUpdateGaleria } from "@/app/services/services";
 import Swal from "sweetalert2";
 
 export default function TourGalleryManager({ tourId, galeria = [], token, onUpdate }) {
@@ -9,6 +9,9 @@ export default function TourGalleryManager({ tourId, galeria = [], token, onUpda
   const [uploadProgress, setUploadProgress] = useState({});
   const [isDragging, setIsDragging] = useState(false);
   const [draggedImage, setDraggedImage] = useState(null);
+  const [editingImage, setEditingImage] = useState(null); // Imagen siendo editada
+  const [editForm, setEditForm] = useState({ descripcion: "", categoria: "", orden: 0 });
+  const [saving, setSaving] = useState(false);
   const fileInputRef = useRef(null);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -252,6 +255,41 @@ export default function TourGalleryManager({ tourId, galeria = [], token, onUpda
   };
 
   // ========================
+  // EDITAR FOTO DE GALERÍA
+  // ========================
+  const handleEdit = (img) => {
+    setEditingImage(img);
+    setEditForm({
+      descripcion: img.descripcion || "",
+      categoria: img.categoria || "",
+      orden: img.orden || 0
+    });
+  };
+
+  const handleEditCancel = () => {
+    setEditingImage(null);
+    setEditForm({ descripcion: "", categoria: "", orden: 0 });
+  };
+
+  const handleEditSave = async () => {
+    if (!editingImage) return;
+
+    setSaving(true);
+    try {
+      await adminUpdateGaleria(editingImage.id, editForm, token);
+      onUpdate();
+      setEditingImage(null);
+      setEditForm({ descripcion: "", categoria: "", orden: 0 });
+      Swal.fire('Guardado', 'La información se actualizó correctamente', 'success');
+    } catch (error) {
+      console.error('Error actualizando galería:', error);
+      Swal.fire('Error', 'No se pudo actualizar la información', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ========================
   // REORDENAR GALERÍA (Drag & Drop)
   // ========================
   const handleImageDragStart = (e, img) => {
@@ -475,6 +513,13 @@ export default function TourGalleryManager({ tourId, galeria = [], token, onUpda
                   }}
                 />
                 
+                {/* Descripción si existe */}
+                {img.descripcion && (
+                  <div style={descriptionBadgeStyle}>
+                    {img.descripcion.length > 30 ? img.descripcion.substring(0, 30) + '...' : img.descripcion}
+                  </div>
+                )}
+
                 {/* Overlay con acciones */}
                 <div style={galleryOverlayStyle} className="gallery-overlay">
                   <button
@@ -483,6 +528,13 @@ export default function TourGalleryManager({ tourId, galeria = [], token, onUpda
                     title="Ver tamaño completo"
                   >
                     🔍
+                  </button>
+                  <button
+                    onClick={() => handleEdit(img)}
+                    style={{ ...galleryActionBtn, background: '#17a2b8' }}
+                    title="Editar descripción"
+                  >
+                    ✏️
                   </button>
                   <button
                     onClick={() => handleDelete(img.id)}
@@ -517,6 +569,81 @@ export default function TourGalleryManager({ tourId, galeria = [], token, onUpda
           opacity: 1;
         }
       `}</style>
+
+      {/* ===== MODAL DE EDICIÓN ===== */}
+      {editingImage && (
+        <div style={modalOverlayStyle} onClick={handleEditCancel}>
+          <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
+            <div style={modalHeaderStyle}>
+              <h3 style={{ margin: 0, color: '#333' }}>✏️ Editar Foto</h3>
+              <button onClick={handleEditCancel} style={modalCloseBtn}>✕</button>
+            </div>
+
+            {/* Preview de la imagen */}
+            <div style={{ marginBottom: '20px', textAlign: 'center' }}>
+              <img
+                src={`${API_URL}${editingImage.foto_url}`}
+                alt="Preview"
+                style={{ maxWidth: '100%', maxHeight: '200px', borderRadius: '10px', objectFit: 'cover' }}
+              />
+            </div>
+
+            {/* Formulario */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+              <div>
+                <label style={modalLabelStyle}>Descripción</label>
+                <textarea
+                  value={editForm.descripcion}
+                  onChange={(e) => setEditForm(prev => ({ ...prev, descripcion: e.target.value }))}
+                  placeholder="Describe esta foto..."
+                  rows={3}
+                  style={modalTextareaStyle}
+                />
+              </div>
+
+              <div>
+                <label style={modalLabelStyle}>Categoría</label>
+                <select
+                  value={editForm.categoria}
+                  onChange={(e) => setEditForm(prev => ({ ...prev, categoria: e.target.value }))}
+                  style={modalInputStyle}
+                >
+                  <option value="">Sin categoría</option>
+                  <option value="paisajes">🏞️ Paisajes</option>
+                  <option value="fauna">🦜 Fauna</option>
+                  <option value="flora">🌺 Flora</option>
+                  <option value="cultura">🎭 Cultura</option>
+                  <option value="actividades">🥾 Actividades</option>
+                  <option value="hospedaje">🏨 Hospedaje</option>
+                  <option value="gastronomia">🍽️ Gastronomía</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={modalLabelStyle}>Orden</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={editForm.orden}
+                  onChange={(e) => setEditForm(prev => ({ ...prev, orden: parseInt(e.target.value) || 0 }))}
+                  style={modalInputStyle}
+                />
+                <small style={{ color: '#888', fontSize: '0.8rem' }}>Las fotos con menor número aparecen primero</small>
+              </div>
+            </div>
+
+            {/* Botones */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '25px' }}>
+              <button onClick={handleEditCancel} style={btnSecondaryStyle} disabled={saving}>
+                Cancelar
+              </button>
+              <button onClick={handleEditSave} style={btnPrimaryStyle} disabled={saving}>
+                {saving ? '⏳ Guardando...' : '💾 Guardar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -707,4 +834,92 @@ const dragHandleStyle = {
   fontSize: '0.8rem',
   cursor: 'grab',
   letterSpacing: '2px',
+};
+
+const descriptionBadgeStyle = {
+  position: 'absolute',
+  bottom: '50px',
+  left: '8px',
+  right: '8px',
+  background: 'rgba(0,0,0,0.7)',
+  color: 'white',
+  padding: '6px 10px',
+  borderRadius: '6px',
+  fontSize: '0.75rem',
+  lineHeight: '1.3',
+  zIndex: 1,
+};
+
+// Modal styles
+const modalOverlayStyle = {
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  background: 'rgba(0,0,0,0.6)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  zIndex: 1000,
+  padding: '20px',
+};
+
+const modalContentStyle = {
+  background: 'white',
+  borderRadius: '16px',
+  padding: '25px',
+  maxWidth: '500px',
+  width: '100%',
+  maxHeight: '90vh',
+  overflowY: 'auto',
+  boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
+};
+
+const modalHeaderStyle = {
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: '20px',
+  paddingBottom: '15px',
+  borderBottom: '2px solid #C1A919',
+};
+
+const modalCloseBtn = {
+  background: 'none',
+  border: 'none',
+  fontSize: '1.5rem',
+  cursor: 'pointer',
+  color: '#888',
+  padding: '5px',
+  lineHeight: 1,
+};
+
+const modalLabelStyle = {
+  display: 'block',
+  marginBottom: '6px',
+  fontWeight: '600',
+  color: '#333',
+  fontSize: '0.9rem',
+};
+
+const modalInputStyle = {
+  width: '100%',
+  padding: '12px 15px',
+  borderRadius: '10px',
+  border: '1px solid #ddd',
+  fontSize: '1rem',
+  outline: 'none',
+  transition: 'border-color 0.3s',
+};
+
+const modalTextareaStyle = {
+  width: '100%',
+  padding: '12px 15px',
+  borderRadius: '10px',
+  border: '1px solid #ddd',
+  fontSize: '1rem',
+  outline: 'none',
+  resize: 'vertical',
+  fontFamily: 'inherit',
 };

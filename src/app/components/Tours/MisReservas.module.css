@@ -1,0 +1,647 @@
+/* MisReservas.module.css - MIRLO TOURS */
+
+/* Page Container */
+.pageContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Loading */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: #666;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f0f0f0;
+  border-top: 4px solid #C1A919;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.headerContent {}
+
+.title {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #333;
+}
+
+.subtitle {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+.newReservaBtn {
+  background: #C1A919;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(193, 169, 25, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.newReservaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(193, 169, 25, 0.4);
+}
+
+/* Stats */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.statCard {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border-left: 4px solid #C1A919;
+}
+
+.statCardGreen {
+  composes: statCard;
+  border-color: #28a745;
+}
+
+.statCardOrange {
+  composes: statCard;
+  border-color: #f0ad4e;
+}
+
+.statNumber {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #C1A919;
+}
+
+.statNumberGreen {
+  composes: statNumber;
+  color: #28a745;
+}
+
+.statNumberOrange {
+  composes: statNumber;
+  color: #f0ad4e;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Filtros */
+.filtrosContainer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filtrosLabel {
+  font-weight: bold;
+  color: #666;
+}
+
+.filtrosBtns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtroBtn {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  background: white;
+  color: #666;
+}
+
+.filtroBtn:hover {
+  border-color: #C1A919;
+}
+
+.filtroBtnActive {
+  composes: filtroBtn;
+  background: #C1A919;
+  color: white;
+  border-color: #C1A919;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9f9f9;
+  border-radius: 20px;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+}
+
+.emptyIconSmall {
+  font-size: 3rem;
+}
+
+.emptyState h2,
+.emptyState h3 {
+  color: #333;
+  margin: 15px 0;
+}
+
+.emptyState p {
+  color: #666;
+}
+
+.exploreBtn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: #C1A919;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.exploreBtn:hover {
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.sectionTitlePast {
+  composes: sectionTitle;
+  color: #999;
+}
+
+/* Reservas Grid */
+.reservasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border-left: 5px solid #C1A919;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+.cardPast {
+  composes: card;
+  opacity: 0.7;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.estadoBadge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.reservaId {
+  font-size: 0.8rem;
+  color: #999;
+  margin-left: 10px;
+}
+
+.cardDate {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.cardBody {
+  padding: 20px;
+}
+
+.tourName {
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.detailIcon {
+  font-size: 1.1rem;
+}
+
+.alertBox {
+  margin-top: 15px;
+  padding: 12px 15px;
+  background: #fff8e6;
+  border-radius: 10px;
+  border: 1px solid #f0ad4e;
+  font-size: 0.85rem;
+}
+
+.alertBox strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.alertBox p {
+  margin: 0;
+  color: #666;
+}
+
+.alertBoxSuccess {
+  composes: alertBox;
+  background: #e8f5e9;
+  border-color: #28a745;
+}
+
+.cardActions {
+  display: flex;
+  gap: 10px;
+  padding: 15px 20px;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+}
+
+.actionBtn {
+  flex: 1;
+  padding: 10px;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.actionBtn:hover {
+  background: #e0e0e0;
+}
+
+.cancelBtn {
+  composes: actionBtn;
+  background: #ffeaea;
+  color: #dc3545;
+}
+
+.cancelBtn:hover {
+  background: #ffdddd;
+}
+
+.whatsappBtn {
+  composes: actionBtn;
+  background: #25D366;
+  color: white;
+}
+
+.whatsappBtn:hover {
+  background: #20bd5a;
+}
+
+/* Contact Info */
+.contactInfo {
+  margin-top: 50px;
+  padding: 30px;
+  background: linear-gradient(135deg, #f8f4e8 0%, #fff 100%);
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid #e0d9c8;
+}
+
+.contactInfo h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.contactInfo p {
+  margin: 0;
+  color: #666;
+}
+
+.contactBtns {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.contactBtn {
+  display: inline-block;
+  padding: 10px 25px;
+  background: #25D366;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.contactBtn:hover {
+  transform: translateY(-2px);
+}
+
+.contactBtnEmail {
+  composes: contactBtn;
+  background: #C1A919;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .reservasGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardActions {
+    flex-direction: column;
+  }
+
+  .contactBtns {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO - MIS RESERVAS
+   ========================================== */
+
+:global([data-theme="dark"]) .pageContainer {
+  background: var(--background-page);
+}
+
+:global([data-theme="dark"]) .loadingContainer {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .spinner {
+  border-color: var(--border-color);
+  border-top-color: var(--primary-gold);
+}
+
+/* Header */
+:global([data-theme="dark"]) .title {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .newReservaBtn {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .newReservaBtn:hover {
+  box-shadow: 0 6px 20px rgba(212, 188, 42, 0.3);
+}
+
+/* Stats */
+:global([data-theme="dark"]) .statCard {
+  background: var(--background-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .statNumber {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .statLabel {
+  color: var(--text-secondary);
+}
+
+/* Filtros */
+:global([data-theme="dark"]) .filtrosLabel {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .filtroBtn {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .filtroBtn:hover {
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .filtroBtnActive {
+  background: var(--primary-gold);
+  color: #000000;
+  border-color: var(--primary-gold);
+}
+
+/* Empty State */
+:global([data-theme="dark"]) .emptyState {
+  background: var(--background-card);
+}
+
+:global([data-theme="dark"]) .emptyState h2,
+:global([data-theme="dark"]) .emptyState h3 {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .emptyState p {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .exploreBtn {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+/* Sections */
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text-main);
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .sectionTitlePast {
+  color: var(--text-muted);
+}
+
+/* Card */
+:global([data-theme="dark"]) .card {
+  background: var(--background-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+:global([data-theme="dark"]) .cardHeader {
+  background: var(--background-section);
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .reservaId {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .cardDate {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .tourName {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .detailItem {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .alertBox {
+  background: rgba(240, 173, 78, 0.15);
+  border-color: rgba(240, 173, 78, 0.3);
+}
+
+:global([data-theme="dark"]) .alertBox p {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .alertBoxSuccess {
+  background: rgba(40, 167, 69, 0.15);
+  border-color: rgba(40, 167, 69, 0.3);
+}
+
+:global([data-theme="dark"]) .cardActions {
+  background: var(--background-section);
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .actionBtn {
+  background: var(--background-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+:global([data-theme="dark"]) .actionBtn:hover {
+  background: var(--background-section);
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .cancelBtn {
+  background: rgba(220, 53, 69, 0.15);
+  color: #ff6b6b;
+  border-color: rgba(220, 53, 69, 0.3);
+}
+
+:global([data-theme="dark"]) .cancelBtn:hover {
+  background: rgba(220, 53, 69, 0.25);
+}
+
+:global([data-theme="dark"]) .whatsappBtn {
+  background: #25D366;
+  color: white;
+  border-color: #25D366;
+}
+
+/* Contact Info */
+:global([data-theme="dark"]) .contactInfo {
+  background: linear-gradient(135deg, var(--background-card) 0%, var(--background-section) 100%);
+  border-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .contactInfo h3 {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .contactInfo p {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .contactBtnEmail {
+  background: var(--primary-gold);
+  color: #000000;
+}

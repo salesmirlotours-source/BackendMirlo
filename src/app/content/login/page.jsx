@@ -6,12 +6,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import styles from "./LoginPage.module.css";
+import { useTheme } from "@/app/providers";
 
 // ⭐ Componente interno que usa useSearchParams
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
+  const { theme } = useTheme();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -236,9 +238,9 @@ function LoginForm() {
         </div>
 
         <div className={styles.rightSection}>
-          <img 
-            src="/logoVertical.png" 
-            alt="MIRLO TOURS" 
+          <img
+            src={theme === "dark" ? "/mirloNegro.png" : "/logoVertical.png"}
+            alt="MIRLO TOURS"
             className={styles.logo}
           />
         </div>

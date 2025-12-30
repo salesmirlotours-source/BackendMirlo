@@ -1,0 +1,513 @@
+/* TourIncludes.module.css - Diseño Moderno y Atractivo */
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+/* === HEADER DE LA SECCIÓN === */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(193, 169, 25, 0.15) 0%, rgba(193, 169, 25, 0.08) 100%);
+  border: 1px solid rgba(193, 169, 25, 0.3);
+  color: var(--primary-gold, #C1A919);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sectionTitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--text-main, #1a1a1a);
+  margin: 0 0 15px 0;
+}
+
+.sectionSubtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary, #666);
+  margin: 0;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* === GRID DE CONTENIDO === */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--background-card, #ffffff);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+.cardIncluye {
+  border-top: 4px solid #4caf50;
+}
+
+.cardNoIncluye {
+  border-top: 4px solid #ff7043;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color, #f0f0f0);
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.cardIconNo {
+  background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main, #1a1a1a);
+  margin: 0;
+  flex: 1;
+}
+
+.itemCount {
+  font-size: 0.85rem;
+  color: var(--text-muted, #888);
+  background: var(--background-section, #f5f5f5);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* === LISTAS === */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--background-section, #f9f9f9);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.listItem:hover {
+  background: var(--background-hover, #f0f0f0);
+}
+
+.listItemNo:hover {
+  background: rgba(255, 112, 67, 0.08);
+}
+
+.checkIcon {
+  width: 28px;
+  height: 28px;
+  background: rgba(76, 175, 80, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4caf50;
+  flex-shrink: 0;
+}
+
+.checkIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.xIcon {
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 112, 67, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff7043;
+  flex-shrink: 0;
+}
+
+.xIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.itemText {
+  font-size: 1rem;
+  color: var(--text-main, #333);
+  line-height: 1.5;
+  padding-top: 3px;
+}
+
+.emptyMessage {
+  font-style: italic;
+  color: var(--text-muted, #888);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+/* === CARD DE PRECIO === */
+.priceCard {
+  position: relative;
+  background: var(--background-card, #ffffff);
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  min-height: 280px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
+}
+
+.priceDecoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-gold, #C1A919) 0%, #e8d54a 50%, var(--primary-gold, #C1A919) 100%);
+}
+
+.priceContent {
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.priceLabel {
+  font-size: 1rem;
+  color: var(--text-secondary, #666);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.priceAmount {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.currency {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-gold, #C1A919);
+}
+
+.value {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--text-main, #1a1a1a);
+  line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.perPerson {
+  font-size: 1.2rem;
+  color: var(--text-muted, #888);
+  font-weight: 500;
+  align-self: flex-end;
+  margin-bottom: 10px;
+}
+
+.priceNote {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #666);
+  margin: 0;
+  max-width: 280px;
+}
+
+.priceImage {
+  position: relative;
+  overflow: hidden;
+}
+
+.priceImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.priceImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--background-card, #ffffff) 0%, transparent 30%);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .priceCard {
+    grid-template-columns: 1fr 280px;
+  }
+
+  .value {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 60px 20px;
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .sectionTitle {
+    font-size: 2.2rem;
+  }
+
+  .priceCard {
+    grid-template-columns: 1fr;
+  }
+
+  .priceImage {
+    height: 200px;
+    order: -1;
+  }
+
+  .priceImageOverlay {
+    background: linear-gradient(0deg, var(--background-card, #ffffff) 0%, transparent 50%);
+  }
+
+  .priceContent {
+    padding: 30px;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 40px 16px;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .cardHeader {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cardIcon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cardTitle {
+    font-size: 1.2rem;
+  }
+
+  .itemCount {
+    width: 100%;
+    text-align: center;
+    margin-top: 5px;
+  }
+
+  .listItem {
+    padding: 12px;
+  }
+
+  .value {
+    font-size: 3.5rem;
+  }
+
+  .currency {
+    font-size: 2rem;
+  }
+
+  .priceContent {
+    padding: 25px 20px;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO - TOUR INCLUDES
+   ========================================== */
+
+:global([data-theme="dark"]) .badge {
+  background: linear-gradient(135deg, rgba(212, 188, 42, 0.2) 0%, rgba(212, 188, 42, 0.1) 100%);
+  border-color: rgba(212, 188, 42, 0.4);
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .sectionSubtitle {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .card {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="dark"]) .cardIncluye {
+  border-top-color: #66bb6a;
+}
+
+:global([data-theme="dark"]) .cardNoIncluye {
+  border-top-color: #ff8a65;
+}
+
+:global([data-theme="dark"]) .cardHeader {
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .cardIcon {
+  background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+}
+
+:global([data-theme="dark"]) .cardIconNo {
+  background: linear-gradient(135deg, #ff8a65 0%, #ff7043 100%);
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .itemCount {
+  color: var(--text-muted);
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .listItem {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .listItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme="dark"]) .listItemNo:hover {
+  background: rgba(255, 138, 101, 0.1);
+}
+
+:global([data-theme="dark"]) .checkIcon {
+  background: rgba(102, 187, 106, 0.2);
+  color: #81c784;
+}
+
+:global([data-theme="dark"]) .xIcon {
+  background: rgba(255, 138, 101, 0.2);
+  color: #ff8a65;
+}
+
+:global([data-theme="dark"]) .itemText {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .emptyMessage {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .priceCard {
+  background: var(--background-card);
+  border-color: var(--border-color);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme="dark"]) .priceDecoration {
+  background: linear-gradient(90deg, var(--primary-gold) 0%, #e8d54a 50%, var(--primary-gold) 100%);
+}
+
+:global([data-theme="dark"]) .priceLabel {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .currency {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .value {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .perPerson {
+  color: var(--text-muted);
+}
+
+:global([data-theme="dark"]) .priceNote {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .priceImageOverlay {
+  background: linear-gradient(90deg, var(--background-card) 0%, transparent 30%);
+}
+
+@media (max-width: 900px) {
+  :global([data-theme="dark"]) .priceImageOverlay {
+    background: linear-gradient(0deg, var(--background-card) 0%, transparent 50%);
+  }
+}

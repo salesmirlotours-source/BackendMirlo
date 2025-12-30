@@ -1,26 +1,83 @@
+/* Leaflet CSS */
+@import 'leaflet/dist/leaflet.css';
+
 :root {
-  /* --- Paleta de Colores (Coincide con tu Login) --- */
+  /* --- Paleta de Colores (Modo Claro) --- */
   --primary-color: #F4B000;
   --primary-hover: #d99b00;
-  
-  --text-main: #181818;
-  --text-secondary: #666666;
-  
-  --background-page: #F7F7F7;
-  --white: #ffffff;
-  
-  --error: #ff4d4f;
-  --success: #52c41a;
+  --primary-gold: #C1A919;
+  --primary-gold-light: #f0e6c8;
+
+  --text-main: #1a1a1a;
+  --text-secondary: #555555;
+  --text-light: #888888;
+  --text-muted: #999999;
+
+  --background-page: #ffffff;
+  --background-alt: #fafafa;
+  --background-card: #ffffff;
+  --background-section: #f9f6ef;
+  --background-input: #ffffff;
+
+  --error: #dc3545;
+  --success: #28a745;
+  --warning: #ffc107;
+  --info: #17a2b8;
+
+  --border-color: #e0e0e0;
+  --border-light: #E8E6D9;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
 
   /* --- Tipografía --- */
-  /* Usa la fuente del sistema para máxima velocidad y nitidez */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* ============================================
+   MODO OSCURO - Paleta Profesional
+   ============================================ */
+[data-theme="dark"] {
+  --primary-color: #F4B000;
+  --primary-hover: #ffcc33;
+  --primary-gold: #d4bc2a;
+  --primary-gold-light: #3d3520;
+
+  --text-main: #e8e8e8;
+  --text-secondary: #b0b0b0;
+  --text-light: #808080;
+  --text-muted: #666666;
+
+  --background-page: #0a0a0a;
+  --background-alt: #111111;
+  --background-card: #161616;
+  --background-section: #1c1c1c;
+  --background-input: #1a1a1a;
+
+  --error: #ff6b6b;
+  --success: #51cf66;
+  --warning: #fcc419;
+  --info: #4dabf7;
+
+  --border-color: #2a2a2a;
+  --border-light: #222222;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   ESTILOS BASE
+   ============================================ */
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+html {
+  background-color: var(--background-page);
+  transition: background-color 0.4s ease;
 }
 
 html,
@@ -33,15 +90,13 @@ body {
   font-family: var(--font-sans);
   background-color: var(--background-page);
   color: var(--text-main);
-  /* Suavizado de fuentes para que se vean premium */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
   top: 0 !important;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 a {
@@ -49,42 +104,203 @@ a {
   text-decoration: none;
 }
 
-/* --- Scrollbar Personalizado (Detalle estético) --- */
+/* ============================================
+   TRANSICIONES GLOBALES SUAVES
+   ============================================ */
+h1, h2, h3, h4, h5, h6,
+p, span, div, section, article, aside, nav, header, footer, main,
+input, textarea, select, button, label,
+table, th, td, tr {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ============================================
+   MODO OSCURO - Estilos Globales
+   ============================================ */
+
+/* Textos */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--text-main) !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span:not([class*="icon"]) {
+  color: var(--text-secondary);
+}
+
+/* Secciones */
+[data-theme="dark"] section {
+  background-color: var(--background-page) !important;
+}
+
+[data-theme="dark"] .section-animate {
+  background-color: var(--background-page) !important;
+}
+
+/* Inputs y formularios */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--background-input) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--primary-gold) !important;
+  box-shadow: 0 0 0 3px rgba(193, 169, 25, 0.2) !important;
+}
+
+/* Labels */
+[data-theme="dark"] label {
+  color: var(--text-main) !important;
+}
+
+/* Divisores */
+[data-theme="dark"] hr {
+  border-color: var(--border-color) !important;
+  background-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .section-divider {
+  background: linear-gradient(90deg, transparent, var(--primary-gold), transparent) !important;
+}
+
+/* Links */
+[data-theme="dark"] a:hover {
+  color: var(--primary-color);
+}
+
+/* ============================================
+   CARDS Y CONTENEDORES - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] [class*="card"],
+[data-theme="dark"] [class*="Card"] {
+  background-color: var(--background-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] [class*="modal"],
+[data-theme="dark"] [class*="Modal"],
+[data-theme="dark"] [class*="dropdown"],
+[data-theme="dark"] [class*="Dropdown"],
+[data-theme="dark"] [class*="popup"],
+[data-theme="dark"] [class*="Popup"] {
+  background-color: var(--background-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ============================================
+   TABLAS - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] table {
+  background-color: var(--background-card);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] th {
+  background-color: var(--background-section) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] td {
+  border-color: var(--border-color) !important;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] tr:hover {
+  background-color: var(--background-section) !important;
+}
+
+/* ============================================
+   SCROLLBAR - AMBOS MODOS
+   ============================================ */
 ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--background-alt);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d1d1;
+  background: var(--border-color);
   border-radius: 5px;
-  border: 2px solid #f1f1f1; /* Crea un efecto de margen */
+  border: 2px solid var(--background-alt);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b0b0b0;
+  background: var(--text-muted);
 }
 
-/* --- Utilidad simple para inputs autocompletados (quita el fondo azul feo de Chrome) --- */
-input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
-input:-webkit-autofill:active{
-    -webkit-box-shadow: 0 0 0 30px white inset !important;
-    -webkit-text-fill-color: var(--text-main) !important;
-    transition: background-color 5000s ease-in-out 0s;
+/* ============================================
+   SWEETALERT2 - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] .swal2-popup {
+  background-color: var(--background-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
 }
-/* OCULTAR barra superior de Google Translate */
+
+[data-theme="dark"] .swal2-title {
+  color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .swal2-html-container,
+[data-theme="dark"] .swal2-content {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .swal2-input {
+  background-color: var(--background-input) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .swal2-confirm {
+  background-color: var(--primary-gold) !important;
+}
+
+[data-theme="dark"] .swal2-cancel {
+  background-color: var(--background-section) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   AUTOFILL INPUTS
+   ============================================ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px var(--background-card) inset !important;
+  -webkit-text-fill-color: var(--text-main) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ============================================
+   GOOGLE TRANSLATE - OCULTAR
+   ============================================ */
 .goog-te-banner-frame {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
 }
 
-/* Ocultar el marco superior de Google Translate */
 .skiptranslate {
   display: none !important;
 }
@@ -92,4 +308,156 @@ input:-webkit-autofill:active{
 font {
   background-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* ============================================
+   FOOTER - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] footer {
+  background-color: #050505 !important;
+  border-top: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] footer * {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] footer a:hover {
+  color: var(--primary-color) !important;
+}
+
+/* ============================================
+   BADGES Y TAGS
+   ============================================ */
+[data-theme="dark"] [class*="badge"],
+[data-theme="dark"] [class*="Badge"],
+[data-theme="dark"] [class*="tag"],
+[data-theme="dark"] [class*="Tag"] {
+  background-color: var(--background-section) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ============================================
+   IMÁGENES - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] img:not([src*="logo"]):not([class*="hero"]) {
+  filter: brightness(0.92);
+  transition: filter 0.3s ease;
+}
+
+[data-theme="dark"] img:hover {
+  filter: brightness(1);
+}
+
+/* ============================================
+   BOTONES GENÉRICOS - MODO OSCURO
+   ============================================ */
+[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]) {
+  background-color: var(--background-section);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]):hover {
+  background-color: #252525;
+  border-color: var(--primary-gold);
+}
+
+/* Botones con gradiente dorado - mantener consistentes */
+[data-theme="dark"] [style*="linear-gradient"] {
+  filter: brightness(1.05);
+}
+
+[data-theme="dark"] [style*="linear-gradient"]:hover {
+  filter: brightness(1.15);
+}
+
+/* ============================================
+   ESTILOS INLINE OVERRIDE - MODO OSCURO
+   ============================================ */
+
+/* Fondos blancos inline */
+[data-theme="dark"] [style*="background: white"],
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background-color: #fff"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background-color:#fff"],
+[data-theme="dark"] [style*="background: #FFF"],
+[data-theme="dark"] [style*="background-color: #FFF"],
+[data-theme="dark"] [style*="background: #FFFFFF"],
+[data-theme="dark"] [style*="background-color: #FFFFFF"],
+[data-theme="dark"] [style*="background:#ffffff"],
+[data-theme="dark"] [style*="background-color:#ffffff"] {
+  background-color: var(--background-card) !important;
+}
+
+/* Fondos grises claros inline */
+[data-theme="dark"] [style*="background: #f"],
+[data-theme="dark"] [style*="background-color: #f"],
+[data-theme="dark"] [style*="background: rgb(24"],
+[data-theme="dark"] [style*="background: rgb(25"],
+[data-theme="dark"] [style*="background: rgb(249"],
+[data-theme="dark"] [style*="background: rgb(248"],
+[data-theme="dark"] [style*="background: rgb(247"],
+[data-theme="dark"] [style*="background: rgb(245"],
+[data-theme="dark"] [style*="background: rgb(240"] {
+  background-color: var(--background-section) !important;
+}
+
+/* Textos oscuros inline */
+[data-theme="dark"] [style*="color: #333"],
+[data-theme="dark"] [style*="color:#333"],
+[data-theme="dark"] [style*="color: #1"],
+[data-theme="dark"] [style*="color:#1"],
+[data-theme="dark"] [style*="color: #000"],
+[data-theme="dark"] [style*="color:#000"],
+[data-theme="dark"] [style*="color: black"],
+[data-theme="dark"] [style*="color:black"] {
+  color: var(--text-main) !important;
+}
+
+/* Textos grises inline */
+[data-theme="dark"] [style*="color: #666"],
+[data-theme="dark"] [style*="color:#666"],
+[data-theme="dark"] [style*="color: #555"],
+[data-theme="dark"] [style*="color:#555"],
+[data-theme="dark"] [style*="color: #777"],
+[data-theme="dark"] [style*="color:#777"],
+[data-theme="dark"] [style*="color: #888"],
+[data-theme="dark"] [style*="color:#888"],
+[data-theme="dark"] [style*="color: #999"],
+[data-theme="dark"] [style*="color:#999"] {
+  color: var(--text-secondary) !important;
+}
+
+/* Bordes claros inline */
+[data-theme="dark"] [style*="border-color: #e"],
+[data-theme="dark"] [style*="border-color:#e"],
+[data-theme="dark"] [style*="border: 1px solid #e"],
+[data-theme="dark"] [style*="border: 2px solid #e"] {
+  border-color: var(--border-color) !important;
+}
+
+/* Box shadows inline */
+[data-theme="dark"] [style*="box-shadow"] {
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* ============================================
+   LOGO - MODO OSCURO
+   ============================================ */
+/* Invertir el logo negro a blanco en modo oscuro */
+[data-theme="dark"] img[src*="logoVertical"],
+[data-theme="dark"] img[src*="logoHorizontal"],
+[data-theme="dark"] img[alt*="Mirlo Tours Logo"],
+[data-theme="dark"] img[alt*="Logo"] {
+  filter: invert(1) brightness(1.1);
+  transition: filter 0.4s ease;
+}
+
+/* Excluir logos en áreas que ya tienen fondo claro (como el header transparente) */
+[data-theme="dark"] .headerTransparent img[src*="logo"] {
+  filter: none;
 }

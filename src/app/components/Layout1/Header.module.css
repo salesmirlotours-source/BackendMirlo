@@ -2,12 +2,144 @@
 
 .header {
   width: 100%;
-  background: #FFFFFF;
-  border-bottom: 2px solid #E8E6D9;
+  background: var(--white, #FFFFFF);
+  border-bottom: 2px solid var(--border-color, #E8E6D9);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px var(--shadow-color, rgba(0, 0, 0, 0.05));
+}
+
+/* ============================================
+   MODO OSCURO - HEADER SÓLIDO (páginas normales)
+   ============================================ */
+:global([data-theme="dark"]) .header {
+  background: #0a0a0a;
+  border-bottom-color: #2a2a2a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .navLink {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .navLink:hover,
+:global([data-theme="dark"]) .navLink.active {
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .dropdown {
+  background: #161616;
+  border-color: #2a2a2a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+:global([data-theme="dark"]) .dropdownHeader {
+  border-bottom-color: #2a2a2a;
+}
+
+:global([data-theme="dark"]) .dropdownItem {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .dropdownItem:hover {
+  background-color: #1c1c1c;
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .dropdownName {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .dropdownEmail {
+  color: #808080;
+}
+
+:global([data-theme="dark"]) .dropdownDivider {
+  background-color: #2a2a2a;
+}
+
+:global([data-theme="dark"]) .loginButton {
+  background-color: #F4B000;
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .loginButton:hover {
+  background-color: #ffcc33;
+  box-shadow: 0 4px 12px rgba(244, 176, 0, 0.3);
+}
+
+/* ============================================
+   MODO OSCURO - HEADER TRANSPARENTE (páginas con hero)
+   ============================================ */
+:global([data-theme="dark"]) .headerTransparent {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 70%,
+    transparent 100%
+  );
+  border-bottom: none;
+  box-shadow: none;
+}
+
+:global([data-theme="dark"]) .headerTransparent .navLink {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+:global([data-theme="dark"]) .headerTransparent .navLink:hover,
+:global([data-theme="dark"]) .headerTransparent .navLink.active {
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .headerTransparent .themeToggle {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+:global([data-theme="dark"]) .headerTransparent .themeToggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #F4B000;
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .headerTransparent .langButton {
+  color: #FFFFFF;
+}
+
+:global([data-theme="dark"]) .headerTransparent .langButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   MODO OSCURO - HEADER SCROLLED (después de scroll)
+   ============================================ */
+:global([data-theme="dark"]) .headerScrolled {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+:global([data-theme="dark"]) .headerScrolled .navLink {
+  color: #e8e8e8;
+  text-shadow: none;
+}
+
+:global([data-theme="dark"]) .headerScrolled .navLink:hover,
+:global([data-theme="dark"]) .headerScrolled .navLink.active {
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .headerScrolled .themeToggle {
+  border-color: #444444;
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .headerScrolled .themeToggle:hover {
+  background-color: #1c1c1c;
+  border-color: #F4B000;
+  color: #F4B000;
 }
 
 .container {
@@ -41,6 +173,8 @@
 .logoImage {
   height: 50px;
   width: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
 }
 
 .logoText {
@@ -127,6 +261,40 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+/* Botón de toggle de tema */
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #E8E6D9;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666666;
+}
+
+.themeToggle:hover {
+  background-color: #F9F6EF;
+  border-color: #C1A919;
+  color: #C1A919;
+  transform: rotate(15deg);
+}
+
+/* Tema oscuro - ajustar el botón */
+:global([data-theme="dark"]) .themeToggle {
+  border-color: #444444;
+  color: #f0f0f0;
+}
+
+:global([data-theme="dark"]) .themeToggle:hover {
+  background-color: #333333;
+  border-color: #F4B000;
+  color: #F4B000;
 }
 
 .loginButton {
@@ -645,4 +813,139 @@
   margin-left: auto;
   color: #C1A919;
   font-weight: bold;
+}
+/* ============================================
+   HEADER TRANSPARENTE (SOLO HOME)
+   ============================================ */
+
+/* Estado transparente - cuando está en Home y arriba */
+/* Header.module.css */
+
+.headerTransparent {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.2) 70%,
+    transparent 100%
+  );
+  border-bottom: none;
+  box-shadow: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Los links en modo transparente deben ser blancos */
+.headerTransparent .navLink {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.headerTransparent .navLink:hover {
+  color: #C1A919;
+}
+
+.headerTransparent .navLink.active {
+  color: #C1A919;
+}
+
+.headerTransparent .navLink::after {
+  background-color: #C1A919;
+}
+
+/* Logo en modo transparente - usa logoVertical.png (blanco/dorado) */
+
+/* Botón de login en modo transparente */
+.headerTransparent .loginButton {
+  background-color: #C1A919;
+  color: #000000;
+}
+
+/* Cuando el usuario hace scroll - transición suave a sólido */
+.headerScrolled {
+  background: #FFFFFF !important;
+  border-bottom: 2px solid #E8E6D9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.headerScrolled .navLink {
+  color: #000000;
+  text-shadow: none;
+}
+
+.headerScrolled .navLink:hover,
+.headerScrolled .navLink.active {
+  color: #C1A919;
+}
+
+/* Transición suave para el cambio */
+.header {
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-bottom 0.3s ease;
+}
+
+.navLink {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+/* Logo ya no necesita inversión - usamos imagen diferente */
+
+/* ============================================
+   MODO OSCURO - LANGUAGE SWITCHER
+   ============================================ */
+:global([data-theme="dark"]) .langButton {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .langButton:hover,
+:global([data-theme="dark"]) .langButton.active {
+  background-color: #1c1c1c;
+  border-color: #444444;
+}
+
+:global([data-theme="dark"]) .langDropdown {
+  background: #161616;
+  border-color: #2a2a2a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+:global([data-theme="dark"]) .langOption,
+:global([data-theme="dark"]) .langButtonOption {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .langOption:hover,
+:global([data-theme="dark"]) .langButtonOption:hover {
+  background-color: #1c1c1c;
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .langOption.selected,
+:global([data-theme="dark"]) .langButtonOption.selected {
+  background-color: #1c1c1c;
+  color: #F4B000;
+}
+
+/* ============================================
+   MODO OSCURO - LOADING OVERLAY
+   ============================================ */
+:global([data-theme="dark"]) .loadingOverlay {
+  background-color: rgba(10, 10, 10, 0.97);
+}
+
+:global([data-theme="dark"]) .loadingText {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .spinnerLarge {
+  border-color: #2a2a2a;
+  border-top-color: #F4B000;
+}
+
+/* ============================================
+   MODO OSCURO - RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+  :global([data-theme="dark"]) .nav {
+    border-top-color: #2a2a2a;
+  }
 }

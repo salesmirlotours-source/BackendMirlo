@@ -92,9 +92,23 @@ export default function TourHero({ tour }) {
   };
 
   const scrollToReserva = () => {
+    // Buscar el sidebar de reserva o la sección de reserva
+    const sidebarReserva = document.getElementById("sidebar-reserva");
     const reservaSection = document.getElementById("seccion-reserva");
-    if (reservaSection) {
+
+    if (sidebarReserva) {
+      // En desktop: scroll al sidebar y hacer click en el botón de reservar
+      sidebarReserva.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Pequeño delay para que el scroll termine
+      setTimeout(() => {
+        const btnReservar = sidebarReserva.querySelector('button');
+        if (btnReservar) btnReservar.click();
+      }, 500);
+    } else if (reservaSection) {
       reservaSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      // Scroll al inicio del contenido principal
+      window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
     }
   };
 

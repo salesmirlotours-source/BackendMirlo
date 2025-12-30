@@ -18,6 +18,7 @@ import TourIncluyeManager from "@/app/components/Admin/TourIncluyeManager";
 import TourGuidesManager from "@/app/components/Admin/TourGuidesManager";
 import TourPortadaManager from "@/app/components/Tours/Tourportadamanager";
 import AdminTourBanners from "@/app/components/Admin/AdminToursBanners";
+import TourUbicacionesManager from "@/app/components/Admin/TourUbicacionesManager";
 
 export default function TourEditorPage() {
   const { id } = useParams();
@@ -29,6 +30,7 @@ export default function TourEditorPage() {
   const [allGuias, setAllGuias] = useState([]);
   const [activeTab, setActiveTab] = useState("general");
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
 
   // Estados locales para los editores de texto rico
   const [descCorta, setDescCorta] = useState("");
@@ -61,7 +63,7 @@ export default function TourEditorPage() {
   useEffect(() => {
     if (status === "loading") return;
     if (status === "unauthenticated" || !session) {
-      router.push("/auth/login");
+      router.push("/content/login");
       return;
     }
 
@@ -82,6 +84,8 @@ export default function TourEditorPage() {
 
   const handleGeneralSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
+
     const formData = new FormData(e.target);
     const payload = Object.fromEntries(formData.entries());
 
@@ -94,6 +98,7 @@ export default function TourEditorPage() {
     payload.activo = formData.get("activo") === "on";
     payload.guia_principal_id = payload.guia_principal_id ? parseInt(payload.guia_principal_id) : null;
 
+    setSaving(true);
     try {
       if (isNew) {
         const res = await adminCreateTour(payload, token);
@@ -106,20 +111,23 @@ export default function TourEditorPage() {
       }
     } catch (err) {
       Swal.fire("Error", "Fallo al guardar", "error");
+    } finally {
+      setSaving(false);
     }
   };
 
   if (loading || !tourData) return <div style={{padding: "40px"}}>Cargando...</div>;
 
-  // ⭐ TABS ACTUALIZADOS CON BANNERS
+  // ⭐ TABS ACTUALIZADOS CON BANNERS Y UBICACIONES
   const tabs = [
-    { id: "general", label: "📝 Info Básica" }, 
-    { id: "banners", label: "🖼️ Portada" },  // ⭐ NUEVA PESTAÑA
-    { id: "itinerario", label: "📅 Itinerario" }, 
-    { id: "fechas", label: "🗓️ Fechas" }, 
-    { id: "galeria", label: "📸 Galería" }, 
-    { id: "secciones", label: "ℹ️ Info Extra" }, 
-    { id: "incluye", label: "✅ Incluye" }, 
+    { id: "general", label: "📝 Info Básica" },
+    { id: "banners", label: "🖼️ Portada" },
+    { id: "itinerario", label: "📅 Itinerario" },
+    { id: "ubicaciones", label: "🗺️ Mapa" },  // ⭐ NUEVA PESTAÑA
+    { id: "fechas", label: "🗓️ Fechas" },
+    { id: "galeria", label: "📸 Galería" },
+    { id: "secciones", label: "ℹ️ Info Extra" },
+    { id: "incluye", label: "✅ Incluye" },
     { id: "guias", label: "🧑‍🏫 Guías" }
   ];
 
@@ -244,8 +252,20 @@ export default function TourEditorPage() {
               </div>
 
               <div style={{ textAlign: "center", marginTop: "40px" }}>
-                <button type="submit" style={saveBtnStyle}>
-                  {isNew ? "🚀 Crear Tour" : "💾 Guardar Cambios"}
+                <button
+                  type="submit"
+                  disabled={saving}
+                  style={{
+                    ...saveBtnStyle,
+                    opacity: saving ? 0.7 : 1,
+                    cursor: saving ? "not-allowed" : "pointer"
+                  }}
+                >
+                  {saving
+                    ? "⏳ Guardando..."
+                    : isNew
+                    ? "🚀 Crear Tour"
+                    : "💾 Guardar Cambios"}
                 </button>
               </div>
             </form>
@@ -282,6 +302,7 @@ export default function TourEditorPage() {
 
         {/* RESTO DE PESTAÑAS */}
         {activeTab === "itinerario" && <TourItineraryManager tourId={id} itinerarios={tourData.itinerarios} token={token} onUpdate={refreshData} />}
+        {activeTab === "ubicaciones" && <TourUbicacionesManager tourId={id} token={token} onUpdate={refreshData} />}
         {activeTab === "fechas" && <TourDatesManager tourId={id} fechas={tourData.fechas} token={token} onUpdate={refreshData} />}
         {activeTab === "galeria" && <TourGalleryManager tourId={id} galeria={tourData.galeria} token={token} onUpdate={refreshData} />}
         {activeTab === "secciones" && <TourSeccionesManager tourId={id} secciones={tourData.secciones} token={token} onUpdate={refreshData} />}

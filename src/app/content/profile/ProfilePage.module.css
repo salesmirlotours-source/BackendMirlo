@@ -393,3 +393,139 @@
     font-size: 28px;
   }
 }
+
+/* ==========================================
+   MODO OSCURO - PROFILE PAGE
+   ========================================== */
+
+:global([data-theme="dark"]) .container {
+  background: var(--background-page);
+}
+
+:global([data-theme="dark"]) .pageTitle {
+  color: var(--primary-gold);
+}
+
+/* Profile Card en modo oscuro */
+:global([data-theme="dark"]) .profileCard {
+  background: var(--background-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Header del perfil - mantener gradiente dorado */
+:global([data-theme="dark"]) .profileHeader {
+  background: linear-gradient(135deg, #8B7A12 0%, #6d5f0e 100%);
+}
+
+:global([data-theme="dark"]) .avatarLarge {
+  background: var(--background-card);
+  color: var(--primary-gold);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Body del perfil */
+:global([data-theme="dark"]) .profileBody {
+  background: var(--background-card);
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .editButton {
+  color: var(--text-main);
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .editButton:hover {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+/* Formulario */
+:global([data-theme="dark"]) .label {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .input,
+:global([data-theme="dark"]) .textarea {
+  background: var(--background-section);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .input:focus,
+:global([data-theme="dark"]) .textarea:focus {
+  border-color: var(--primary-gold);
+  background: var(--background-card);
+  box-shadow: 0 0 0 4px rgba(212, 188, 42, 0.15);
+}
+
+:global([data-theme="dark"]) .input:disabled,
+:global([data-theme="dark"]) .textarea:disabled {
+  background: var(--background-section);
+  opacity: 0.5;
+}
+
+:global([data-theme="dark"]) .input::placeholder,
+:global([data-theme="dark"]) .textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Form Actions */
+:global([data-theme="dark"]) .formActions {
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .cancelButton {
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .cancelButton:hover {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .saveButton {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .saveButton:hover:not(:disabled) {
+  background: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(212, 188, 42, 0.3);
+}
+
+/* Password Section */
+:global([data-theme="dark"]) .passwordSection {
+  background: var(--background-section);
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .passwordToggle {
+  color: var(--text-main);
+  border-color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .passwordToggle:hover {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .passwordForm {
+  border-top-color: var(--border-color);
+}
+
+/* Stats Grid */
+:global([data-theme="dark"]) .statCard {
+  background: var(--background-card);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .statValue {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .statLabel {
+  color: var(--text-secondary);
+}

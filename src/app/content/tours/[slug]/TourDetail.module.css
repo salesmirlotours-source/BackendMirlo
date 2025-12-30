@@ -262,12 +262,124 @@
     grid-template-columns: 1fr;
     margin-top: 0;
   }
-  
+
   .banner {
     height: 40vh;
   }
-  
+
   .title {
     font-size: 2rem;
   }
+}
+
+/* ==========================================
+   MODO OSCURO - TOUR DETAIL
+   ========================================== */
+
+:global([data-theme="dark"]) .container {
+  color: var(--text-main);
+  background-color: var(--background-page);
+}
+
+:global([data-theme="dark"]) .centerMsg {
+  color: var(--text-secondary);
+}
+
+/* Main Info */
+:global([data-theme="dark"]) .mainInfo {
+  background: var(--background-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--primary-gold);
+  border-bottom-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .description {
+  color: var(--text-secondary);
+}
+
+/* Timeline Itinerario */
+:global([data-theme="dark"]) .dayCircle {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .dayTitle {
+  color: var(--text-main);
+}
+
+:global([data-theme="dark"]) .dayDesc {
+  color: var(--text-secondary);
+}
+
+/* Galería */
+:global([data-theme="dark"]) .galleryItem img {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebar */
+:global([data-theme="dark"]) .bookingCard {
+  background: var(--background-card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .priceLabel {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .priceValue {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .metaList {
+  border-top-color: var(--border-color);
+}
+
+:global([data-theme="dark"]) .metaItem {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .datesBox {
+  background: var(--background-section);
+}
+
+:global([data-theme="dark"]) .datesBox ul {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .statusOpen {
+  color: #4ade80;
+}
+
+:global([data-theme="dark"]) .bookBtn {
+  background: var(--primary-gold);
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .bookBtn:hover {
+  background: var(--primary-color);
+}
+
+:global([data-theme="dark"]) .backLink {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .backLink:hover {
+  color: var(--primary-gold);
+}
+
+:global([data-theme="dark"]) .includesBox {
+  background: var(--background-card);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .includesBox li {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .exclude {
+  color: var(--text-muted);
 }
