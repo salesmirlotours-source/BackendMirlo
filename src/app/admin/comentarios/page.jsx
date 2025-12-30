@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { 
-  adminListComentarios, adminAprobarComentario, adminRechazarComentario 
+import {
+  adminListComentarios, adminAprobarComentario, adminRechazarComentario, adminDeleteComentario
 } from "@/app/services/services";
 import Swal from "sweetalert2";
 
@@ -73,6 +73,36 @@ export default function AdminComentariosPage() {
     }
   };
 
+  // --- ELIMINAR PERMANENTEMENTE ---
+  const handleEliminar = async (id) => {
+    const result = await Swal.fire({
+      title: '¿Eliminar permanentemente?',
+      text: 'Esta acción no se puede deshacer. El comentario será eliminado de la base de datos.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (result.isConfirmed) {
+      try {
+        await adminDeleteComentario(id, token);
+        Swal.fire({
+          icon: "success",
+          title: "Eliminado",
+          text: "El comentario ha sido eliminado permanentemente",
+          timer: 1500,
+          showConfirmButton: false
+        });
+        loadComentarios();
+      } catch (error) {
+        Swal.fire("Error", "No se pudo eliminar el comentario", "error");
+      }
+    }
+  };
+
   // Helper para estrellas
   const renderStars = (n) => "⭐".repeat(n);
 
@@ -136,14 +166,14 @@ export default function AdminComentariosPage() {
 
               {/* Botones de Acción (Solo si está pendiente) */}
               {estadoFilter === 'pendiente' && (
-                <div style={{ display: "flex", gap: "10px" }}>
-                  <button 
+                <div style={{ display: "flex", gap: "10px", marginBottom: "10px" }}>
+                  <button
                     onClick={() => handleAprobar(c.id)}
                     style={{ flex: 1, background: "#d4edda", color: "#155724", border: "none", padding: "10px", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}
                   >
                     ✓ Aprobar
                   </button>
-                  <button 
+                  <button
                     onClick={() => handleRechazar(c.id)}
                     style={{ flex: 1, background: "#f8d7da", color: "#721c24", border: "none", padding: "10px", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}
                   >
@@ -153,10 +183,37 @@ export default function AdminComentariosPage() {
               )}
 
               {estadoFilter === 'rechazado' && c.respuesta_admin && (
-                <div style={{ fontSize: "0.85rem", color: "red", borderTop: "1px solid #eee", paddingTop: "10px" }}>
+                <div style={{ fontSize: "0.85rem", color: "red", borderTop: "1px solid #eee", paddingTop: "10px", marginBottom: "10px" }}>
                   <strong>Motivo rechazo:</strong> {c.respuesta_admin}
                 </div>
               )}
+
+              {/* Botón Eliminar (disponible en todos los estados) */}
+              <button
+                onClick={() => handleEliminar(c.id)}
+                style={{
+                  width: "100%",
+                  background: "transparent",
+                  color: "#dc3545",
+                  border: "1px solid #dc3545",
+                  padding: "8px",
+                  borderRadius: "5px",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  fontSize: "0.85rem",
+                  transition: "all 0.2s ease"
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.background = "#dc3545";
+                  e.target.style.color = "white";
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.background = "transparent";
+                  e.target.style.color = "#dc3545";
+                }}
+              >
+                🗑 Eliminar permanentemente
+              </button>
 
             </div>
           ))}

@@ -533,6 +533,19 @@ export async function adminRechazarComentario(id, respuesta_admin, token) {
   return handleResponse(res);
 }
 
+/**
+ * Elimina un comentario permanentemente (admin)
+ * @param {number} id - ID del comentario
+ * @param {string} token - Token de autenticación
+ */
+export async function adminDeleteComentario(id, token) {
+  const res = await fetch(`${API_URL}/admin/comentarios/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
 
 // ======================== ADMIN: USUARIOS ========================
 
