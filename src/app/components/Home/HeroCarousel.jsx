@@ -33,7 +33,7 @@ export default function HeroCarousel() {
             Experiencias de observación de aves y naturaleza que transforman tu conexión con el planeta.
           </p>
           
-          <Link href="/tours" className={styles.ctaButton}>
+          <Link href="/content/tours" className={styles.ctaButton}>
             Ver tours
           </Link>
         </div>
