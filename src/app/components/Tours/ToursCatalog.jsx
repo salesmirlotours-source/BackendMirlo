@@ -1,33 +1,14 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
-import { fetchTours } from "@/app/services/services";
-import styles from "./tours.module.css"; // Ajusta la ruta según tu estructura
+import styles from "./tours.module.css";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23f0f0f0' width='400' height='300'/%3E%3Ctext fill='%23999' font-family='Arial' font-size='18' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3E🏞️ Sin imagen%3C/text%3E%3C/svg%3E";
 
-export default function ToursCatalog({ filters }) {
-  const [tours, setTours] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadTours() {
-      try {
-        const data = await fetchTours();
-        const list = data?.tours || data || [];
-        setTours(Array.isArray(list) ? list : []);
-      } catch (error) {
-        console.error("Error cargando tours:", error);
-        setTours([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadTours();
-  }, []);
+export default function ToursCatalog({ filters, tours = [], loading = false }) {
 
   const filteredTours = useMemo(() => {
     if (!filters) return tours;

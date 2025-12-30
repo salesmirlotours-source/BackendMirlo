@@ -1,0 +1,776 @@
+/* IntroAnimation.module.css - VERSIÓN MEJORADA */
+
+/* ========== OVERLAY PRINCIPAL ========== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.fadeOut {
+  animation: overlayFadeOut 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes overlayFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+}
+
+/* ========== CANVAS DE PARTÍCULAS ========== */
+.particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ========== FONDO CON GRADIENTE ANIMADO ========== */
+.backgroundGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(193, 169, 25, 0.15) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #0a0a0a 0%,
+      #1a1510 25%,
+      #0d0d0d 50%,
+      #15120a 75%,
+      #0a0a0a 100%
+    );
+  background-size: 100% 100%, 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 0%, 0% 50%; }
+  50% { background-position: 100% 100%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 50%; }
+}
+
+/* ========== RAYOS DE LUZ ========== */
+.lightRays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(to top, transparent, rgba(193, 169, 25, 0.3), transparent);
+  transform-origin: bottom center;
+  transform: rotate(calc(var(--ray-index) * 30deg));
+  opacity: 0;
+}
+
+.raysVisible .ray {
+  animation: rayExpand 1.5s ease-out forwards;
+  animation-delay: calc(var(--ray-index) * 0.05s);
+}
+
+@keyframes rayExpand {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    height: 150vh;
+    opacity: 0.2;
+  }
+}
+
+/* ========== CÍRCULOS CONCÉNTRICOS ========== */
+.circlesContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(193, 169, 25, 0.1);
+  border-radius: 50%;
+  width: calc(80px + var(--index) * 100px);
+  height: calc(80px + var(--index) * 100px);
+  opacity: 0;
+}
+
+.circleAnimate {
+  animation: circleExpand 2s ease-out forwards, circlePulse 3s ease-in-out infinite 2s;
+  animation-delay: calc(var(--index) * 0.1s);
+}
+
+@keyframes circleExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    border-color: rgba(193, 169, 25, 0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    border-color: rgba(193, 169, 25, 0.15);
+  }
+}
+
+@keyframes circlePulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+/* ========== ANILLO GIRATORIO ========== */
+.spinningRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 350px;
+  opacity: 0;
+  z-index: 4;
+}
+
+.ringVisible {
+  animation: ringFadeIn 1s ease-out forwards, ringSpin 20s linear infinite;
+}
+
+@keyframes ringFadeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes ringSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ========== CONTENIDO PRINCIPAL ========== */
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* ========== LOGO DEL MIRLO ========== */
+.logoContainer {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  opacity: 0;
+  transition: transform 0.1s ease-out;
+}
+
+.logoVisible {
+  animation: logoReveal 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(10deg);
+  }
+  80% {
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.logoGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(193, 169, 25, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.logoRipple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border: 2px solid rgba(193, 169, 25, 0.3);
+  border-radius: 50%;
+  animation: rippleExpand 2s ease-out infinite;
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+.birdSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px rgba(193, 169, 25, 0.6));
+}
+
+.birdBody {
+  animation: birdFloat 3s ease-in-out infinite;
+}
+
+@keyframes birdFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.birdWingLeft {
+  transform-origin: 48px 66px;
+  animation: wingFlapLeft 0.6s ease-in-out infinite;
+}
+
+.birdWingRight {
+  transform-origin: 72px 66px;
+  animation: wingFlapRight 0.6s ease-in-out infinite;
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-20deg) translateY(-5px); }
+}
+
+@keyframes wingFlapRight {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(20deg) translateY(-5px); }
+}
+
+.birdTail {
+  animation: tailWag 1.5s ease-in-out infinite;
+  transform-origin: 60px 95px;
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+.birdEye {
+  animation: eyeBlink 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes eyeBlink {
+  0%, 42%, 50%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.1); }
+}
+
+.birdEyeShine {
+  animation: eyeShine 2s ease-in-out infinite;
+}
+
+@keyframes eyeShine {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ========== TEXTO ANIMADO ========== */
+.textContainer {
+  text-align: center;
+  opacity: 0;
+}
+
+.textVisible {
+  animation: textFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.titleWrapper {
+  position: relative;
+}
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #C1A919;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-shadow:
+    0 0 20px rgba(193, 169, 25, 0.5),
+    0 0 40px rgba(193, 169, 25, 0.3),
+    0 0 60px rgba(193, 169, 25, 0.1);
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(60px) rotateX(90deg) scale(0.5);
+  animation: letterReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--letter-index) * 0.06s + 0.2s);
+}
+
+.letterSpace {
+  width: 0.3em;
+}
+
+@keyframes letterReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.titleUnderline {
+  position: relative;
+  height: 3px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, transparent, #C1A919, transparent);
+  transform: scaleX(0);
+  animation: underlineExpand 1s ease-out 1.2s forwards;
+}
+
+@keyframes underlineExpand {
+  to { transform: scaleX(1); }
+}
+
+.underlineGlow {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 30px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(3px);
+  animation: underlineGlowMove 2s ease-in-out infinite 1.5s;
+}
+
+@keyframes underlineGlowMove {
+  0%, 100% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% - 30px); opacity: 0; }
+}
+
+.taglineContainer {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0;
+  animation: taglineFade 1s ease-out 1.5s forwards;
+}
+
+@keyframes taglineFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tagline {
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+}
+
+.taglineDot {
+  color: #C1A919;
+  font-size: 0.5rem;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ========== ICONOS FLOTANTES ========== */
+.floatingIcons {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  pointer-events: none;
+}
+
+.floatingIcon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(193, 169, 25, 0.5));
+}
+
+.iconsVisible .floatingIcon {
+  animation: iconFloat 3s ease-in-out infinite;
+  animation-delay: calc(var(--icon-index) * 0.2s);
+}
+
+.floatingIcon:nth-child(1) { top: -80px; left: 50%; transform: translateX(-50%); }
+.floatingIcon:nth-child(2) { top: 0; right: -60px; }
+.floatingIcon:nth-child(3) { bottom: 0; right: -60px; }
+.floatingIcon:nth-child(4) { bottom: -80px; left: 50%; transform: translateX(-50%); }
+.floatingIcon:nth-child(5) { bottom: 0; left: -60px; }
+.floatingIcon:nth-child(6) { top: 0; left: -60px; }
+
+@keyframes iconFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+/* ========== DESTELLOS ========== */
+.sparklesContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  left: var(--sparkle-x);
+  top: var(--sparkle-y);
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    0 0 10px #C1A919,
+    0 0 20px #C1A919,
+    0 0 30px rgba(193, 169, 25, 0.5);
+}
+
+.sparkleVisible {
+  animation: sparkleFlash 1.5s ease-out infinite;
+  animation-delay: var(--sparkle-delay);
+}
+
+@keyframes sparkleFlash {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+/* ========== BARRA DE CARGA MEJORADA ========== */
+.loadingBar {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 15;
+}
+
+.loadingProgress {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loadingActive .loadingProgress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C1A919, #e6d14a, #C1A919);
+  border-radius: 4px;
+  animation: loadingFill 4s ease-out forwards;
+}
+
+@keyframes loadingFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.loadingShine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: loadingShine 2s ease-in-out infinite;
+}
+
+@keyframes loadingShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.loadingText {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.1em;
+  animation: textFade 0.5s ease-out;
+}
+
+@keyframes textFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ========== ESQUINAS DECORATIVAS ========== */
+.corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(193, 169, 25, 0.3);
+  opacity: 0;
+  z-index: 6;
+}
+
+.cornerVisible {
+  animation: cornerFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes cornerFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cornerTL {
+  top: 30px;
+  left: 30px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.cornerTR {
+  top: 30px;
+  right: 30px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.cornerBL {
+  bottom: 30px;
+  left: 30px;
+  border-right: none;
+  border-top: none;
+}
+
+.cornerBR {
+  bottom: 30px;
+  right: 30px;
+  border-left: none;
+  border-top: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.8rem;
+    letter-spacing: 0.15em;
+  }
+
+  .tagline {
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+  }
+
+  .taglineContainer {
+    gap: 10px;
+  }
+
+  .logoContainer {
+    width: 140px;
+    height: 140px;
+  }
+
+  .logoGlow {
+    width: 200px;
+    height: 200px;
+  }
+
+  .spinningRing {
+    width: 280px;
+    height: 280px;
+  }
+
+  .loadingBar {
+    width: 200px;
+    bottom: 40px;
+  }
+
+  .floatingIcons {
+    width: 350px;
+    height: 350px;
+  }
+
+  .floatingIcon {
+    font-size: 1.5rem;
+  }
+
+  .corner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cornerTL, .cornerTR { top: 15px; }
+  .cornerBL, .cornerBR { bottom: 15px; }
+  .cornerTL, .cornerBL { left: 15px; }
+  .cornerTR, .cornerBR { right: 15px; }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+
+  .logoContainer {
+    width: 110px;
+    height: 110px;
+  }
+
+  .spinningRing {
+    width: 220px;
+    height: 220px;
+  }
+
+  .floatingIcons {
+    display: none;
+  }
+
+  .loadingBar {
+    width: 180px;
+  }
+}

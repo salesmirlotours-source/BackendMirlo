@@ -7,6 +7,8 @@ import { fetchTours } from "@/app/services/services";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect fill='%23f0f0f0' width='600' height='400'/%3E%3Ctext fill='%23999' font-family='Arial' font-size='24' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3E🏞️ Cargando imagen...%3C/text%3E%3C/svg%3E";
+
 const FALLBACK_TOURS = [
   {
     id: "fb-1",
@@ -125,8 +127,9 @@ export default function FeaturedToursCarousel() {
 
   const visibleTours = getVisibleTours();
 
-  const getImageUrl = (url) => {
-    if (!url) return "https://via.placeholder.com/600x400?text=No+Image";
+  const getImageUrl = (tour) => {
+    const url = tour.foto_portada || tour.banner_url;
+    if (!url) return FALLBACK_IMAGE;
     if (url.startsWith("http")) return url;
     return `${API_URL}${url}`;
   };
@@ -179,9 +182,14 @@ export default function FeaturedToursCarousel() {
 
               <div className={styles.imageWrapper}>
                 <img
-                  src={getImageUrl(tour.banner_url || tour.foto_portada)}
+                  src={getImageUrl(tour)}
                   alt={tour.nombre}
                   className={styles.cardImage}
+                  onError={(e) => {
+                    if (e.target.src !== FALLBACK_IMAGE) {
+                      e.target.src = FALLBACK_IMAGE;
+                    }
+                  }}
                 />
                 <div className={styles.imageOverlay}></div>
                 <div className={styles.badges}>
@@ -204,7 +212,7 @@ export default function FeaturedToursCarousel() {
                     </span>
                 </div>
 
-                <Link href={`/tours/${tour.slug}`} className={styles.detailsBtn}>
+                <Link href={`/content/tours/${tour.slug}`} className={styles.detailsBtn}>
                   Ver itinerario
                 </Link>
               </div>

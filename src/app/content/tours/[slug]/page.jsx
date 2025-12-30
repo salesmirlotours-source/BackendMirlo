@@ -19,8 +19,9 @@ import TourBookingCTA from "@/app/components/Tours/TourBookingCTA";
 import TourSidebarReserva from "@/app/components/Tours/TourSidebarReserva";
 import TourMap from "@/app/components/Tours/TourMap";
 import TourComments from "@/app/components/Tours/TourComments";
+import ScrollToTop from "@/app/components/reutilizables/ScrollToTop";
 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default function TourDetailPage() {
   const params = useParams();
@@ -313,6 +314,9 @@ export default function TourDetailPage() {
       <section className="section-animate">
         <TourBookingCTA tourImage={tour.banner_url} tourNombre={tour.nombre} />
       </section>
+
+      {/* Botón Scroll to Top */}
+      <ScrollToTop />
     </>
   );
 }

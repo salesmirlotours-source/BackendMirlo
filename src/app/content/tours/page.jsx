@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import TourFilters from "@/app/components/Tours/TourFilters";
 import ToursCatalog from "@/app/components/Tours/ToursCatalog";
+import ScrollToTop from "@/app/components/reutilizables/ScrollToTop";
+import { fetchTours } from "@/app/services/services";
 import styles from "./tours.module.css";
 
 export default function ToursPage() {
@@ -13,6 +15,33 @@ export default function ToursPage() {
     price: "",
     category: "",
   });
+
+  const [tours, setTours] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Cargar tours
+  useEffect(() => {
+    async function loadTours() {
+      try {
+        const data = await fetchTours();
+        const list = data?.tours || data || [];
+        setTours(Array.isArray(list) ? list : []);
+      } catch (error) {
+        console.error("Error cargando tours:", error);
+        setTours([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadTours();
+  }, []);
+
+  // Extraer opciones dinámicas de países y categorías
+  const filterOptions = useMemo(() => {
+    const countries = [...new Set(tours.map(t => t.pais).filter(Boolean))];
+    const categories = [...new Set(tours.map(t => t.categoria).filter(Boolean))];
+    return { countries, categories };
+  }, [tours]);
 
   const scrollToCatalog = () => {
     document.getElementById("tours-catalog")?.scrollIntoView({ behavior: "smooth" });
@@ -58,10 +87,17 @@ export default function ToursPage() {
             Encuentra tu próxima aventura
           </h2>
 
-          <TourFilters filters={filters} setFilters={setFilters} />
-          <ToursCatalog filters={filters} />
+          <TourFilters
+            filters={filters}
+            setFilters={setFilters}
+            filterOptions={filterOptions}
+          />
+          <ToursCatalog filters={filters} tours={tours} loading={loading} />
         </div>
       </section>
+
+      {/* Botón Scroll to Top */}
+      <ScrollToTop />
     </main>
   );
 }

@@ -10,6 +10,7 @@ export default function TourSidebarReserva({ tour }) {
   const { data: session, status } = useSession();
   const [expanded, setExpanded] = useState(false);
   const [paso, setPaso] = useState(1);
+  const [mobileMinimized, setMobileMinimized] = useState(false);
 
   // Datos de la reserva
   const [fechaSeleccionada, setFechaSeleccionada] = useState("");
@@ -122,10 +123,36 @@ export default function TourSidebarReserva({ tour }) {
   };
 
   return (
-    <div id="sidebar-reserva" className={styles.sidebar}>
-      <div className={styles.card}>
-        {/* Header con precio */}
-        <div className={styles.priceHeader}>
+    <>
+      {/* Botón flotante cuando está minimizado en móvil */}
+      {mobileMinimized && (
+        <button
+          className={styles.mobileFloatingBtn}
+          onClick={() => setMobileMinimized(false)}
+        >
+          <span className={styles.floatingBtnPrice}>${tour.precio_pp || 0}</span>
+          <span className={styles.floatingBtnText}>Reservar</span>
+        </button>
+      )}
+
+      <div
+        id="sidebar-reserva"
+        className={`${styles.sidebar} ${mobileMinimized ? styles.sidebarMinimized : ''}`}
+      >
+        <div className={styles.card}>
+          {/* Botón para cerrar/minimizar en móvil */}
+          <button
+            className={styles.mobileCloseBtn}
+            onClick={() => setMobileMinimized(true)}
+            aria-label="Minimizar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+
+          {/* Header con precio */}
+          <div className={styles.priceHeader}>
           <span className={styles.priceLabel}>Desde</span>
           <div className={styles.priceRow}>
             <span className={styles.priceValue}>${tour.precio_pp || 0}</span>
@@ -356,20 +383,21 @@ export default function TourSidebarReserva({ tour }) {
           </svg>
           ¿Dudas? Escríbenos
         </a>
-      </div>
+        </div>
 
-      {/* Garantías */}
-      <div className={styles.guarantees}>
-        <div className={styles.guaranteeItem}>
-          <span>✓</span> Confirmación inmediata
-        </div>
-        <div className={styles.guaranteeItem}>
-          <span>✓</span> Pago seguro
-        </div>
-        <div className={styles.guaranteeItem}>
-          <span>✓</span> Cancelación flexible
+        {/* Garantías */}
+        <div className={styles.guarantees}>
+          <div className={styles.guaranteeItem}>
+            <span>✓</span> Confirmación inmediata
+          </div>
+          <div className={styles.guaranteeItem}>
+            <span>✓</span> Pago seguro
+          </div>
+          <div className={styles.guaranteeItem}>
+            <span>✓</span> Cancelación flexible
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

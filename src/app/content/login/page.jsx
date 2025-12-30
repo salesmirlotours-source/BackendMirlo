@@ -7,8 +7,9 @@ import Link from "next/link";
 import Swal from "sweetalert2";
 import styles from "./LoginPage.module.css";
 import { useTheme } from "@/app/providers";
+import WelcomeAnimation from "@/app/components/Home/WelcomeAnimation";
 
-// ⭐ Componente interno que usa useSearchParams
+// Componente interno que usa useSearchParams
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -27,32 +28,42 @@ function LoginForm() {
   });
   const [showPassword, setShowPassword] = useState(false);
 
+  // Estado para la animación de bienvenida
+  const [showWelcome, setShowWelcome] = useState(false);
+  const [welcomeName, setWelcomeName] = useState("");
+  const [pendingRedirect, setPendingRedirect] = useState(null);
+
   // Obtener URL de redirección (si viene de una página protegida)
   const callbackUrl = searchParams.get("callbackUrl") || searchParams.get("redirect");
 
-  // Si ya está autenticado, redirigir
+  // Si ya está autenticado, redirigir (solo si no estamos mostrando la animación)
   useEffect(() => {
-    if (status === "authenticated" && session) {
-      if (callbackUrl && callbackUrl.startsWith("/admin")) {
-        const userRol = session.user?.rol;
-        if (userRol === "admin" || userRol === "super_admin") {
+    if (status === "authenticated" && session && !showWelcome) {
+      // Si la animación ya pasó o es un refresh, redirigir normalmente
+      const hasSeenWelcome = sessionStorage.getItem('mirlo-welcome-seen');
+
+      if (hasSeenWelcome) {
+        if (callbackUrl && callbackUrl.startsWith("/admin")) {
+          const userRol = session.user?.rol;
+          if (userRol === "admin" || userRol === "super_admin") {
+            router.replace(callbackUrl);
+            return;
+          }
+        }
+
+        if (callbackUrl && !callbackUrl.startsWith("/admin")) {
           router.replace(callbackUrl);
           return;
         }
-      }
-      
-      if (callbackUrl && !callbackUrl.startsWith("/admin")) {
-        router.replace(callbackUrl);
-        return;
-      }
 
-      router.replace("/content/Home");
+        router.replace("/content/Home");
+      }
     }
-  }, [status, session, router, callbackUrl]);
+  }, [status, session, router, callbackUrl, showWelcome]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: "" }));
     }
@@ -87,7 +98,7 @@ function LoginForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     setLoading(true);
@@ -105,8 +116,8 @@ function LoginForm() {
         Swal.fire({
           icon: "error",
           title: "Error de acceso",
-          text: res?.error === "CredentialsSignin" 
-            ? "Credenciales incorrectas. Verifica tus datos." 
+          text: res?.error === "CredentialsSignin"
+            ? "Credenciales incorrectas. Verifica tus datos."
             : "Ocurrió un error inesperado.",
           confirmButtonColor: "#C1A919",
           confirmButtonText: "Intentar de nuevo",
@@ -114,16 +125,23 @@ function LoginForm() {
         return;
       }
 
-      Swal.fire({
-        icon: "success",
-        title: "¡Bienvenido!",
-        text: "Inicio de sesión exitoso",
-        timer: 1500,
-        showConfirmButton: false,
-      });
+      // Login exitoso - Determinar la URL de redirección
+      let redirectUrl = "/content/Home";
 
-      router.refresh();
-      
+      if (callbackUrl && !callbackUrl.startsWith("/admin")) {
+        redirectUrl = callbackUrl;
+      }
+
+      // Guardar la redirección pendiente
+      setPendingRedirect(redirectUrl);
+
+      // Extraer nombre del email (antes del @) como fallback
+      const emailName = formData.email.split("@")[0];
+      const displayName = emailName.charAt(0).toUpperCase() + emailName.slice(1);
+
+      setWelcomeName(displayName);
+      setShowWelcome(true);
+
     } catch (error) {
       setLoading(false);
       Swal.fire({
@@ -134,6 +152,24 @@ function LoginForm() {
       });
     }
   };
+
+  // Callback cuando termina la animación de bienvenida
+  const handleWelcomeComplete = () => {
+    sessionStorage.setItem('mirlo-welcome-seen', 'true');
+    setShowWelcome(false);
+
+    // Redirigir después de la animación
+    if (pendingRedirect) {
+      router.push(pendingRedirect);
+    } else {
+      router.push("/content/Home");
+    }
+  };
+
+  // Mostrar animación de bienvenida
+  if (showWelcome) {
+    return <WelcomeAnimation userName={welcomeName} onComplete={handleWelcomeComplete} />;
+  }
 
   if (status === "loading") {
     return (
@@ -157,7 +193,7 @@ function LoginForm() {
       <div className={styles.card}>
         <div className={styles.leftSection}>
           <h1 className={styles.title}>Iniciar Sesión</h1>
-          
+
           <form onSubmit={handleSubmit} noValidate>
             <div className={styles.formGroup}>
               <label htmlFor="email" className={styles.label}>
@@ -207,11 +243,7 @@ function LoginForm() {
               )}
             </div>
 
-            <div className={styles.forgotPassword}>
-              <a href="#" className={styles.forgotLink}>
-                ¿Olvidaste tu contraseña?
-              </a>
-            </div>
+       
 
             <button
               type="submit"
@@ -230,7 +262,7 @@ function LoginForm() {
 
             <div className={styles.footer}>
               ¿Aún no tienes cuenta?{" "}
-              <Link href="/auth/register" className={styles.link}>
+              <Link href="/content/register" className={styles.link}>
                 Regístrate
               </Link>
             </div>
@@ -249,15 +281,15 @@ function LoginForm() {
   );
 }
 
-// ⭐ Componente principal envuelto en Suspense
+// Componente principal envuelto en Suspense
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div style={{ 
-        display: "flex", 
-        justifyContent: "center", 
-        alignItems: "center", 
-        height: "100vh" 
+      <div style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "100vh"
       }}>
         <div>Cargando...</div>
       </div>

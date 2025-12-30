@@ -33,21 +33,22 @@ export default function ScrollToTop() {
           onClick={scrollToTop}
           style={{
             position: "fixed",
-            bottom: "40px",
-            right: "40px",
-            width: "50px",
-            height: "50px",
+            bottom: "110px",
+            right: "30px",
+            width: "45px",
+            height: "45px",
             borderRadius: "50%",
-            backgroundColor: "#C1A919", // Dorado Mirlo
+            backgroundColor: "var(--text-secondary, #666)",
             color: "white",
             border: "none",
-            boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            zIndex: 1000,
-            transition: "transform 0.3s ease, background-color 0.3s",
+            zIndex: 999,
+            transition: "transform 0.3s ease, background-color 0.3s, opacity 0.3s",
+            opacity: 0.85,
           }}
           onMouseEnter={(e) => (e.target.style.transform = "scale(1.1)")}
           onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}

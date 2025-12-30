@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Contactanos.module.css";
 import TourContact from "@/app/components/Tours/TourContact";
+import ScrollToTop from "@/app/components/reutilizables/ScrollToTop";
 
 export default function ContactanosPage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -275,7 +276,8 @@ export default function ContactanosPage() {
         </div>
       </section>
 
-
+      {/* Botón Scroll to Top */}
+      <ScrollToTop />
 
     </main>
   );

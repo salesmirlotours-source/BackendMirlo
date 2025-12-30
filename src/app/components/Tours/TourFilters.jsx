@@ -1,8 +1,44 @@
 "use client";
 
+// Mapeo de emojis por país
+const countryEmojis = {
+  "Ecuador": "🇪🇨",
+  "Brasil": "🇧🇷",
+  "Perú": "🇵🇪",
+  "Peru": "🇵🇪",
+  "Costa Rica": "🇨🇷",
+  "Colombia": "🇨🇴",
+  "Argentina": "🇦🇷",
+  "Chile": "🇨🇱",
+  "Bolivia": "🇧🇴",
+  "Venezuela": "🇻🇪",
+  "México": "🇲🇽",
+  "Mexico": "🇲🇽",
+  "Panamá": "🇵🇦",
+  "Panama": "🇵🇦",
+};
+
+// Mapeo de emojis por categoría
+const categoryEmojis = {
+  "Foto Tour": "📸",
+  "Wildlife": "🦜",
+  "Expedición": "🏔️",
+  "Expedicion": "🏔️",
+  "Aventura": "🚣",
+  "Naturaleza": "🌿",
+  "Aviturismo": "🐦",
+  "Fotografía": "📷",
+  "Fotografia": "📷",
+  "Ecoturismo": "🌱",
+  "Cultural": "🏛️",
+  "Trekking": "🥾",
+  "Observación de Aves": "🐦",
+};
+
 export default function TourFilters({
   filters = { query: "", country: "", duration: "", price: "", category: "" },
-  setFilters
+  setFilters,
+  filterOptions = { countries: [], categories: [] }
 }) {
 
   const handleChange = (e) => {
@@ -17,6 +53,12 @@ export default function TourFilters({
   };
 
   const hasFilters = filters.query || filters.country || filters.duration || filters.price || filters.category;
+
+  // Obtener emoji para país
+  const getCountryEmoji = (country) => countryEmojis[country] || "🌍";
+
+  // Obtener emoji para categoría
+  const getCategoryEmoji = (category) => categoryEmojis[category] || "🎯";
 
   return (
     <div style={{
@@ -172,7 +214,7 @@ export default function TourFilters({
           </div>
         </div>
 
-        {/* País */}
+        {/* País - Dinámico */}
         <div>
           <label style={{
             display: "block",
@@ -204,15 +246,15 @@ export default function TourFilters({
             }}
           >
             <option value="">Todos los países</option>
-            <option value="Ecuador">🇪🇨 Ecuador</option>
-            <option value="Brasil">🇧🇷 Brasil</option>
-            <option value="Perú">🇵🇪 Perú</option>
-            <option value="Costa Rica">🇨🇷 Costa Rica</option>
-            <option value="Colombia">🇨🇴 Colombia</option>
+            {filterOptions.countries.map((country) => (
+              <option key={country} value={country}>
+                {getCountryEmoji(country)} {country}
+              </option>
+            ))}
           </select>
         </div>
 
-        {/* Tipo */}
+        {/* Tipo - Dinámico */}
         <div>
           <label style={{
             display: "block",
@@ -244,10 +286,11 @@ export default function TourFilters({
             }}
           >
             <option value="">Todos los tipos</option>
-            <option value="Foto Tour">📸 Foto Tour</option>
-            <option value="Wildlife">🦜 Wildlife</option>
-            <option value="Expedición">🏔️ Expedición</option>
-            <option value="Aventura">🚣 Aventura</option>
+            {filterOptions.categories.map((category) => (
+              <option key={category} value={category}>
+                {getCategoryEmoji(category)} {category}
+              </option>
+            ))}
           </select>
         </div>
       </div>

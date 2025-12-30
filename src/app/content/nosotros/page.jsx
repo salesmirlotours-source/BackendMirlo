@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./SobreNosotros.module.css";
 import { useTheme } from "@/app/providers";
+import ScrollToTop from "@/app/components/reutilizables/ScrollToTop";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -356,6 +357,9 @@ export default function SobreNosotrosPage() {
           </div>
         </div>
       </section>
+
+      {/* Botón Scroll to Top */}
+      <ScrollToTop />
 
       {/* ========== ⭐ MODAL DE GUÍA ========== */}
       {selectedGuia && (
