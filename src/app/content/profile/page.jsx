@@ -6,11 +6,13 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import styles from "./ProfilePage.module.css";
+import { fetchMisEstadisticas } from "@/app/services/services";
 
 export default function ProfilePage() {
   const { data: session, status, update } = useSession();
   const router = useRouter();
   const user = session?.user;
+  const token = session?.accessToken || session?.user?.accessToken;
 
   // Construimos el nombre completo a partir de nombre + apellido
   const fullName =
@@ -20,6 +22,8 @@ export default function ProfilePage() {
 
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [stats, setStats] = useState(null);
+  const [loadingStats, setLoadingStats] = useState(true);
   const [formData, setFormData] = useState({
     // estos vienen de la sesión real
     name: fullName || "",
@@ -41,6 +45,24 @@ export default function ProfilePage() {
       router.replace("/content/login"); // ajusta si tu ruta de login es otra
     }
   }, [status, session, router]);
+
+  // Cargar estadísticas del usuario
+  useEffect(() => {
+    if (!token) return;
+
+    const loadStats = async () => {
+      try {
+        const data = await fetchMisEstadisticas(token);
+        setStats(data);
+      } catch (error) {
+        console.error("Error cargando estadísticas:", error);
+      } finally {
+        setLoadingStats(false);
+      }
+    };
+
+    loadStats();
+  }, [token]);
 
   // Mientras carga la sesión mostramos algo
   if (status === "loading") {
@@ -382,31 +404,122 @@ export default function ProfilePage() {
         </div>
 
         {/* Estadísticas */}
-        <div className={styles.statsGrid}>
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>📅</div>
-            <div className={styles.statInfo}>
-              <h4 className={styles.statValue}>0</h4>
-              <p className={styles.statLabel}>Reservas activas</p>
-            </div>
-          </div>
+        <h3 className={styles.sectionTitle} style={{ marginBottom: "1.5rem" }}>
+          Mis Estadísticas
+        </h3>
 
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>✅</div>
-            <div className={styles.statInfo}>
-              <h4 className={styles.statValue}>0</h4>
-              <p className={styles.statLabel}>Tours completados</p>
+        {loadingStats ? (
+          <div className={styles.statsGrid}>
+            <div className={styles.statCard}>
+              <div className={styles.statInfo}>
+                <p className={styles.statLabel}>Cargando estadísticas...</p>
+              </div>
             </div>
           </div>
+        ) : (
+          <>
+            {/* Primera fila de estadísticas */}
+            <div className={styles.statsGrid}>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>📅</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    {stats?.reservas?.total || 0}
+                  </h4>
+                  <p className={styles.statLabel}>Total Reservas</p>
+                </div>
+              </div>
 
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>⭐</div>
-            <div className={styles.statInfo}>
-              <h4 className={styles.statValue}>0</h4>
-              <p className={styles.statLabel}>Reseñas dadas</p>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>✅</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    {stats?.reservas?.por_estado?.completada || 0}
+                  </h4>
+                  <p className={styles.statLabel}>Tours Completados</p>
+                </div>
+              </div>
+
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>⭐</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    {stats?.comentarios?.total || 0}
+                  </h4>
+                  <p className={styles.statLabel}>Reseñas Dadas</p>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+
+            {/* Segunda fila de estadísticas */}
+            <div className={styles.statsGrid} style={{ marginTop: "1.5rem" }}>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>🎯</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    {stats?.reservas?.tours_diferentes || 0}
+                  </h4>
+                  <p className={styles.statLabel}>Tours Diferentes</p>
+                </div>
+              </div>
+
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>💰</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    ${stats?.reservas?.gasto_total?.toFixed(2) || "0.00"}
+                  </h4>
+                  <p className={styles.statLabel}>Gasto Total</p>
+                </div>
+              </div>
+
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>🌟</div>
+                <div className={styles.statInfo}>
+                  <h4 className={styles.statValue}>
+                    {stats?.comentarios?.promedio_calificacion?.toFixed(1) || "0.0"}/5
+                  </h4>
+                  <p className={styles.statLabel}>Calificación Promedio</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Detalle de reservas por estado */}
+            {stats?.reservas?.por_estado && (
+              <div className={styles.statsGrid} style={{ marginTop: "1.5rem" }}>
+                <div className={styles.statCard}>
+                  <div className={styles.statIcon}>⏳</div>
+                  <div className={styles.statInfo}>
+                    <h4 className={styles.statValue}>
+                      {stats.reservas.por_estado.pendiente || 0}
+                    </h4>
+                    <p className={styles.statLabel}>Pendientes</p>
+                  </div>
+                </div>
+
+                <div className={styles.statCard}>
+                  <div className={styles.statIcon}>✔️</div>
+                  <div className={styles.statInfo}>
+                    <h4 className={styles.statValue}>
+                      {stats.reservas.por_estado.confirmada || 0}
+                    </h4>
+                    <p className={styles.statLabel}>Confirmadas</p>
+                  </div>
+                </div>
+
+                <div className={styles.statCard}>
+                  <div className={styles.statIcon}>❌</div>
+                  <div className={styles.statInfo}>
+                    <h4 className={styles.statValue}>
+                      {stats.reservas.por_estado.cancelada || 0}
+                    </h4>
+                    <p className={styles.statLabel}>Canceladas</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

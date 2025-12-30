@@ -580,6 +580,17 @@ export async function fetchMiReserva(reservaId, token) {
   return handleResponse(res);
 }
 
+/**
+ * Obtiene las estadísticas del perfil del usuario actual
+ * @param {string} token - Token de autenticación
+ */
+export async function fetchMisEstadisticas(token) {
+  const res = await fetch(`${API_URL}/tours/mi-perfil/estadisticas`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
 // =====================================================
 // AGREGAR A services.js
 // =====================================================
