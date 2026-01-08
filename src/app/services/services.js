@@ -388,6 +388,19 @@ export async function adminCreateIncluye(tourId, payload, token) {
   return handleResponse(res);
 }
 
+/**
+ * Editar un ítem de incluye/no_incluye
+ * payload: { tipo?, descripcion?, orden? }
+ */
+export async function adminUpdateIncluye(itemId, payload, token) {
+  const res = await fetch(`${API_URL}/admin/incluye/${itemId}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
 // ======================== ADMIN: GUÍAS ========================
 
 export async function adminListGuias(token) {
