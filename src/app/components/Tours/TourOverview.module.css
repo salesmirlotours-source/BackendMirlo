@@ -55,16 +55,23 @@
   margin-bottom: 40px;
   border-left: 4px solid var(--primary-gold, #C1A919);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
 }
 
 .description {
   font-size: 1.1rem;
   line-height: 1.8;
   color: var(--text-secondary, #555);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .description p {
   margin: 0 0 16px 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .description p:last-child {
@@ -74,6 +81,11 @@
 .description strong {
   color: var(--text-main, #333);
   font-weight: 600;
+}
+
+.description img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* === GRID DE STATS === */
