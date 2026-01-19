@@ -16,6 +16,7 @@ export default function AdminSidebar() {
   const menuItems = [
     { name: "Dashboard", path: "/admin", icon: <GridIcon /> },
     { name: "Tours", path: "/admin/tours", icon: <BagIcon /> },
+    { name: "Categorías", path: "/admin/categorias", icon: <CategoryIcon /> },
     { name: "Reservas", path: "/admin/reservas", icon: <CalendarIcon /> },
     { name: "Usuarios", path: "/admin/usuarios", icon: <UsersIcon /> },
     { name: "Comentarios", path: "/admin/comentarios", icon: <ChatIcon /> },
@@ -195,6 +196,12 @@ const GroupIcon = () => (
     <circle cx="9" cy="7" r="4"></circle>
     <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+  </svg>
+);
+
+const CategoryIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v3m0 3v-3m0 0h-3m3 0h3"></path>
   </svg>
 );
 

@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import dynamic from 'next/dynamic';
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { adminGetTour, adminUpdateTour, adminCreateTour, adminListGuias } from "@/app/services/services";
+import { adminGetTour, adminUpdateTour, adminCreateTour, adminListGuias, adminListCategorias, adminAsignarCategoriaTour } from "@/app/services/services";
 import Swal from "sweetalert2";
 
 import 'react-quill-new/dist/quill.snow.css'; 
@@ -28,6 +28,8 @@ export default function TourEditorPage() {
 
   const [tourData, setTourData] = useState(null);
   const [allGuias, setAllGuias] = useState([]);
+  const [allCategorias, setAllCategorias] = useState([]);
+  const [selectedCategoria, setSelectedCategoria] = useState("");
   const [activeTab, setActiveTab] = useState("general");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -56,6 +58,8 @@ export default function TourEditorPage() {
         // Sincronizar estados locales de texto
         setDescCorta(data.descripcion_corta || "");
         setDescLarga(data.descripcion_larga || "");
+        // Sincronizar categoría seleccionada
+        setSelectedCategoria(data.categoria_id || "");
       });
     }
   }, [id, isNew, token]);
@@ -67,7 +71,10 @@ export default function TourEditorPage() {
       return;
     }
 
-    if (token) adminListGuias(token).then(setAllGuias).catch(console.error);
+    if (token) {
+      adminListGuias(token).then(setAllGuias).catch(console.error);
+      adminListCategorias(token).then(setAllCategorias).catch(console.error);
+    }
 
     if (!isNew) {
       refreshData();
@@ -220,6 +227,29 @@ export default function TourEditorPage() {
                       <option value="">-- Sin asignar --</option>
                       {allGuias.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
                   </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>Categoría</label>
+                  <select
+                    value={selectedCategoria}
+                    onChange={async (e) => {
+                      const newCatId = e.target.value;
+                      setSelectedCategoria(newCatId);
+                      if (!isNew && newCatId) {
+                        try {
+                          await adminAsignarCategoriaTour(id, parseInt(newCatId), token);
+                          Swal.fire({ icon: "success", title: "Categoría asignada", timer: 1500, showConfirmButton: false });
+                        } catch (err) {
+                          Swal.fire("Error", "No se pudo asignar la categoría", "error");
+                        }
+                      }
+                    }}
+                    style={inputStyle}
+                  >
+                    <option value="">-- Sin categoría --</option>
+                    {allCategorias.map(cat => <option key={cat.id} value={cat.id}>{cat.nombre}</option>)}
+                  </select>
+                  <small style={{ color: "#888", fontSize: "0.8rem" }}>La categoría determina en qué sección aparece el tour en el menú</small>
                 </div>
                 <div style={{ paddingTop: "30px" }}>
                   <label style={{ display: "flex", alignItems: "center", gap: "10px", fontWeight: "bold", color: "#C1A919", cursor: "pointer" }}>

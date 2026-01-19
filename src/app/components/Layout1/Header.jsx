@@ -8,6 +8,7 @@ import { useState, useRef, useEffect } from "react";
 import styles from "./Header.module.css";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTheme } from "@/app/providers";
+import { fetchToursCategorias } from "@/app/services/services";
 
 export default function Header() {
   const { data: session } = useSession();
@@ -16,8 +17,19 @@ export default function Header() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showToursMenu, setShowToursMenu] = useState(false);
+  const [categorias, setCategorias] = useState([]);
+  const [expandedCategory, setExpandedCategory] = useState(null);
   const menuRef = useRef(null);
+  const toursMenuRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
+
+  // Cargar categorías con tours
+  useEffect(() => {
+    fetchToursCategorias()
+      .then(data => setCategorias(Array.isArray(data) ? data : []))
+      .catch(err => console.error("Error cargando categorías:", err));
+  }, []);
 
   // DETECTAR SI ESTAMOS EN PÁGINAS CON HEADER TRANSPARENTE
   const transparentRoutes = [
@@ -84,6 +96,10 @@ export default function Header() {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setShowUserMenu(false);
       }
+      if (toursMenuRef.current && !toursMenuRef.current.contains(event.target)) {
+        setShowToursMenu(false);
+        setExpandedCategory(null);
+      }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -134,12 +150,116 @@ export default function Header() {
               Inicio
             </Link>
 
-            <Link
-              href="/content/tours"
-              className={`${styles.navLink} ${isActive('/content/tours') ? styles.active : ''}`}
-            >
-              Tours
-            </Link>
+            {/* Tours con Dropdown */}
+            <div className={styles.navDropdownWrapper} ref={toursMenuRef}>
+              <button
+                className={`${styles.navLink} ${styles.navDropdownTrigger} ${isActive('/content/tours') ? styles.active : ''}`}
+                onClick={() => setShowToursMenu(!showToursMenu)}
+                onMouseEnter={() => setShowToursMenu(true)}
+              >
+                Tours
+                <svg
+                  className={`${styles.dropdownChevron} ${showToursMenu ? styles.dropdownChevronOpen : ''}`}
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {showToursMenu && (
+                <div
+                  className={styles.toursDropdown}
+                  onMouseLeave={() => {
+                    setShowToursMenu(false);
+                    setExpandedCategory(null);
+                  }}
+                >
+                  <Link
+                    href="/content/tours"
+                    className={styles.toursDropdownAllLink}
+                    onClick={() => setShowToursMenu(false)}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="10" r="3" />
+                      <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+                    </svg>
+                    Ver todos los tours
+                  </Link>
+
+                  <div className={styles.toursDropdownDivider} />
+
+                  {categorias.filter(cat => (cat.total_tours || cat.tours?.length || 0) > 0).map((cat) => (
+                    <div key={cat.id} className={styles.countrySection}>
+                      <button
+                        className={`${styles.countryHeader} ${expandedCategory === cat.id ? styles.countryHeaderActive : ''}`}
+                        onClick={() => setExpandedCategory(expandedCategory === cat.id ? null : cat.id)}
+                      >
+                        <span className={styles.countryFlag}>
+                          {cat.icono === "flag" && cat.nombre === "Ecuador" && "🇪🇨"}
+                          {cat.icono === "flag" && cat.nombre === "Colombia" && "🇨🇴"}
+                          {cat.icono === "flag" && cat.nombre === "Perú" && "🇵🇪"}
+                          {cat.icono === "flag" && cat.nombre === "Bolivia" && "🇧🇴"}
+                          {cat.icono === "flag" && cat.nombre === "Argentina" && "🇦🇷"}
+                          {cat.icono === "flag" && cat.nombre === "Chile" && "🇨🇱"}
+                          {cat.icono === "turtle" && "🐢"}
+                          {cat.icono === "bird" && "🦜"}
+                          {cat.icono === "camera" && "📷"}
+                          {cat.icono === "mountain" && "🏔️"}
+                          {cat.icono === "tree" && "🌳"}
+                          {!cat.icono && "🌎"}
+                        </span>
+                        <span className={styles.countryName}>{cat.nombre}</span>
+                        <span className={styles.tourCount}>{cat.total_tours || cat.tours?.length || 0}</span>
+                        <svg
+                          className={`${styles.countryChevron} ${expandedCategory === cat.id ? styles.countryChevronOpen : ''}`}
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </button>
+
+                      {expandedCategory === cat.id && cat.tours && (
+                        <div className={styles.toursList}>
+                          {cat.tours.map((tour) => (
+                            <Link
+                              key={tour.id}
+                              href={`/content/tours/${tour.slug}`}
+                              className={styles.tourItem}
+                              onClick={() => {
+                                setShowToursMenu(false);
+                                setExpandedCategory(null);
+                              }}
+                            >
+                              <span className={styles.tourName}>{tour.nombre}</span>
+                            </Link>
+                          ))}
+                          <Link
+                            href={`/content/tours?categoria=${cat.slug}`}
+                            className={styles.viewAllCountryTours}
+                            onClick={() => {
+                              setShowToursMenu(false);
+                              setExpandedCategory(null);
+                            }}
+                          >
+                            Ver todos en {cat.nombre} →
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <Link
               href="/content/nosotros"
@@ -328,17 +448,73 @@ export default function Header() {
             Inicio
           </Link>
 
-          <Link
-            href="/content/tours"
-            className={`${styles.mobileNavLink} ${isActive('/content/tours') ? styles.mobileNavLinkActive : ''}`}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="10" r="3" />
-              <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
-            </svg>
-            Tours
-          </Link>
+          {/* Tours con acordeón en móvil */}
+          <div className={styles.mobileToursSection}>
+            <button
+              className={`${styles.mobileNavLink} ${styles.mobileToursToggle} ${isActive('/content/tours') ? styles.mobileNavLinkActive : ''}`}
+              onClick={() => setExpandedCategory(expandedCategory === 'mobile-tours' ? null : 'mobile-tours')}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="10" r="3" />
+                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+              </svg>
+              Tours
+              <svg
+                className={`${styles.mobileChevron} ${expandedCategory === 'mobile-tours' ? styles.mobileChevronOpen : ''}`}
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {expandedCategory === 'mobile-tours' && (
+              <div className={styles.mobileToursSubmenu}>
+                <Link
+                  href="/content/tours"
+                  className={styles.mobileSubmenuItem}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Ver todos los tours
+                </Link>
+                {categorias.filter(cat => (cat.total_tours || cat.tours?.length || 0) > 0).map((cat) => (
+                  <div key={cat.id} className={styles.mobileCountryGroup}>
+                    <div className={styles.mobileCountryLabel}>
+                      <span>
+                        {cat.icono === "flag" && cat.nombre === "Ecuador" && "🇪🇨"}
+                        {cat.icono === "flag" && cat.nombre === "Colombia" && "🇨🇴"}
+                        {cat.icono === "flag" && cat.nombre === "Perú" && "🇵🇪"}
+                        {cat.icono === "flag" && cat.nombre === "Bolivia" && "🇧🇴"}
+                        {cat.icono === "flag" && cat.nombre === "Argentina" && "🇦🇷"}
+                        {cat.icono === "flag" && cat.nombre === "Chile" && "🇨🇱"}
+                        {cat.icono === "turtle" && "🐢"}
+                        {cat.icono === "bird" && "🦜"}
+                        {cat.icono === "camera" && "📷"}
+                        {cat.icono === "mountain" && "🏔️"}
+                        {cat.icono === "tree" && "🌳"}
+                        {!cat.icono && "🌎"}
+                      </span>
+                      {cat.nombre}
+                    </div>
+                    {cat.tours?.map((tour) => (
+                      <Link
+                        key={tour.id}
+                        href={`/content/tours/${tour.slug}`}
+                        className={styles.mobileSubmenuTour}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {tour.nombre}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link
             href="/content/nosotros"

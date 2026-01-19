@@ -144,6 +144,27 @@ export async function fetchTours(params = {}) {
   return handleResponse(res);
 }
 
+/**
+ * Obtiene las categorías con sus tours para el menú de navegación
+ * Usa el endpoint /tours/categorias
+ */
+export async function fetchToursCategorias() {
+  const res = await fetch(`${API_URL}/tours/categorias`, {
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Obtiene detalle de una categoría por slug
+ */
+export async function fetchCategoriaBySlug(slug) {
+  const res = await fetch(`${API_URL}/tours/categorias/${slug}`, {
+    headers: { "Content-Type": "application/json" },
+  });
+  return handleResponse(res);
+}
+
 export async function fetchTourBySlug(slug) {
   const res = await fetch(`${API_URL}/tours/${slug}`, {
     headers: { "Content-Type": "application/json" },
@@ -397,6 +418,67 @@ export async function adminUpdateIncluye(itemId, payload, token) {
     method: "PUT",
     headers: getHeaders(false, token),
     body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+// ======================== ADMIN: CATEGORÍAS ========================
+
+/**
+ * Lista todas las categorías (activas e inactivas)
+ */
+export async function adminListCategorias(token) {
+  const res = await fetch(`${API_URL}/admin/categorias`, {
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Crear una nueva categoría
+ * payload: { nombre, slug, descripcion?, imagen_url?, icono?, orden? }
+ */
+export async function adminCreateCategoria(payload, token) {
+  const res = await fetch(`${API_URL}/admin/categorias`, {
+    method: "POST",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Editar una categoría existente
+ */
+export async function adminUpdateCategoria(id, payload, token) {
+  const res = await fetch(`${API_URL}/admin/categorias/${id}`, {
+    method: "PUT",
+    headers: getHeaders(false, token),
+    body: JSON.stringify(payload),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Eliminar una categoría
+ */
+export async function adminDeleteCategoria(id, token) {
+  const res = await fetch(`${API_URL}/admin/categorias/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(false, token),
+  });
+  return handleResponse(res);
+}
+
+/**
+ * Asignar categoría a un tour
+ * payload: { categoria_id: number }
+ */
+export async function adminAsignarCategoriaTour(tourId, categoriaId, token) {
+  const res = await fetch(`${API_URL}/admin/tours/${tourId}/categoria`, {
+    method: "PATCH",
+    headers: getHeaders(false, token),
+    body: JSON.stringify({ categoria_id: categoriaId }),
   });
   return handleResponse(res);
 }
