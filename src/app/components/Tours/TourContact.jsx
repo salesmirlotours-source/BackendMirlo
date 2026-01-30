@@ -167,7 +167,7 @@ const TourContact = ({ slug, tourNombre }) => {
         confirmButtonText: '📱 WhatsApp',
       }).then((result) => {
         if (result.isConfirmed) {
-          window.open('https://wa.me/593987297703?text=Hola! Tuve problemas con el formulario de contacto.', '_blank');
+          window.open('https://wa.me/593985676029?text=Hola! Tuve problemas con el formulario de contacto.', '_blank');
         }
       });
     }
@@ -195,8 +195,8 @@ const TourContact = ({ slug, tourNombre }) => {
         
         {/* Info de contacto adicional */}
         <div className={styles.contactInfo}>
-          <p>📧 info@mirlotours.com</p>
-          <p>📱 +593 98 729 7703</p>
+          <p>📧 Salesmirlotours@gmail.com</p>
+          <p>📱 +593 98 567 6029</p>
           <p>📍 Quito, Ecuador</p>
         </div>
       </div>

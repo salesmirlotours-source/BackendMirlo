@@ -353,15 +353,37 @@ font {
 /* ============================================
    BOTONES GENÉRICOS - MODO OSCURO
    ============================================ */
-[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]) {
+[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]):not([class*="navDropdown"]):not([class*="navLink"]):not([class*="Header_nav"]) {
   background-color: var(--background-section);
   color: var(--text-main);
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]):hover {
+[data-theme="dark"] button:not([class*="primary"]):not([class*="gold"]):not([style*="gradient"]):not([class*="navDropdown"]):not([class*="navLink"]):not([class*="Header_nav"]):hover {
   background-color: #252525;
   border-color: var(--primary-gold);
+}
+
+/* Forzar transparencia en botones de navegación del header */
+[data-theme="dark"] button[class*="Header_nav"],
+[data-theme="dark"] button[class*="navLink"],
+[data-theme="dark"] button[class*="navDropdown"],
+[data-theme="dark"] nav button,
+[data-theme="dark"] header button[class*="nav"],
+[data-theme="dark"] [class*="nav"] > button,
+[data-theme="dark"] [class*="navDropdownWrapper"] > button,
+[data-theme="dark"] [class*="Dropdown"] > button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Asegurar que el wrapper del dropdown también sea transparente */
+[data-theme="dark"] [class*="navDropdownWrapper"] {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* Botones con gradiente dorado - mantener consistentes */

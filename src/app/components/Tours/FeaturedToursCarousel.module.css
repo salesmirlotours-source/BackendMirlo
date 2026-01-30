@@ -397,8 +397,107 @@
   .title {
     font-size: 2.5rem;
   }
-  
+
   .card {
     min-width: 85vw; /* Casi todo el ancho de la pantalla */
   }
+}
+
+/* ============================================
+   MODO OSCURO
+   ============================================ */
+
+:global([data-theme="dark"]) .section {
+  background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+}
+
+:global([data-theme="dark"]) .sectionLoading {
+  color: #888;
+}
+
+:global([data-theme="dark"]) .loadingSpinner {
+  border-color: #2a2a2a;
+  border-top-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #d4bc2a;
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: #b0b0b0;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #161616;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  border: 1px solid #2a2a2a;
+}
+
+:global([data-theme="dark"]) .card:hover {
+  box-shadow: 0 25px 60px rgba(193, 169, 25, 0.2);
+  border-color: rgba(193, 169, 25, 0.3);
+}
+
+:global([data-theme="dark"]) .countryBadge {
+  background-color: rgba(22, 22, 22, 0.95);
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .metaInfo {
+  color: #b0b0b0;
+  border-top-color: #2a2a2a;
+}
+
+:global([data-theme="dark"]) .priceHighlight small {
+  color: #808080;
+}
+
+:global([data-theme="dark"]) .detailsBtn {
+  background-color: #252525;
+  color: #e8e8e8;
+  border: 1px solid #333;
+}
+
+:global([data-theme="dark"]) .detailsBtn:hover {
+  background-color: #C1A919;
+  color: #000;
+  border-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .arrow {
+  background-color: #161616;
+  border-color: #2a2a2a;
+  color: #e8e8e8;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .arrow:hover {
+  background-color: #C1A919;
+  color: #000;
+  border-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .dot {
+  background-color: #333;
+}
+
+:global([data-theme="dark"]) .dot:hover {
+  background-color: #555;
+}
+
+:global([data-theme="dark"]) .dotActive {
+  background-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .progressContainer {
+  background-color: #2a2a2a;
+}
+
+:global([data-theme="dark"]) .maintenanceMsg {
+  color: #666;
 }

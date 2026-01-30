@@ -344,3 +344,89 @@
     margin-top: 2rem;
   }
 }
+
+/* ============================================
+   MODO OSCURO
+   ============================================ */
+
+:global([data-theme="dark"]) .section {
+  background: linear-gradient(180deg, #111111 0%, #0a0a0a 100%);
+}
+
+:global([data-theme="dark"]) .tagline {
+  background: linear-gradient(135deg, #d4bc2a 0%, #C1A919 100%);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #d4bc2a;
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: #b0b0b0;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #161616;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(193, 169, 25, 0.15);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  box-shadow: 0 20px 60px rgba(193, 169, 25, 0.15);
+  border-color: rgba(193, 169, 25, 0.3);
+}
+
+:global([data-theme="dark"]) .quoteIcon {
+  color: rgba(193, 169, 25, 0.15);
+}
+
+:global([data-theme="dark"]) .stars {
+  color: #d4bc2a;
+}
+
+:global([data-theme="dark"]) .comment {
+  color: #b0b0b0;
+}
+
+:global([data-theme="dark"]) .authorSection {
+  border-top-color: #2a2a2a;
+}
+
+:global([data-theme="dark"]) .authorAvatar {
+  background: linear-gradient(135deg, #d4bc2a 0%, #C1A919 100%);
+  color: #000;
+}
+
+:global([data-theme="dark"]) .name {
+  color: #e8e8e8;
+}
+
+:global([data-theme="dark"]) .navArrow {
+  background: #161616;
+  border-color: #2a2a2a;
+  color: #e8e8e8;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .navArrow:hover {
+  background: #C1A919;
+  color: #000;
+  border-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .dot {
+  background-color: #333;
+}
+
+:global([data-theme="dark"]) .dot:hover {
+  background-color: #555;
+}
+
+:global([data-theme="dark"]) .dotActive {
+  background-color: #C1A919;
+}
+
+:global([data-theme="dark"]) .progressContainer {
+  background-color: #2a2a2a;
+}

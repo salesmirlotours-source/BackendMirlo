@@ -114,7 +114,7 @@ export default function TourHero({ tour }) {
 
   const abrirWhatsApp = () => {
     const mensaje = encodeURIComponent(`Hola! Me interesa el tour "${tour.nombre}". ¿Podrían darme más información?`);
-    window.open(`https://wa.me/593987297703?text=${mensaje}`, "_blank");
+    window.open(`https://wa.me/593985676029?text=${mensaje}`, "_blank");
   };
 
   return (

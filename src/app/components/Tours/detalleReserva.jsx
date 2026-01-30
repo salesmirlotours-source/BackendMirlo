@@ -273,7 +273,7 @@ export default function DetalleReservaPage() {
                 Contáctanos por WhatsApp para coordinar el pago y confirmar tu reserva.
               </p>
               <a 
-                href={`https://wa.me/593999999999?text=Hola! Quiero pagar mi reserva #${reserva.id} por $${reserva.monto_total} USD`}
+                href={`https://wa.me/593985676029?text=Hola! Quiero pagar mi reserva #${reserva.id} por $${reserva.monto_total} USD`}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={whatsappBtnStyle}
@@ -467,7 +467,7 @@ export default function DetalleReservaPage() {
         )}
 
         <a 
-          href={`https://wa.me/593999999999?text=Hola, tengo una consulta sobre mi reserva #${reserva.id}`}
+          href={`https://wa.me/593985676029?text=Hola, tengo una consulta sobre mi reserva #${reserva.id}`}
           target="_blank"
           rel="noopener noreferrer"
           style={supportBtnStyle}

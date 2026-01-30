@@ -160,7 +160,7 @@ export default function TourReservaForm({ tour }) {
         title: "Error",
         text: error.message || "No se pudo procesar tu reserva.",
         icon: "error",
-        footer: '<a href="https://wa.me/593999999999">¿Problemas? Contáctanos</a>'
+        footer: '<a href="https://wa.me/593985676029">¿Problemas? Contáctanos</a>'
       });
     } finally {
       setEnviando(false);
@@ -289,7 +289,7 @@ export default function TourReservaForm({ tour }) {
                 Ver mis reservas
               </Link>
               <a
-                href={`https://wa.me/593987297703?text=Hola! Acabo de hacer la pre-reserva %23${reservaExitosa.id} para ${tour.nombre}`}
+                href={`https://wa.me/593985676029?text=Hola! Acabo de hacer la pre-reserva %23${reservaExitosa.id} para ${tour.nombre}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={btnWhatsappAction}
@@ -402,7 +402,7 @@ export default function TourReservaForm({ tour }) {
             </div>
 
             <a
-              href={`https://wa.me/593987297703?text=Hola! Me interesa reservar el tour ${tour.nombre}`}
+              href={`https://wa.me/593985676029?text=Hola! Me interesa reservar el tour ${tour.nombre}`}
               target="_blank"
               rel="noopener noreferrer"
               style={btnWhatsappAlt}
@@ -424,7 +424,7 @@ export default function TourReservaForm({ tour }) {
                 <h3 style={noFechasTitle}>Sin fechas disponibles</h3>
                 <p style={noFechasText}>Actualmente no hay fechas programadas para este tour</p>
                 <a
-                  href={`https://wa.me/593987297703?text=Hola! Me interesa el tour ${tour.nombre} pero no veo fechas disponibles. ¿Cuándo habrá nuevas salidas?`}
+                  href={`https://wa.me/593985676029?text=Hola! Me interesa el tour ${tour.nombre} pero no veo fechas disponibles. ¿Cuándo habrá nuevas salidas?`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={btnConsultar}

@@ -10,6 +10,9 @@ import Script from "next/script";
 export const metadata = {
   title: "MIRLO TOURS - Turismo de Naturaleza",
   description: "Descubre el mundo con la mirada del mirlo...",
+  icons: {
+    icon: "/mirloTours.ico",
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -18,7 +18,7 @@ export default function ContactanosPage() {
 
   const abrirWhatsApp = () => {
     const mensaje = encodeURIComponent("Hola! Me gustaría obtener más información sobre sus tours.");
-    window.open(`https://wa.me/593987297703?text=${mensaje}`, "_blank");
+    window.open(`https://wa.me/593985676029?text=${mensaje}`, "_blank");
   };
 
   return (
@@ -87,14 +87,14 @@ export default function ContactanosPage() {
               <div className={styles.methodIcon}>📱</div>
               <h3>WhatsApp</h3>
               <p>Respuesta inmediata</p>
-              <span className={styles.methodAction}>+593 987 297 703</span>
+              <span className={styles.methodAction}>+593 98 567 6029</span>
             </div>
             
             <div className={styles.methodCard}>
               <div className={styles.methodIcon}>📧</div>
               <h3>Email</h3>
               <p>Respuesta en 24h</p>
-              <span className={styles.methodAction}>info@mirlotours.com</span>
+              <span className={styles.methodAction}>Salesmirlotours@gmail.com</span>
             </div>
             
             <div className={styles.methodCard}>
@@ -241,7 +241,7 @@ export default function ContactanosPage() {
                 </a>
 
                 <a
-                  href="https://wa.me/593987297703"
+                  href="https://wa.me/593985676029"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.redSocialBtn}

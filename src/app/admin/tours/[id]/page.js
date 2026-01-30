@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import dynamic from 'next/dynamic';
 import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { adminGetTour, adminUpdateTour, adminCreateTour, adminListGuias, adminListCategorias, adminAsignarCategoriaTour } from "@/app/services/services";
+import { adminGetTour, adminUpdateTour, adminCreateTour, adminListCategorias, adminAsignarCategoriaTour } from "@/app/services/services";
 import Swal from "sweetalert2";
 
 import 'react-quill-new/dist/quill.snow.css'; 
@@ -27,7 +27,6 @@ export default function TourEditorPage() {
   const isNew = id === "new";
 
   const [tourData, setTourData] = useState(null);
-  const [allGuias, setAllGuias] = useState([]);
   const [allCategorias, setAllCategorias] = useState([]);
   const [selectedCategoria, setSelectedCategoria] = useState("");
   const [activeTab, setActiveTab] = useState("general");
@@ -37,6 +36,7 @@ export default function TourEditorPage() {
   // Estados locales para los editores de texto rico
   const [descCorta, setDescCorta] = useState("");
   const [descLarga, setDescLarga] = useState("");
+  const [isActivo, setIsActivo] = useState(true);
 
   const token = session?.accessToken || session?.user?.accessToken;
 
@@ -58,8 +58,10 @@ export default function TourEditorPage() {
         // Sincronizar estados locales de texto
         setDescCorta(data.descripcion_corta || "");
         setDescLarga(data.descripcion_larga || "");
-        // Sincronizar categoría seleccionada
-        setSelectedCategoria(data.categoria_id || "");
+        // Sincronizar categoría seleccionada (viene como objeto categoria del endpoint)
+        setSelectedCategoria(data.categoria?.id || data.categoria_id || "");
+        // Sincronizar estado activo (si no viene, asumir true)
+        setIsActivo(data.activo !== false);
       });
     }
   }, [id, isNew, token]);
@@ -72,7 +74,6 @@ export default function TourEditorPage() {
     }
 
     if (token) {
-      adminListGuias(token).then(setAllGuias).catch(console.error);
       adminListCategorias(token).then(setAllCategorias).catch(console.error);
     }
 
@@ -81,8 +82,8 @@ export default function TourEditorPage() {
       setLoading(false);
     } else {
       setTourData({
-        nombre: "", pais: "", precio_pp: "", duracion_dias: "", 
-        nivel_actividad: "moderada", activo: true, guia_principal_id: "",
+        nombre: "", pais: "", precio_pp: "", duracion_dias: "",
+        nivel_actividad: "moderada", activo: true,
         foto_portada: ""
       });
       setLoading(false);
@@ -102,8 +103,7 @@ export default function TourEditorPage() {
 
     payload.precio_pp = parseFloat(payload.precio_pp);
     payload.duracion_dias = parseInt(payload.duracion_dias);
-    payload.activo = formData.get("activo") === "on";
-    payload.guia_principal_id = payload.guia_principal_id ? parseInt(payload.guia_principal_id) : null;
+    payload.activo = isActivo;
 
     setSaving(true);
     try {
@@ -222,13 +222,6 @@ export default function TourEditorPage() {
                   <small style={{ color: "#888", fontSize: "0.8rem" }}>Se usará en la URL: /tours/safari-pantanal-2025</small>
                 </div>
                 <div>
-                  <label style={labelStyle}>Guía Principal</label>
-                  <select name="guia_principal_id" defaultValue={tourData.guia_principal_id || ""} style={inputStyle}>
-                      <option value="">-- Sin asignar --</option>
-                      {allGuias.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}
-                  </select>
-                </div>
-                <div>
                   <label style={labelStyle}>Categoría</label>
                   <select
                     value={selectedCategoria}
@@ -253,7 +246,13 @@ export default function TourEditorPage() {
                 </div>
                 <div style={{ paddingTop: "30px" }}>
                   <label style={{ display: "flex", alignItems: "center", gap: "10px", fontWeight: "bold", color: "#C1A919", cursor: "pointer" }}>
-                    <input type="checkbox" name="activo" defaultChecked={tourData.activo} style={{ width: "20px", height: "20px", accentColor: "#C1A919" }} />
+                    <input
+                      type="checkbox"
+                      name="activo"
+                      checked={isActivo}
+                      onChange={(e) => setIsActivo(e.target.checked)}
+                      style={{ width: "20px", height: "20px", accentColor: "#C1A919" }}
+                    />
                     Tour Activo (visible en el catálogo)
                   </label>
                 </div>

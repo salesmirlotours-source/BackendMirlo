@@ -188,10 +188,10 @@ export default function MisReservasPage() {
         <h3>¿Necesitas ayuda con tu reserva?</h3>
         <p>Contáctanos por WhatsApp o correo electrónico</p>
         <div className={styles.contactBtns}>
-          <a href="https://wa.me/593999999999" target="_blank" rel="noopener noreferrer" className={styles.contactBtn}>
+          <a href="https://wa.me/593985676029" target="_blank" rel="noopener noreferrer" className={styles.contactBtn}>
             📱 WhatsApp
           </a>
-          <a href="mailto:info@mirlotours.com" className={styles.contactBtnEmail}>
+          <a href="mailto:Salesmirlotours@gmail.com" className={styles.contactBtnEmail}>
             ✉️ Email
           </a>
         </div>
@@ -328,7 +328,7 @@ function ReservaCard({ reserva, onUpdate, token, isPast = false }) {
 
         {reserva.estado_reserva === "confirmada" && (
           <a
-            href={`https://wa.me/593999999999?text=Hola, tengo una consulta sobre mi reserva #${reserva.id}`}
+            href={`https://wa.me/593985676029?text=Hola, tengo una consulta sobre mi reserva #${reserva.id}`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.whatsappBtn}

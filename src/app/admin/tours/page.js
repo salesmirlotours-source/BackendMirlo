@@ -137,11 +137,11 @@ export default function AdminToursList() {
                 <td style={tdStyle}>{tour.nivel_actividad}</td>
                 <td style={tdStyle}>${tour.precio_pp}</td>
                 <td style={tdStyle}>
-                  <span style={{ 
+                  <span style={{
                     padding: "5px 15px", borderRadius: "20px", fontSize: "0.85rem", fontWeight: "bold", color: "white",
-                    background: tour.activo ? "#4CAF50" : "#F44336" // Verde o Rojo
+                    background: tour.activo !== false ? "#4CAF50" : "#F44336" // Verde o Rojo
                   }}>
-                    {tour.activo ? "Activo" : "Inactivo"}
+                    {tour.activo !== false ? "Activo" : "Inactivo"}
                   </span>
                 </td>
                 <td style={{ padding: "12px", display: "flex", gap: "10px", justifyContent: "center" }}>

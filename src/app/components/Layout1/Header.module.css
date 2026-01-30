@@ -1354,8 +1354,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: none;
-  border: none;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
   cursor: pointer;
   font-family: inherit;
 }
@@ -1529,6 +1532,23 @@
 /* ============================================
    TOURS DROPDOWN - MODO OSCURO
    ============================================ */
+:global([data-theme="dark"]) .navDropdownTrigger,
+:global([data-theme="dark"]) button.navDropdownTrigger,
+:global([data-theme="dark"]) .navLink.navDropdownTrigger {
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+:global([data-theme="dark"]) .navDropdownTrigger::before,
+:global([data-theme="dark"]) .navDropdownTrigger::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
 :global([data-theme="dark"]) .toursDropdown {
   background: #161616;
   border-color: #2a2a2a;
@@ -1614,10 +1634,30 @@
 
 :global([data-theme="dark"]) .headerTransparent .navDropdownTrigger {
   color: #FFFFFF;
+  background: transparent !important;
+  border: none !important;
+}
+
+:global([data-theme="dark"]) .headerTransparent .navDropdownTrigger:hover,
+:global([data-theme="dark"]) .headerTransparent .navDropdownTrigger.active {
+  color: #F4B000;
+}
+
+:global([data-theme="dark"]) .headerTransparent .toursDropdown {
+  background: #161616;
+  border-color: #2a2a2a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 :global([data-theme="dark"]) .headerScrolled .navDropdownTrigger {
   color: #e8e8e8;
+  background: transparent !important;
+  border: none !important;
+}
+
+:global([data-theme="dark"]) .headerScrolled .navDropdownTrigger:hover,
+:global([data-theme="dark"]) .headerScrolled .navDropdownTrigger.active {
+  color: #F4B000;
 }
 
 /* ============================================

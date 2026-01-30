@@ -355,7 +355,7 @@ export default function TourSidebarReserva({ tour }) {
               <div className={styles.noFechas}>
                 <p>Sin fechas disponibles</p>
                 <a
-                  href={`https://wa.me/593987297703?text=Hola! Me interesa el tour ${tour.nombre}`}
+                  href={`https://wa.me/593985676029?text=Hola! Me interesa el tour ${tour.nombre}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.btnWhatsapp}
@@ -373,7 +373,7 @@ export default function TourSidebarReserva({ tour }) {
 
         {/* WhatsApp siempre visible */}
         <a
-          href={`https://wa.me/593987297703?text=Hola! Tengo una consulta sobre el tour ${tour.nombre}`}
+          href={`https://wa.me/593985676029?text=Hola! Tengo una consulta sobre el tour ${tour.nombre}`}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.whatsappLink}

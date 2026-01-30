@@ -156,6 +156,7 @@ export default function Header() {
                 className={`${styles.navLink} ${styles.navDropdownTrigger} ${isActive('/content/tours') ? styles.active : ''}`}
                 onClick={() => setShowToursMenu(!showToursMenu)}
                 onMouseEnter={() => setShowToursMenu(true)}
+                style={{ background: 'none', backgroundColor: 'transparent', border: 'none', boxShadow: 'none', outline: 'none', WebkitAppearance: 'none', appearance: 'none' }}
               >
                 Tours
                 <svg

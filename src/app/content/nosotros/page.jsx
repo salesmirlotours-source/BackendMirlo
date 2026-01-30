@@ -265,7 +265,7 @@ export default function SobreNosotrosPage() {
               <h3>6. Contacto</h3>
               <p>
                 Para cualquier consulta sobre esta política de privacidad, puede contactarnos en:
-                <a href="mailto:info@mirlotours.com" className={styles.legalLink}> info@mirlotours.com</a>
+                <a href="mailto:Salesmirlotours@gmail.com" className={styles.legalLink}> Salesmirlotours@gmail.com</a>
               </p>
             </div>
           </div>

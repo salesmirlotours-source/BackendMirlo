@@ -33,7 +33,7 @@ const TourBookingCTA = ({ tourImage, tourNombre }) => {
 
   const abrirWhatsApp = () => {
     const mensaje = encodeURIComponent(`Hola! Me interesa reservar el tour ${tourNombre || ""}. ¿Podrían darme más información?`);
-    window.open(`https://wa.me/593987297703?text=${mensaje}`, "_blank");
+    window.open(`https://wa.me/593985676029?text=${mensaje}`, "_blank");
   };
 
   return (
